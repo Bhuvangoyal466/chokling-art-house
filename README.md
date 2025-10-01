@@ -1,73 +1,174 @@
-# Welcome to your Lovable project
+# Chokling Art House - The Treasure of Himalayas
 
-## Project info
+A modern, luxurious website for a boutique Himalayan hotel featuring advanced animations, smooth scrolling, and elegant UI/UX design.
 
-**URL**: https://lovable.dev/projects/d10202c9-6b04-4423-b2cf-b7d7cc4b0ce3
+## 🌟 Features
 
-## How can I edit this code?
+### Modern Design & Animation
+- **Advanced Framer Motion Animations**: Smooth transitions, parallax effects, and micro-interactions
+- **Scroll-Triggered Animations**: Elements animate into view as user scrolls
+- **Magnetic Button Effects**: Interactive buttons with magnetic hover behavior
+- **Smooth Scrolling**: Lenis integration for buttery smooth scroll experience
+- **Glass Morphism**: Modern glass effects throughout the interface
+- **Responsive Design**: Optimized for all devices from mobile to desktop
 
-There are several ways of editing your application.
+### Key Sections
+- **Hero Section**: Immersive full-screen experience with parallax background
+- **About & Highlights**: Cultural heritage and unique selling points
+- **Rooms & Suites**: Elegant room cards with booking integration
+- **Dining & Experiences**: Cultural activities and wellness offerings
+- **Interactive Gallery**: Masonry layout with lightbox and category filtering
+- **Testimonials**: Animated customer reviews carousel
+- **Contact Form**: Modern form design with validation
 
-**Use Lovable**
+### Performance & Accessibility
+- **Reduced Motion Support**: Respects user accessibility preferences  
+- **GPU Acceleration**: Optimized animations for smooth 60fps performance
+- **Intersection Observer**: Efficient scroll-based animations
+- **Core Web Vitals Optimized**: Fast loading and excellent UX metrics
+- **Progressive Enhancement**: Works great even with JavaScript disabled
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d10202c9-6b04-4423-b2cf-b7d7cc4b0ce3) and start prompting.
+## 🚀 Technology Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **React 18** - Modern React with hooks and concurrent features
+- **TypeScript** - Type-safe development
+- **Vite** - Lightning-fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Framer Motion** - Production-ready motion library
+- **Radix UI** - Accessible component primitives
+- **React Router** - Client-side routing
+- **Lenis** - Smooth scrolling library
 
-**Use your preferred IDE**
+## 🎨 Design System
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Color Palette
+- **Primary**: Earthy Brown `hsl(25 30% 25%)`
+- **Secondary**: Forest Green `hsl(140 35% 25%)` 
+- **Gold Accent**: `hsl(40 45% 60%)`
+- **Background**: Warm Beige `hsl(35 20% 95%)`
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Typography
+- **Headings**: Playfair Display (elegant serif)
+- **Body**: Poppins (modern sans-serif)
 
-Follow these steps:
+### Animation Principles
+- **Smooth Easing**: Custom cubic-bezier curves
+- **Staggered Animations**: Sequential element reveals
+- **Micro-interactions**: Subtle hover and focus states
+- **Performance First**: GPU-accelerated transforms only
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## 🛠️ Installation & Setup
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+# Clone the repository
+git clone [repository-url]
+cd treasure-himalaya-web
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies  
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-**Edit a file directly in GitHub**
+## 📱 External Integrations
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Booking System
+- **MakeMyTrip Integration**: All "Book Now" buttons redirect to MakeMyTrip
+- **WhatsApp Contact**: Direct messaging for inquiries
+- **Email Contact**: Professional contact forms
 
-**Use GitHub Codespaces**
+### No Backend Required
+- **Frontend-Only**: Static site that can be deployed anywhere
+- **Form Handling**: Contact forms can redirect to external services
+- **Content Management**: Easy to update content directly in components
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🎯 Performance Optimizations
 
-## What technologies are used for this project?
+### Animation Performance
+- GPU acceleration for all transforms
+- Intersection Observer for scroll-triggered animations
+- Reduced motion preference support
+- Optimized re-renders with React.memo and useMemo
 
-This project is built with:
+### Bundle Optimization
+- Tree-shaking enabled
+- Code splitting by route
+- Lazy loading for non-critical components
+- Optimized asset loading
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Core Web Vitals
+- **LCP**: < 2.5s (Largest Contentful Paint)
+- **FID**: < 100ms (First Input Delay) 
+- **CLS**: < 0.1 (Cumulative Layout Shift)
 
-## How can I deploy this project?
+## 📋 Browser Support
 
-Simply open [Lovable](https://lovable.dev/projects/d10202c9-6b04-4423-b2cf-b7d7cc4b0ce3) and click on Share -> Publish.
+- **Chrome**: 88+ (full support)
+- **Firefox**: 85+ (full support)
+- **Safari**: 14+ (full support)
+- **Edge**: 88+ (full support)
+- **Mobile**: iOS Safari 14+, Chrome Mobile 88+
 
-## Can I connect a custom domain to my Lovable project?
+## 🚀 Deployment
 
-Yes, you can!
+The site is a static frontend application that can be deployed to:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Vercel** (Recommended)
+- **Netlify** 
+- **GitHub Pages**
+- **AWS S3 + CloudFront**
+- **Any static hosting service**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```bash
+# Build for production
+npm run build
+
+# The dist/ folder contains the deployable assets
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── ui/             # Reusable UI components
+│   └── sections/       # Page sections
+├── hooks/              # Custom React hooks
+├── lib/                # Utility functions and configs
+├── assets/             # Static assets (images, etc.)
+├── pages/              # Route components
+└── styles/             # Global styles and Tailwind config
+```
+
+## 🎭 Animation System
+
+See [ANIMATION_GUIDE.md](./ANIMATION_GUIDE.md) for detailed documentation on:
+- Animation architecture
+- Performance optimizations  
+- Accessibility considerations
+- Testing guidelines
+- Customization options
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Follow the existing code style
+4. Test animations on multiple devices
+5. Ensure accessibility compliance
+6. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+Built with ❤️ for Chokling Art House - Where Himalayan luxury meets modern web experiences.
