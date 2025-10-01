@@ -73,10 +73,10 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-heading font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li>Himalayan Valley</li>
-              <li>Dharamshala, Himachal Pradesh</li>
-              <li>Phone: +91 98765 43210</li>
-              <li>Email: info@choklingarthouse.com</li>
+              <li>Peme Awam Choegar Gyurme Ling Monastery</li>
+              <li>Bir Colony, Bir, Himachal Pradesh</li>
+              <li>Opposite Chokling Monastery</li>
+              <li>Book via MakeMyTrip</li>
             </ul>
           </div>
         </div>

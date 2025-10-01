@@ -1,20 +1,20 @@
-import { Coffee, UtensilsCrossed, Leaf } from "lucide-react";
+import { Coffee, UtensilsCrossed, Leaf, Wine, Cake, Sprout } from "lucide-react";
 
 const menuHighlights = [
   {
-    category: "Himachali Specialties",
-    icon: UtensilsCrossed,
-    dishes: ["Dhaam (Traditional Feast)", "Sidu with Ghee", "Chana Madra", "Kullu Trout"],
-  },
-  {
-    category: "Continental Favorites",
+    category: "Rooftop Café",
     icon: Coffee,
-    dishes: ["Fresh Pasta", "Grilled Vegetables", "Artisan Breads", "Gourmet Sandwiches"],
+    dishes: ["Himalayan Tea (₹60)", "Fresh Breakfast (₹250)", "Local Snacks", "Mountain View Dining"],
   },
   {
-    category: "Organic & Fresh",
+    category: "In-House Restaurant",
+    icon: UtensilsCrossed,
+    dishes: ["Home-style Cooking", "Traditional Indian Cuisine", "Continental Options", "Room Service Available"],
+  },
+  {
+    category: "Guest Favorites",
     icon: Leaf,
-    dishes: ["Farm-to-Table Salads", "Herbal Teas", "Local Honey", "Fresh Fruits"],
+    dishes: ["Delicious & Affordable Food", "Local Himalayan Flavors", "Fresh Ingredients", "Dietary Accommodations"],
   },
 ];
 
@@ -39,24 +39,25 @@ const DiningSection = () => {
               A Culinary Journey
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Our kitchen celebrates the rich culinary heritage of Himachal Pradesh while offering 
-              international favorites. Every dish is crafted with organic ingredients sourced from 
-              local farms and our own garden, ensuring freshness and authenticity in every bite.
+              Our in-house restaurant serves delicious, home-style cooking that guests consistently 
+              praise for its taste and affordability. We focus on authentic Himalayan flavors and 
+              traditional Indian cuisine, prepared with care and attention to quality.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Dine in our cozy restaurant with floor-to-ceiling windows overlooking the valley, 
-              or enjoy a romantic meal on our outdoor terrace under the stars. We also offer 
-              special dietary accommodations including vegetarian, vegan, and gluten-free options.
+              Enjoy your meals at our rooftop café with spectacular mountain views, or order 
+              in-room dining for a cozy experience. Our kitchen caters to various dietary 
+              preferences and provides excellent value for money, making every meal a memorable 
+              part of your mountain retreat.
             </p>
             <div className="bg-muted/50 p-6 rounded-lg">
               <h4 className="font-heading font-semibold text-primary mb-2">
-                Dining Hours
+                Dining Options
               </h4>
               <ul className="space-y-1 text-muted-foreground">
-                <li>Breakfast: 7:30 AM - 10:30 AM</li>
-                <li>Lunch: 12:30 PM - 3:00 PM</li>
-                <li>Dinner: 7:00 PM - 10:00 PM</li>
-                <li>Café & Snacks: All day</li>
+                <li>Rooftop Café with Mountain Views</li>
+                <li>In-Room Dining Available</li>
+                <li>Breakfast Options (₹250 avg)</li>
+                <li>Tea & Snacks (₹60 for tea)</li>
               </ul>
             </div>
           </div>
@@ -95,7 +96,9 @@ const DiningSection = () => {
         {/* Special Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="text-4xl mb-3">🍷</div>
+            <div className="mb-3 text-primary">
+              <Wine size={48} />
+            </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
               Wine & Beverages
             </h4>
@@ -105,7 +108,9 @@ const DiningSection = () => {
           </div>
 
           <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="text-4xl mb-3">🎂</div>
+            <div className="mb-3 text-primary">
+              <Cake size={48} />
+            </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
               Special Occasions
             </h4>
@@ -115,7 +120,9 @@ const DiningSection = () => {
           </div>
 
           <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="text-4xl mb-3">🌿</div>
+            <div className="mb-3 text-primary">
+              <Sprout size={48} />
+            </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
               Farm Fresh
             </h4>

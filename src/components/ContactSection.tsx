@@ -1,7 +1,7 @@
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 
 const ContactSection = () => {
   const handleSubmit = (e: React.FormEvent) => {
@@ -37,8 +37,9 @@ const ContactSection = () => {
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Location</h4>
                     <p className="text-muted-foreground">
-                      Himalayan Valley, Near Ancient Monastery<br />
-                      Dharamshala, Himachal Pradesh
+                      Peme Awam Choegar Gyurme Ling Monastery<br />
+                      Bir Colony, Bir, Himachal Pradesh<br />
+                      (Opposite Chokling Monastery)
                     </p>
                   </div>
                 </div>
@@ -49,7 +50,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Phone</h4>
-                    <p className="text-muted-foreground">+91 98765 43210</p>
+                    <p className="text-muted-foreground">Available on request via MakeMyTrip</p>
                   </div>
                 </div>
 
@@ -59,7 +60,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Email</h4>
-                    <p className="text-muted-foreground">info@choklingarthouse.com</p>
+                    <p className="text-muted-foreground">Book through MakeMyTrip platform</p>
                   </div>
                 </div>
               </div>
@@ -73,8 +74,8 @@ const ContactSection = () => {
                 <p className="text-muted-foreground mb-4 text-sm">
                   Get instant responses and book your stay directly through WhatsApp
                 </p>
-                <Button variant="secondary" className="w-full">
-                  💬 Chat on WhatsApp
+                <Button variant="secondary" className="w-full flex items-center gap-2">
+                  <MessageCircle size={16} /> Chat on WhatsApp
                 </Button>
               </div>
 
@@ -132,7 +133,7 @@ const ContactSection = () => {
                   <Input
                     id="phone"
                     type="tel"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 XXXXX XXXXX"
                     required
                   />
                 </div>

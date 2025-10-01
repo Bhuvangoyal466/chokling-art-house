@@ -146,7 +146,7 @@ const HeroSection = () => {
               variant="default"
               magnetic={!prefersReducedMotion}
               className="text-lg px-8 py-6 bg-secondary text-secondary-foreground shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full font-medium"
-              onClick={() => window.open("https://makemytrip.com", "_blank")}
+              onClick={() => window.open("https://www.makemytrip.com/hotels/chokling_arthouse_the_treasure_of_himalayas-details-bir_billing.html", "_blank")}
             >
               Book Now on MakeMyTrip
             </AnimatedButton>

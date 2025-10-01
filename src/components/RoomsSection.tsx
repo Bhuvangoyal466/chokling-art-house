@@ -7,49 +7,49 @@ import roomImage from "@/assets/room-luxury.jpg";
 
 const rooms = [
   {
-    name: "Deluxe Mountain View",
-    description: "Spacious room with floor-to-ceiling windows offering panoramic Himalayan vistas, traditional hand-painted walls, and premium bedding",
-    price: "₹4,500",
-    amenities: ["King Bed", "Mountain View", "En-suite Bathroom", "Wi-Fi", "Mini Bar", "Work Desk"],
+    name: "6 Bed Mixed Dormitory",
+    description: "Budget-friendly shared accommodation with comfortable bunk beds, daily housekeeping, Wi-Fi, and shared bathroom facilities",
+    price: "₹810",
+    amenities: ["Bunk Bed", "Wi-Fi", "Daily Housekeeping", "Shared Bathroom", "Mineral Water", "Iron/Ironing Board"],
     image: roomImage,
-    size: "350 sq ft",
+    size: "Shared Space",
+    occupancy: "1 Guest",
+    gradient: "from-secondary/8 to-secondary/4",
+    borderColor: "border-secondary/20",
+    featured: false,
+  },
+  {
+    name: "Deluxe Room - Monastery View",
+    description: "Comfortable private room with stunning monastery and mountain views, king bed, daily housekeeping, and modern amenities",
+    price: "₹2,714",
+    amenities: ["King Bed", "Monastery View", "Mountain View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
+    image: roomImage,
+    size: "Private Room",
+    occupancy: "2 Adults",
+    gradient: "from-gold/12 to-gold/6",
+    borderColor: "border-gold/30",
+    featured: true,
+  },
+  {
+    name: "Twin Bed Dormitory with Balcony",
+    description: "Shared room with twin beds, private balcony, stunning mountain views, and all essential amenities for a comfortable stay",
+    price: "₹1,457",
+    amenities: ["Twin Bed", "Balcony", "Mountain View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
+    image: roomImage,
+    size: "Shared with Balcony",
     occupancy: "2 Adults",
     gradient: "from-primary/8 to-primary/4",
     borderColor: "border-primary/20",
     featured: false,
   },
   {
-    name: "Heritage Suite",
-    description: "Luxurious two-room suite with authentic Thangka paintings, sitting area with fireplace, private balcony, and valley views",
-    price: "₹6,500",
-    amenities: ["King Bed", "Living Area", "Fireplace", "Private Balcony", "Bathtub", "Tea Station"],
+    name: "Luxury Studio - Monastery View",
+    description: "Premium studio accommodation with monastery and mountain views, air conditioning, and luxury amenities for the ultimate comfort",
+    price: "₹3,529",
+    amenities: ["Double Bed", "Air Conditioning", "Monastery View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
     image: roomImage,
-    size: "550 sq ft",
-    occupancy: "2 Adults + 1 Child",
-    gradient: "from-gold/12 to-gold/6",
-    borderColor: "border-gold/30",
-    featured: true,
-  },
-  {
-    name: "Cultural Room",
-    description: "Cozy room adorned with handcrafted wooden furniture, local artworks, garden views, and traditional Himalayan textiles",
-    price: "₹3,500",
-    amenities: ["Queen Bed", "Garden View", "Traditional Décor", "Tea Service", "Reading Nook"],
-    image: roomImage,
-    size: "280 sq ft",
+    size: "Studio",
     occupancy: "2 Adults",
-    gradient: "from-secondary/8 to-secondary/4",
-    borderColor: "border-secondary/20",
-    featured: false,
-  },
-  {
-    name: "Family Suite",
-    description: "Spacious interconnected rooms perfect for families, with mountain views and modern amenities while maintaining cultural charm",
-    price: "₹8,500",
-    amenities: ["2 Bedrooms", "Mountain View", "Kitchenette", "Living Area", "2 Bathrooms"],
-    image: roomImage,
-    size: "700 sq ft",
-    occupancy: "4 Adults + 2 Children",
     gradient: "from-accent/8 to-accent/4",
     borderColor: "border-accent/20",
     featured: false,
@@ -61,7 +61,7 @@ const RoomsSection = () => {
 
   const handleBooking = (roomName: string) => {
     // Redirect to MakeMyTrip or booking platform
-    window.open("https://makemytrip.com", "_blank");
+    window.open("https://www.makemytrip.com/hotels/chokling_arthouse_the_treasure_of_himalayas-details-bir_billing.html", "_blank");
   };
 
   return (

@@ -7,35 +7,35 @@ import { useScrollAnimation } from "@/hooks/useAnimations";
 const highlights = [
   {
     icon: Mountain,
-    title: "Mountain Views",
-    description: "Wake up to panoramic vistas of snow-capped Himalayan peaks from every room",
-    color: "from-primary/10 to-primary/5",
-    iconBg: "bg-primary/15 group-hover:bg-primary/25",
+    title: "Prime Location",
+    description: "Directly opposite beautiful Chokling Monastery with spectacular monastery and mountain views",
+    color: "from-primary/20 to-primary/15",
+    iconBg: "bg-primary/25 group-hover:bg-primary/35",
     iconColor: "text-primary",
   },
   {
     icon: Palette,
-    title: "Art & Culture",
-    description: "Immerse yourself in authentic Himalayan art, traditional crafts, and cultural experiences",
-    color: "from-gold/15 to-gold/8",
-    iconBg: "bg-gold/20 group-hover:bg-gold/30",
-    iconColor: "text-gold",
+    title: "Adventure Hub",
+    description: "Just 3 minutes walk to Bir Billing Paragliding and 650m from the famous paragliding landing area",
+    color: "from-primary/20 to-primary/15",
+    iconBg: "bg-primary/25 group-hover:bg-primary/35",
+    iconColor: "text-primary",
   },
   {
     icon: Armchair,
-    title: "Cozy Interiors",
-    description: "Handcrafted furniture, warm wooden accents, and traditional décor create a home away from home",
-    color: "from-secondary/10 to-secondary/5",
-    iconBg: "bg-secondary/15 group-hover:bg-secondary/25",
-    iconColor: "text-secondary",
+    title: "Award-Winning Service",
+    description: "Nominee for Hostel of the Year 2024 with 4.4 excellent rating from 283+ guest reviews",
+    color: "from-primary/20 to-primary/15",
+    iconBg: "bg-primary/25 group-hover:bg-primary/35",
+    iconColor: "text-primary",
   },
   {
     icon: Trees,
-    title: "Nature Trails",
-    description: "Explore pristine forest paths, hidden waterfalls, and scenic trekking routes right from our doorstep",
-    color: "from-accent/10 to-accent/5",
-    iconBg: "bg-accent/15 group-hover:bg-accent/25",
-    iconColor: "text-accent",
+    title: "Peaceful Setting",
+    description: "Clean, peaceful environment with easy access to local markets, cafés, and spiritual experiences",
+    color: "from-primary/20 to-primary/15",
+    iconBg: "bg-primary/25 group-hover:bg-primary/35",
+    iconColor: "text-primary",
   },
 ];
 
@@ -133,7 +133,7 @@ const HighlightsSection = () => {
               >
                 <AnimatedCard
                   hoverEffect="lift"
-                  className={`bg-gradient-to-br ${highlight.color} bg-card/80 backdrop-blur-sm border border-border/20 p-8 rounded-xl shadow-card hover:shadow-elegant transition-all duration-500 text-center relative overflow-hidden`}
+                  className={`bg-gradient-to-br ${highlight.color} bg-card/80 backdrop-blur-sm border border-border/20 p-8 rounded-xl shadow-card hover:shadow-elegant transition-all duration-500 text-center relative overflow-hidden h-full min-h-[320px] flex flex-col`}
                 >
                   {/* Card Background Effect */}
                   <motion.div
@@ -156,16 +156,18 @@ const HighlightsSection = () => {
                   </motion.div>
                   
                   {/* Content */}
-                  <h3 className="text-xl font-heading font-semibold text-primary mb-3 relative z-10">
-                    {highlight.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed relative z-10">
-                    {highlight.description}
-                  </p>
+                  <div className="flex-1 flex flex-col">
+                    <h3 className="text-xl font-heading font-semibold text-primary mb-3 relative z-10">
+                      {highlight.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed relative z-10 flex-1">
+                      {highlight.description}
+                    </p>
+                  </div>
                   
                   {/* Hover Indicator */}
                   <motion.div
-                    className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${highlight.iconColor === 'text-gold' ? 'from-gold to-gold' : highlight.iconColor === 'text-primary' ? 'from-primary to-primary' : highlight.iconColor === 'text-secondary' ? 'from-secondary to-secondary' : 'from-accent to-accent'}`}
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary"
                     initial={{ scaleX: 0 }}
                     whileHover={{ scaleX: 1 }}
                     transition={{ duration: 0.3 }}

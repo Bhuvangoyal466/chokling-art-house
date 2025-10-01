@@ -1,7 +1,7 @@
 import { Button } from "./ui/button";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
-import { Palette, Church, Heart, Mountain, Sunrise, Flower } from "lucide-react";
+import { Palette, Church, Heart, Mountain, Sunrise, Flower, Clock } from "lucide-react";
 
 const experienceCategories = [
   {
@@ -10,71 +10,71 @@ const experienceCategories = [
     color: "gold",
     experiences: [
       {
-        title: "Thangka Painting Workshop",
-        description: "Learn traditional Buddhist art from master artisans",
-        duration: "2-3 hours",
+        title: "Chokling Monastery Visit",
+        description: "Explore the historic monastery directly opposite our property",
+        duration: "1-2 hours",
         image: meditationImage,
       },
       {
-        title: "Monastery Tours",
-        description: "Visit ancient monasteries and witness prayer ceremonies",
-        duration: "Half day",
+        title: "Local Market Tours",
+        description: "Walk to nearby Bir Chowgan Market and local cafés",
+        duration: "2-3 hours",
         image: trekkingImage,
       },
       {
-        title: "Cultural Storytelling",
-        description: "Evening sessions with local elders sharing Himalayan folklore",
-        duration: "1 hour",
+        title: "Tea Garden Visits",
+        description: "Visit Bir Tea Factory & Tea Gardens in the area",
+        duration: "Half day",
         image: meditationImage,
       },
     ],
   },
   {
-    category: "Wellness & Spirituality",
-    icon: Flower,
+    category: "Adventure & Nature",
+    icon: Mountain,
     color: "secondary",
     experiences: [
       {
-        title: "Sunrise Yoga Sessions",
-        description: "Guided yoga with panoramic mountain views",
-        duration: "1 hour",
+        title: "Paragliding Adventure",
+        description: "Just 3 minutes walk to world-famous Bir Billing Paragliding",
+        duration: "Half day",
+        image: trekkingImage,
+      },
+      {
+        title: "Mountain Views",
+        description: "Enjoy spectacular monastery and mountain views from your room",
+        duration: "All day",
         image: meditationImage,
       },
       {
-        title: "Meditation & Mindfulness",
-        description: "Buddhist meditation techniques in our prayer room",
-        duration: "45 minutes",
-        image: meditationImage,
-      },
-      {
-        title: "Ayurvedic Spa Treatments",
-        description: "Traditional healing therapies using Himalayan herbs",
+        title: "Nature Walks",
+        description: "Peaceful walks through the serene Himalayan environment",
         duration: "1-2 hours",
         image: meditationImage,
       },
     ],
   },
   {
-    category: "Adventure Activities",
-    icon: Mountain,
+    category: "Comfort & Convenience",
+    icon: Heart,
     color: "accent",
     experiences: [
       {
-        title: "Himalayan Trekking",
-        description: "Guided treks through valleys, forests, and mountain trails",
-        duration: "Full day",
+        title: "Rooftop Café",
+        description: "Enjoy delicious food with spectacular mountain views",
+        duration: "All day",
         image: trekkingImage,
       },
       {
-        title: "Nature Photography Walks",
-        description: "Capture stunning landscapes with expert guidance",
-        duration: "3-4 hours",
+        title: "Peaceful Environment",
+        description: "Clean, quiet setting perfect for relaxation and reflection",
+        duration: "Always",
         image: trekkingImage,
       },
       {
-        title: "Village Exploration",
-        description: "Experience authentic village life and local hospitality",
-        duration: "Half day",
+        title: "Local Connections",
+        description: "Meet fellow travelers and connect with the local community",
+        duration: "Throughout stay",
         image: trekkingImage,
       },
     ],
@@ -91,7 +91,7 @@ const EnhancedExperiencesSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Immerse yourself in the rich culture, wellness practices, and natural beauty of the Himalayas
+            Discover authentic Himalayan experiences right from our prime location in Bir
           </p>
         </div>
 
@@ -126,7 +126,7 @@ const EnhancedExperiencesSection = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
                         <div className="absolute bottom-4 left-4 right-4">
                           <span className="text-xs text-primary-foreground/80 flex items-center gap-1">
-                            ⏱️ {exp.duration}
+                            <Clock size={12} /> {exp.duration}
                           </span>
                         </div>
                       </div>
