@@ -1,0 +1,52 @@
+# Node
+node_modules/
+
+# Build output
+/dist
+/build
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Env
+.env
+.env.*
+
+# Bun
+bun.lockb
+
+# Misc
+*.log
+*.tgz
+
+# TypeScript
+*.tsbuildinfo
+
+# Others
+coverage/
+
+# Optional: Uncomment if using Mac
+# .AppleDouble
+# .LSOverride
+
+# Optional: Uncomment if using Windows
+# ehthumbs.db
+# Icon?
+
+# Optional: Uncomment if using Linux
+# .directory

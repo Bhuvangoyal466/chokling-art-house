@@ -1,0 +1,235 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { AnimatedButton } from "./ui/animated-components";
+import { useScrollProgress, useReducedMotion } from "@/hooks/useAnimations";
+
+const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
+  const scrollProgress = useScrollProgress();
+  const prefersReducedMotion = useReducedMotion();
+
+  const navItems = [
+    { id: "about", label: "About" },
+    { id: "rooms", label: "Rooms" },
+    { id: "dining", label: "Dining" },
+    { id: "experiences", label: "Experiences" },
+    { id: "events", label: "Events" },
+    { id: "gallery", label: "Gallery" },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+      
+      // Update active section based on scroll position
+      const sections = ["about", "rooms", "dining", "experiences", "events", "gallery"];
+      const currentSection = sections.find(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100;
+        }
+        return false;
+      });
+      
+      if (currentSection) {
+        setActiveSection(currentSection);
+      }
+    };
+    
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setIsMobileMenuOpen(false);
+    }
+  };
+
+  const handleBooking = () => {
+    window.open("https://makemytrip.com", "_blank");
+  };
+
+  return (
+    <>
+      <motion.nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          isScrolled
+            ? "bg-background/95 backdrop-blur-md shadow-2xl border-b border-border/50"
+            : "bg-transparent"
+        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            {/* Animated Logo */}
+            <div className="flex-shrink-0">
+              <h1 
+                className={`text-2xl md:text-3xl font-heading font-bold cursor-pointer ${
+                  isScrolled ? "text-primary" : "text-primary-foreground"
+                }`}
+                onClick={() => scrollToSection("hero")}
+              >
+                Chokling Art House
+              </h1>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-1">
+              {navItems.map((item, index) => (
+                <motion.button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg ${
+                    isScrolled ? "text-foreground" : "text-primary-foreground"
+                  } ${
+                    activeSection === item.id ? "text-gold" : "hover:text-gold"
+                  }`}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {item.label}
+                  
+                  {/* Active Indicator */}
+                  {activeSection === item.id && (
+                    <motion.div
+                      className="absolute bottom-0 left-1/2 w-1 h-1 bg-gold rounded-full"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{ 
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 30,
+                        duration: 0.3
+                      }}
+                      style={{ x: "-50%" }}
+                    />
+                  )}
+                  
+                  {/* Hover Background */}
+                  <motion.div
+                    className="absolute inset-0 bg-gold/10 rounded-lg opacity-0"
+                    whileHover={{ opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                </motion.button>
+              ))}
+              
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.8 }}
+              >
+                <AnimatedButton
+                  variant="default"
+                  magnetic
+                  onClick={handleBooking}
+                  className="ml-4 bg-gradient-to-r from-gold to-primary text-primary-foreground px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  Book Now
+                </AnimatedButton>
+              </motion.div>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <motion.button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`p-2 rounded-lg transition-colors ${
+                  isScrolled ? "text-foreground hover:text-gold" : "text-primary-foreground hover:text-gold"
+                }`}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <AnimatePresence mode="wait">
+                  {isMobileMenuOpen ? (
+                    <motion.div
+                      key="close"
+                      initial={{ rotate: -90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: 90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <X size={28} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="menu"
+                      initial={{ rotate: 90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <Menu size={28} />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                className="lg:hidden bg-background/95 backdrop-blur-md shadow-2xl rounded-lg mt-2 p-4 space-y-2 border border-border/50 max-h-[70vh] overflow-y-auto"
+                initial={{ opacity: 0, height: 0, y: -20 }}
+                animate={{ opacity: 1, height: "auto", y: 0 }}
+                exit={{ opacity: 0, height: 0, y: -20 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                {navItems.concat([
+                  { id: "offers", label: "Special Offers" },
+                  { id: "sustainability", label: "Sustainability" },
+                  { id: "blog", label: "Blog" },
+                  { id: "contact", label: "Contact" },
+                ]).map((item, index) => (
+                  <motion.button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="block w-full text-left text-foreground hover:text-gold transition-all duration-300 py-3 px-4 rounded-lg hover:bg-muted/50"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    whileHover={{ x: 5 }}
+                  >
+                    {item.label}
+                  </motion.button>
+                ))}
+                
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.5 }}
+                  className="pt-4 border-t border-border/50"
+                >
+                  <AnimatedButton
+                    variant="default"
+                    onClick={handleBooking}
+                    className="w-full bg-gradient-to-r from-gold to-primary text-primary-foreground py-3 rounded-lg font-semibold"
+                  >
+                    Book Now on MakeMyTrip
+                  </AnimatedButton>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.nav>
+    </>
+  );
+};
+
+export default Navbar;

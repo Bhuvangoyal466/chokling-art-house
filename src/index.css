@@ -1,0 +1,380 @@
+/* 
+This file uses Tailwind CSS directives which are processed by PostCSS.
+The @tailwind and @apply directives are valid Tailwind CSS syntax.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+    :root {
+        /* Base colors */
+        --background: 35 20% 95%;
+        --foreground: 25 30% 20%;
+
+        /* Card colors */
+        --card: 0 0% 100%;
+        --card-foreground: 25 30% 20%;
+
+        /* Popover colors */
+        --popover: 0 0% 100%;
+        --popover-foreground: 25 30% 20%;
+
+        /* Primary - Earthy Brown */
+        --primary: 25 30% 25%;
+        --primary-foreground: 35 20% 95%;
+
+        /* Secondary - Forest Green */
+        --secondary: 140 35% 25%;
+        --secondary-foreground: 0 0% 100%;
+
+        /* Muted - Beige */
+        --muted: 35 25% 90%;
+        --muted-foreground: 25 20% 45%;
+
+        /* Accent - Himalayan Blue */
+        --accent: 210 65% 55%;
+        --accent-foreground: 0 0% 100%;
+
+        /* Gold accents */
+        --gold: 40 45% 60%;
+        --gold-foreground: 25 30% 20%;
+
+        /* Destructive */
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 100%;
+
+        /* Border and input */
+        --border: 35 20% 85%;
+        --input: 35 20% 85%;
+        --ring: 25 30% 25%;
+
+        --radius: 0.75rem;
+
+        /* Gradients */
+        --gradient-hero: linear-gradient(
+            135deg,
+            hsl(25 30% 25%) 0%,
+            hsl(140 35% 25%) 100%
+        );
+        --gradient-earth: linear-gradient(
+            180deg,
+            hsl(35 25% 90%) 0%,
+            hsl(35 20% 95%) 100%
+        );
+        --gradient-gold: linear-gradient(
+            135deg,
+            hsl(40 45% 60%) 0%,
+            hsl(40 55% 70%) 100%
+        );
+
+        /* Shadows */
+        --shadow-elegant: 0 10px 40px -10px hsl(25 30% 25% / 0.15);
+        --shadow-card: 0 4px 20px -4px hsl(25 30% 25% / 0.1);
+        --shadow-gold: 0 0 30px hsl(40 45% 60% / 0.3);
+
+        /* Transitions */
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
+        --background: 25 30% 15%;
+        --foreground: 35 20% 95%;
+
+        --card: 25 30% 20%;
+        --card-foreground: 35 20% 95%;
+
+        --popover: 25 30% 20%;
+        --popover-foreground: 35 20% 95%;
+
+        --primary: 35 20% 95%;
+        --primary-foreground: 25 30% 20%;
+
+        --secondary: 140 35% 30%;
+        --secondary-foreground: 0 0% 100%;
+
+        --muted: 25 25% 25%;
+        --muted-foreground: 35 15% 70%;
+
+        --accent: 210 65% 60%;
+        --accent-foreground: 0 0% 100%;
+
+        --gold: 40 45% 60%;
+        --gold-foreground: 25 30% 20%;
+
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 25 20% 30%;
+        --input: 25 20% 30%;
+        --ring: 35 20% 95%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground font-body antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-heading;
+    }
+}
+
+@layer utilities {
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.6s ease-out forwards;
+    }
+
+    .hover-zoom {
+        @apply transition-transform duration-500 hover:scale-105;
+    }
+
+    .shadow-elegant {
+        box-shadow: var(--shadow-elegant);
+    }
+
+    .shadow-card {
+        box-shadow: var(--shadow-card);
+    }
+
+    .gradient-hero {
+        background: var(--gradient-hero);
+    }
+
+    .gradient-earth {
+        background: var(--gradient-earth);
+    }
+
+    .gradient-gold {
+        background: var(--gradient-gold);
+    }
+}
+
+/* Advanced Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 20px hsl(40 45% 60% / 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px hsl(40 45% 60% / 0.6);
+    }
+}
+
+@keyframes gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Utility Classes for Advanced Effects */
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-shimmer {
+        animation: shimmer 2s infinite;
+    }
+
+    .animate-pulse-glow {
+        animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    .animate-gradient-flow {
+        animation: gradient-flow 5s ease infinite;
+        background-size: 200% 200%;
+    }
+
+    .glass-effect {
+        @apply backdrop-blur-md bg-white/10 border border-white/20;
+    }
+
+    .magnetic-hover {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .magnetic-hover:hover {
+        transform: scale(1.05) translateY(-2px);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, hsl(40 45% 60%), hsl(210 65% 55%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .parallax-element {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    .smooth-scroll {
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: hsl(40 45% 60%) transparent;
+    }
+
+    .smooth-scroll::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .smooth-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .smooth-scroll::-webkit-scrollbar-thumb {
+        background: hsl(40 45% 60%);
+        border-radius: 4px;
+    }
+
+    .smooth-scroll::-webkit-scrollbar-thumb:hover {
+        background: hsl(40 55% 70%);
+    }
+
+    /* Hero Title Styles */
+    .hero-title {
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1200px) {
+        .hero-title {
+            font-size: 3.5rem !important;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .hero-title {
+            font-size: 3rem !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            white-space: normal;
+            font-size: 2.5rem !important;
+            line-height: 1.1;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero-title {
+            font-size: 2rem !important;
+            line-height: 1.1;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 1.75rem !important;
+            line-height: 1.1;
+        }
+    }
+}
+
+/* Performance Optimizations */
+@layer base {
+    .will-change-transform {
+        will-change: transform;
+    }
+
+    .will-change-opacity {
+        will-change: opacity;
+    }
+
+    .gpu-accelerated {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        perspective: 1000;
+    }
+}
+
+/* Responsive Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .animate-float,
+    .animate-shimmer,
+    .animate-pulse-glow,
+    .animate-gradient-flow {
+        animation: none !important;
+    }
+}
