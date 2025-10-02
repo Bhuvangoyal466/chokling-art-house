@@ -1,13 +1,11 @@
 import { Button } from "./ui/button";
-import { Tag, Gift, Snowflake, Sun } from "lucide-react";
+import { Home, Mountain, Star, Plane } from "lucide-react";
 
 const offers = [
   {
-    icon: Tag,
+    icon: Home,
     title: "Budget Dormitory Special",
     period: "Valid: Year Round",
-    price: "₹810",
-    originalPrice: "₹1,500",
     includes: [
       "1 Night in 6-Bed Mixed Dormitory",
       "Free Cancellation",
@@ -15,14 +13,13 @@ const offers = [
       "Wi-Fi Access",
       "Shared Bathroom Facilities",
     ],
-    badge: "Best Value",
+    badge: "🏡 Best Value",
+    image: "/src/assets/placeholder.svg", // Add your dormitory image here
   },
   {
-    icon: Sun,
+    icon: Mountain,
     title: "Monastery View Deluxe",
     period: "Valid: Year Round",
-    price: "₹2,714",
-    originalPrice: "₹5,000",
     includes: [
       "1 Night Deluxe Room",
       "Monastery & Mountain Views",
@@ -30,14 +27,13 @@ const offers = [
       "Free Cancellation",
       "Daily Housekeeping",
     ],
-    badge: "Most Popular",
+    badge: "🏔️ Most Popular",
+    image: "/src/assets/placeholder.svg", // Add your monastery view image here
   },
   {
-    icon: Gift,
+    icon: Star,
     title: "Luxury Studio Experience",
     period: "Valid: Year Round",
-    price: "₹3,529",
-    originalPrice: "₹6,500",
     includes: [
       "1 Night Luxury Studio",
       "Air Conditioning",
@@ -45,14 +41,13 @@ const offers = [
       "Premium Amenities",
       "Daily Housekeeping",
     ],
-    badge: "Premium",
+    badge: "🌟 Premium",
+    image: "/src/assets/placeholder.svg", // Add your luxury studio image here
   },
   {
-    icon: Snowflake,
+    icon: Plane,
     title: "Paragliding Adventure Package",
     period: "Valid: Oct 2024 - Mar 2025",
-    price: "₹1,457",
-    originalPrice: "₹2,700",
     includes: [
       "Twin Bed Dormitory with Balcony",
       "3 Min Walk to Paragliding Site",
@@ -60,7 +55,8 @@ const offers = [
       "Free Cancellation",
       "Breakfast Available",
     ],
-    badge: "Adventure Special",
+    badge: "🪂 Adventure Special",
+    image: "/src/assets/placeholder.svg", // Add your paragliding image here
   },
 ];
 
@@ -93,6 +89,15 @@ const OffersSection = () => {
                   </span>
                 </div>
 
+                {/* Image */}
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={offer.image} 
+                    alt={offer.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+
                 <div className="p-8">
                   {/* Header */}
                   <div className="flex items-start gap-4 mb-6">
@@ -105,16 +110,6 @@ const OffersSection = () => {
                       </h3>
                       <p className="text-sm text-muted-foreground">{offer.period}</p>
                     </div>
-                  </div>
-
-                  {/* Pricing */}
-                  <div className="flex items-end gap-3 mb-6">
-                    <span className="text-4xl font-heading font-bold text-primary">
-                      {offer.price}
-                    </span>
-                    <span className="text-xl text-muted-foreground line-through pb-1">
-                      {offer.originalPrice}
-                    </span>
                   </div>
 
                   {/* Includes */}
@@ -143,7 +138,7 @@ const OffersSection = () => {
         {/* Custom Package CTA */}
         <div className="mt-16 text-center bg-muted/50 p-8 rounded-lg">
           <h3 className="text-2xl font-heading font-semibold text-primary mb-4">
-            Need a Custom Package?
+            🎁 Need a Custom Package?
           </h3>
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             Let us create a personalized package tailored to your preferences, dates, and budget. 

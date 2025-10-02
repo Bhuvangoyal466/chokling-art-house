@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { Button } from "./ui/button";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
+import { DetailPopup } from "./ui/detail-popup";
+import { experiencesData, getExperienceDetailContent } from "@/data/experiencesData";
 import { 
   Compass, 
   Church, 
@@ -130,20 +133,45 @@ const experienceCategories = [
 ];
 
 const EnhancedExperiencesSection = () => {
+  const [selectedExperience, setSelectedExperience] = useState<string | null>(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  const handleLearnMore = (experienceId: string) => {
+    setSelectedExperience(experienceId);
+    setIsPopupOpen(true);
+  };
+
+  const handleClosePopup = () => {
+    setIsPopupOpen(false);
+    setSelectedExperience(null);
+  };
+
+  const handlePlanActivities = () => {
+    window.open(`mailto:info@choklingartahouse.com?subject=Plan My Activities`);
+  };
+
+  const handleSpeakWithGuide = () => {
+    window.open(`tel:+91-1234567890`); // Replace with actual phone number
+  };
+
   return (
-    <section id="experiences" className="py-24 bg-background">
+    <section className="py-24 bg-gradient-to-b from-background via-muted/20 to-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Enhanced Hero Section */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-            Experiences & Activities
-          </h2>
-          <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Discover experiences that give you an authentic taste of Himalayan life — culture, nature, 
-            adventure — all easily accessible from the hotel
-          </p>
-          <div className="mt-8 flex justify-center">
-            <div className="bg-gradient-to-r from-gold/20 to-primary/20 px-6 py-2 rounded-full">
+          <div className="relative inline-block mb-8">
+            <h2 className="text-4xl md:text-6xl font-heading font-bold text-primary relative z-10">
+              Authentic Experiences
+            </h2>
+            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-gold via-primary to-gold rounded-full"></div>
+          </div>
+          
+          <div className="max-w-4xl mx-auto space-y-6">
+            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
+              Immerse yourself in carefully curated experiences that connect you with the soul of the Himalayas
+            </p>
+            <div className="flex justify-center">
               <span className="text-sm font-medium text-primary">Adventure • Culture • Relaxation</span>
             </div>
           </div>
@@ -210,6 +238,35 @@ const EnhancedExperiencesSection = () => {
                           <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
                             {exp.description}
                           </p>
+                          <div className="mt-4">
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="text-xs p-2 h-auto text-primary hover:text-gold"
+                              onClick={() => {
+                                // Map experience titles to IDs for detailed data
+                                const experienceMap: { [key: string]: string } = {
+                                  "Paragliding Adventure": "guided-himalayan-trekking",
+                                  "Nature Walks & Short Treks": "guided-himalayan-trekking", 
+                                  "Mountain Biking & Cycling": "guided-himalayan-trekking",
+                                  "Camping Under Stars": "guided-himalayan-trekking",
+                                  "Monastery Visits": "cultural-monastery-visits",
+                                  "Village Cultural Tours": "cultural-monastery-visits",
+                                  "Traditional Art Workshops": "traditional-craft-workshops",
+                                  "Local Festival Participation": "cultural-monastery-visits",
+                                  "Meditation & Yoga Sessions": "cultural-monastery-visits",
+                                  "Spa & Wellness Treatments": "cultural-monastery-visits",
+                                  "Organic Farm Visits": "cultural-monastery-visits",
+                                  "Cooking Classes": "traditional-craft-workshops",
+                                  "Wildlife Photography": "wildlife-photography-safari"
+                                };
+                                const mappedId = experienceMap[exp.title] || "guided-himalayan-trekking";
+                                handleLearnMore(mappedId);
+                              }}
+                            >
+                              Learn More →
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     );
@@ -256,11 +313,19 @@ const EnhancedExperiencesSection = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button size="lg" className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70">
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
+                  onClick={handlePlanActivities}
+                >
                   <Users size={18} className="mr-2" />
                   Plan My Activities
                 </Button>
-                <Button variant="outline" size="lg">
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  onClick={handleSpeakWithGuide}
+                >
                   <Phone className="mr-2" size={18} />
                   Speak with Local Guide
                 </Button>
@@ -273,6 +338,15 @@ const EnhancedExperiencesSection = () => {
           </div>
         </div>
       </div>
+
+      {/* Detail Popup */}
+      {selectedExperience && (
+        <DetailPopup
+          isOpen={isPopupOpen}
+          onClose={handleClosePopup}
+          content={getExperienceDetailContent(selectedExperience)!}
+        />
+      )}
     </section>
   );
 };

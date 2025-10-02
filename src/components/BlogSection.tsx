@@ -1,40 +1,28 @@
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { Calendar, User, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/heroimg2.png";
-import meditationImage from "@/assets/meditation.jpg";
-import trekkingImage from "@/assets/trekking.jpg";
-
-const blogPosts = [
-  {
-    title: "The Sacred Art of Thangka Painting",
-    excerpt: "Discover the ancient Buddhist tradition of Thangka painting, where spirituality meets artistry in intricate mandala designs and sacred imagery.",
-    author: "Tenzin Norbu",
-    date: "November 28, 2024",
-    readTime: "5 min read",
-    category: "Culture & Art",
-    image: meditationImage,
-  },
-  {
-    title: "10 Hidden Trails Around Chokling Art House",
-    excerpt: "From gentle valley walks to challenging mountain treks, explore the pristine trails that showcase the Himalayan landscape in all its glory.",
-    author: "Priya Sharma",
-    date: "November 15, 2024",
-    readTime: "7 min read",
-    category: "Adventure",
-    image: trekkingImage,
-  },
-  {
-    title: "Living in Harmony: Himalayan Sustainability",
-    excerpt: "Learn how traditional Himalayan communities have practiced sustainable living for centuries, and how we honor these principles at our property.",
-    author: "Karma Dolma",
-    date: "November 5, 2024",
-    readTime: "6 min read",
-    category: "Sustainability",
-    image: heroImage,
-  },
-];
+import { DetailPopup } from "./ui/detail-popup";
+import { blogPostsData, getBlogDetailContent } from "@/data/blogData";
 
 const BlogSection = () => {
+  const [selectedPost, setSelectedPost] = useState<string | null>(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  const handleReadMore = (postId: string) => {
+    setSelectedPost(postId);
+    setIsPopupOpen(true);
+  };
+
+  const handleViewAll = () => {
+    // In a real application, this would navigate to a dedicated blog page
+    alert("View All Stories functionality - would navigate to dedicated blog page");
+  };
+
+  const handleClosePopup = () => {
+    setIsPopupOpen(false);
+    setSelectedPost(null);
+  };
+
   return (
     <section id="blog" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,8 +36,8 @@ const BlogSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {blogPosts.map((post, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          {blogPostsData.map((post, index) => (
             <article
               key={index}
               className="bg-card rounded-lg overflow-hidden shadow-card hover:shadow-elegant transition-all duration-500 hover:-translate-y-2 group"
@@ -91,7 +79,12 @@ const BlogSection = () => {
 
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">{post.readTime}</span>
-                  <Button variant="ghost" size="sm" className="gap-2 group/btn">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="gap-2 group/btn"
+                    onClick={() => handleReadMore(post.id)}
+                  >
                     Read More
                     <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
                   </Button>
@@ -103,11 +96,20 @@ const BlogSection = () => {
 
         {/* View All Button */}
         <div className="text-center">
-          <Button variant="outline" size="lg">
+          <Button variant="outline" size="lg" onClick={handleViewAll}>
             View All Stories
           </Button>
         </div>
       </div>
+
+      {/* Detail Popup */}
+      {selectedPost && (
+        <DetailPopup
+          isOpen={isPopupOpen}
+          onClose={handleClosePopup}
+          content={getBlogDetailContent(selectedPost)!}
+        />
+      )}
     </section>
   );
 };

@@ -1,34 +1,38 @@
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { Calendar, Users, Clock } from "lucide-react";
+import { DetailPopup } from "./ui/detail-popup";
+import { eventsData, getEventDetailContent } from "@/data/eventsData";
 
-const upcomingEvents = [
-  {
-    title: "Winter Yoga Retreat",
-    date: "Dec 15-20, 2024",
-    duration: "5 Days / 4 Nights",
-    participants: "Max 15 participants",
-    description: "Immersive yoga sessions, meditation, pranayama, and wellness workshops in the serene Himalayan winter.",
-    highlights: ["Daily yoga classes", "Guided meditation", "Ayurvedic meals", "Nature walks"],
-  },
-  {
-    title: "Himalayan Art Workshop",
-    date: "Jan 10-14, 2025",
-    duration: "4 Days / 3 Nights",
-    participants: "Max 12 participants",
-    description: "Learn traditional Thangka painting and Himalayan art techniques from master artisans.",
-    highlights: ["Expert instruction", "All materials included", "Cultural sessions", "Certificate of completion"],
-  },
-  {
-    title: "Wellness & Detox Retreat",
-    date: "Feb 5-11, 2025",
-    duration: "6 Days / 5 Nights",
-    participants: "Max 10 participants",
-    description: "Holistic detox program combining yoga, meditation, organic meals, and Ayurvedic treatments.",
-    highlights: ["Personalized wellness plan", "Ayurvedic consultations", "Detox meals", "Spa treatments"],
-  },
-];
+// Map the existing events to the new data structure
+const upcomingEvents = eventsData.map(event => ({
+  id: event.id,
+  title: event.title,
+  date: `${new Date(event.startDate).toLocaleDateString()} - ${new Date(event.endDate).toLocaleDateString()}`,
+  duration: event.duration,
+  participants: `Max ${event.maxParticipants} participants`,
+  description: event.description,
+  highlights: event.highlights.slice(0, 4), // Take first 4 highlights
+}));
 
 const EventsSection = () => {
+  const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  const handleViewDetails = (eventId: string) => {
+    setSelectedEvent(eventId);
+    setIsPopupOpen(true);
+  };
+
+  const handleInquire = (eventTitle: string) => {
+    window.open(`mailto:info@choklingartahouse.com?subject=Inquiry about ${eventTitle}`);
+  };
+
+  const handleClosePopup = () => {
+    setIsPopupOpen(false);
+    setSelectedEvent(null);
+  };
+
   return (
     <section id="events" className="py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,10 +88,20 @@ const EventsSection = () => {
 
                 {/* Action */}
                 <div className="flex flex-col justify-center items-start lg:items-center gap-4">
-                  <Button variant="secondary" size="lg" className="w-full lg:w-auto">
+                  <Button 
+                    variant="secondary" 
+                    size="lg" 
+                    className="w-full lg:w-auto"
+                    onClick={() => handleInquire(event.title)}
+                  >
                     Inquire Now
                   </Button>
-                  <Button variant="outline" size="lg" className="w-full lg:w-auto">
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="w-full lg:w-auto"
+                    onClick={() => handleViewDetails(event.id)}
+                  >
                     View Details
                   </Button>
                 </div>
@@ -110,6 +124,15 @@ const EventsSection = () => {
           </Button>
         </div>
       </div>
+
+      {/* Detail Popup */}
+      {selectedEvent && (
+        <DetailPopup
+          isOpen={isPopupOpen}
+          onClose={handleClosePopup}
+          content={getEventDetailContent(selectedEvent)!}
+        />
+      )}
     </section>
   );
 };

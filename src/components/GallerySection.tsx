@@ -4,6 +4,8 @@ import { Search, Play } from "lucide-react";
 import { AnimatedSection, AnimatedText } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
+import { DetailPopup } from "./ui/detail-popup";
+import { galleryData, getGalleryDetailContent } from "@/data/experiencesData";
 import heroImage from "@/assets/heroimg2.png";
 import roomImage from "@/assets/room-luxury.jpg";
 import meditationImage from "@/assets/meditation.jpg";
@@ -73,6 +75,8 @@ const GallerySection = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string | null>(null);
+  const [isGalleryPopupOpen, setIsGalleryPopupOpen] = useState(false);
   const { ref, inView } = useScrollAnimation(0.1);
 
   const filteredImages = activeCategory === "All" 
@@ -89,11 +93,27 @@ const GallerySection = () => {
   };
 
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % filteredImages.length);
+    setCurrentImageIndex((prev) => {
+      const nextIndex = (prev + 1) % filteredImages.length;
+      return nextIndex;
+    });
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + filteredImages.length) % filteredImages.length);
+    setCurrentImageIndex((prev) => {
+      const prevIndex = (prev - 1 + filteredImages.length) % filteredImages.length;
+      return prevIndex;
+    });
+  };
+
+  const handleViewFullGallery = () => {
+    setSelectedGalleryCategory('landscapes'); // Default to landscapes gallery
+    setIsGalleryPopupOpen(true);
+  };
+
+  const handleCloseGalleryPopup = () => {
+    setIsGalleryPopupOpen(false);
+    setSelectedGalleryCategory(null);
   };
 
   // Masonry grid layout calculation
@@ -275,6 +295,7 @@ const GallerySection = () => {
             className="px-8 py-3 bg-gradient-to-r from-gold to-primary text-primary-foreground font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
+            onClick={handleViewFullGallery}
           >
             View Full Gallery
           </motion.button>
@@ -292,6 +313,15 @@ const GallerySection = () => {
             />
           )}
         </AnimatePresence>
+
+        {/* Gallery Detail Popup */}
+        {selectedGalleryCategory && (
+          <DetailPopup
+            isOpen={isGalleryPopupOpen}
+            onClose={handleCloseGalleryPopup}
+            content={getGalleryDetailContent(selectedGalleryCategory)!}
+          />
+        )}
       </div>
     </AnimatedSection>
   );
