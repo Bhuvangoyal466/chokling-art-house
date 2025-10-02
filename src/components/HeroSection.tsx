@@ -63,7 +63,7 @@ const HeroSection = () => {
         
         {/* Dynamic Gradient Overlay */}
         <motion.div 
-          className="absolute inset-0 bg-gradient-to-br from-black/60 via-primary/60 to-secondary/40"
+          className="absolute inset-0 bg-gradient-to-br from-black/30 via-primary/60 to-secondary/40"
           animate={prefersReducedMotion ? {} : {
             backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
           }}

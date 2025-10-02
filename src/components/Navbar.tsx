@@ -4,6 +4,19 @@ import { Menu, X } from "lucide-react";
 import { AnimatedButton } from "./ui/animated-components";
 import { useScrollProgress, useReducedMotion } from "@/hooks/useAnimations";
 
+import {
+  Info,
+  BedDouble,
+  Utensils,
+  Sparkles,
+  CalendarDays,
+  Images,
+  Tag,
+  Leaf,
+  BookText,
+  Mail,
+} from "lucide-react";
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -12,12 +25,18 @@ const Navbar = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const navItems = [
-    { id: "about", label: "About" },
-    { id: "rooms", label: "Rooms" },
-    { id: "dining", label: "Dining" },
-    { id: "experiences", label: "Experiences" },
-    { id: "events", label: "Events" },
-    { id: "gallery", label: "Gallery" },
+    { id: "about", label: "About", icon: Info },
+    { id: "rooms", label: "Rooms", icon: BedDouble },
+    { id: "dining", label: "Dining", icon: Utensils },
+    { id: "experiences", label: "Experiences", icon: Sparkles },
+    { id: "events", label: "Events", icon: CalendarDays },
+    { id: "gallery", label: "Gallery", icon: Images },
+  ];
+  const mobileExtraItems = [
+    { id: "offers", label: "Special Offers", icon: Tag },
+    { id: "sustainability", label: "Sustainability", icon: Leaf },
+    { id: "blog", label: "Blog", icon: BookText },
+    { id: "contact", label: "Contact", icon: Mail },
   ];
 
   useEffect(() => {
@@ -85,62 +104,64 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1">
-              {navItems.map((item, index) => (
-                <motion.button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                    isScrolled ? "text-foreground" : "text-primary-foreground"
-                  } ${
-                    activeSection === item.id 
-                      ? "text-gold bg-gold/15 shadow-md" 
-                      : "hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25"
-                  }`}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <span className="relative z-10">{item.label}</span>
-                  
-                  {/* Active Indicator */}
-                  {activeSection === item.id && (
+              {navItems.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
+                      isScrolled ? "text-foreground" : "text-primary-foreground"
+                    } ${
+                      activeSection === item.id 
+                        ? "text-gold bg-gold/15 shadow-md" 
+                        : "hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25"
+                    }`}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <span className="relative z-10 flex items-center gap-2">
+                      <Icon size={18} className="inline-block" />
+                      {item.label}
+                    </span>
+                    {/* Active Indicator */}
+                    {activeSection === item.id && (
+                      <motion.div
+                        className="absolute bottom-1 left-1/2 w-10 h-0.5 bg-gold shadow-lg shadow-gold/50"
+                        initial={{ scaleX: 0, opacity: 0 }}
+                        animate={{ scaleX: 1, opacity: 1 }}
+                        exit={{ scaleX: 0, opacity: 0 }}
+                        transition={{ 
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 30,
+                          duration: 0.3
+                        }}
+                        style={{ x: "-50%", transformOrigin: "center" }}
+                      />
+                    )}
+                    {/* Enhanced Hover Background */}
                     <motion.div
-                      className="absolute bottom-0 left-1/2 w-2 h-2 bg-gold rounded-full shadow-lg shadow-gold/50"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ 
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 30,
-                        duration: 0.3
-                      }}
-                      style={{ x: "-50%" }}
+                      className="absolute inset-0 bg-gold/25 rounded-lg opacity-0 backdrop-blur-sm border border-gold/30"
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
                     />
-                  )}
-                  
-                  {/* Enhanced Hover Background */}
-                  <motion.div
-                    className="absolute inset-0 bg-gold/25 rounded-lg opacity-0 backdrop-blur-sm border border-gold/30"
-                    whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                  />
-                  
-                  {/* Hover Glow Effect */}
-                  <motion.div
-                    className="absolute inset-0 rounded-lg opacity-0"
-                    style={{
-                      background: "radial-gradient(circle at center, hsl(var(--gold) / 0.4) 0%, transparent 70%)",
-                      filter: "blur(8px)",
-                    }}
-                    whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.button>
-              ))}
-              
+                    {/* Hover Glow Effect */}
+                    <motion.div
+                      className="absolute inset-0 rounded-lg opacity-0"
+                      style={{
+                        background: "radial-gradient(circle at center, hsl(var(--gold) / 0.4) 0%, transparent 70%)",
+                        filter: "blur(8px)",
+                      }}
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  </motion.button>
+                );
+              })}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -206,31 +227,31 @@ const Navbar = () => {
                 exit={{ opacity: 0, height: 0, y: -20 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
               >
-                {navItems.concat([
-                  { id: "offers", label: "Special Offers" },
-                  { id: "sustainability", label: "Sustainability" },
-                  { id: "blog", label: "Blog" },
-                  { id: "contact", label: "Contact" },
-                ]).map((item, index) => (
-                  <motion.button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className="block w-full text-left text-foreground hover:text-white transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gold/20 hover:shadow-md hover:shadow-gold/20 relative group"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                    whileHover={{ x: 5 }}
-                  >
-                    <span className="relative z-10">{item.label}</span>
-                    {/* Mobile Hover Glow */}
-                    <motion.div
-                      className="absolute inset-0 rounded-lg opacity-0 border border-gold/30 bg-gold/15"
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </motion.button>
-                ))}
-                
+                {[...navItems, ...mobileExtraItems].map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.button
+                      key={item.id}
+                      onClick={() => scrollToSection(item.id)}
+                      className="block w-full text-left text-foreground hover:text-white transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gold/20 hover:shadow-md hover:shadow-gold/20 relative group"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: index * 0.05 }}
+                      whileHover={{ x: 5 }}
+                    >
+                      <span className="relative z-10 flex items-center gap-2">
+                        <Icon size={18} className="inline-block" />
+                        {item.label}
+                      </span>
+                      {/* Mobile Hover Glow */}
+                      <motion.div
+                        className="absolute inset-0 rounded-lg opacity-0 border border-gold/30 bg-gold/15"
+                        whileHover={{ opacity: 1 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </motion.button>
+                  );
+                })}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

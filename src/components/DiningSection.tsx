@@ -1,20 +1,23 @@
-import { Coffee, UtensilsCrossed, Leaf, Wine, Cake, Sprout } from "lucide-react";
+import { Coffee, UtensilsCrossed, Leaf, Wine, Cake, Sprout, MapPin, Clock, Phone } from "lucide-react";
 
 const menuHighlights = [
   {
-    category: "Rooftop Café",
+    category: "Silk Route Café",
     icon: Coffee,
-    dishes: ["Himalayan Tea (₹60)", "Fresh Breakfast (₹250)", "Local Snacks", "Mountain View Dining"],
+    dishes: ["Himalayan Tea & High Tea Service", "Home-style Himachali Dishes", "Indian & Continental Breakfast", "Authentic Himalayan Flavors"],
+    image: "/placeholder.svg", // Add actual dining image path
   },
   {
-    category: "In-House Restaurant",
+    category: "Rooftop Restaurant",
     icon: UtensilsCrossed,
-    dishes: ["Home-style Cooking", "Traditional Indian Cuisine", "Continental Options", "Room Service Available"],
+    dishes: ["Views of Chokling Monastery", "Mountain Views Dining", "Open-air Terrace Experience", "Room Service Available"],
+    image: "/placeholder.svg", // Add actual rooftop dining image path
   },
   {
     category: "Guest Favorites",
     icon: Leaf,
-    dishes: ["Delicious & Affordable Food", "Local Himalayan Flavors", "Fresh Ingredients", "Dietary Accommodations"],
+    dishes: ["Home-cooked Taste", "Good Value for Money", "Packed Lunches on Request", "Dietary Accommodations"],
+    image: "/placeholder.svg", // Add actual food image path
   },
 ];
 
@@ -28,36 +31,59 @@ const DiningSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Savor authentic Himachali flavors and international cuisine prepared with locally sourced ingredients
+            Experience home-style Himachali cuisine at Silk Route Café with stunning views of Chokling Monastery and the Himalayan mountains
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Dining Story */}
           <div className="space-y-6">
             <h3 className="text-3xl font-heading font-semibold text-primary">
-              A Culinary Journey
+              Silk Route Café
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Our in-house restaurant serves delicious, home-style cooking that guests consistently 
-              praise for its taste and affordability. We focus on authentic Himalayan flavors and 
-              traditional Indian cuisine, prepared with care and attention to quality.
+              Our rooftop restaurant serves home-style Himachali food alongside popular Indian and 
+              continental dishes. Guests frequently praise the authentic, home-cooked taste and the 
+              café's scenic ambiance with breathtaking views of Chokling Monastery and the Himalayan foothills.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Enjoy your meals at our rooftop café with spectacular mountain views, or order 
-              in-room dining for a cozy experience. Our kitchen caters to various dietary 
-              preferences and provides excellent value for money, making every meal a memorable 
-              part of your mountain retreat.
+              Enjoy breakfast, tea & light bites on the terrace while soaking in the mountain views. 
+              Our kitchen focuses on authentic Himalayan flavors prepared with care, offering excellent 
+              value for money that guests consistently appreciate.
             </p>
+            
+            {/* Featured Image */}
+            <div className="relative rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src="/placeholder.svg" 
+                alt="Silk Route Café rooftop dining with mountain views" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            </div>
+            
             <div className="bg-muted/50 p-6 rounded-lg">
-              <h4 className="font-heading font-semibold text-primary mb-2">
-                Dining Options
+              <h4 className="font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+                <MapPin size={20} className="text-gold" />
+                Dining Services
               </h4>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>Rooftop Café with Mountain Views</li>
-                <li>In-Room Dining Available</li>
-                <li>Breakfast Options (₹250 avg)</li>
-                <li>Tea & Snacks (₹60 for tea)</li>
+              <ul className="space-y-2 text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Rooftop Café with Monastery & Mountain Views
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Room Service & In-Room Dining
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Breakfast Options (Continental/À-la-carte)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Packed Lunches & Takeaway on Request
+                </li>
               </ul>
             </div>
           </div>
@@ -69,24 +95,37 @@ const DiningSection = () => {
               return (
                 <div
                   key={index}
-                  className="bg-card p-6 rounded-lg shadow-card hover:shadow-elegant transition-all duration-300"
+                  className="bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 overflow-hidden"
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
-                      <Icon className="text-gold" size={24} />
+                  {/* Image Section */}
+                  <div className="relative h-40">
+                    <img 
+                      src={menu.image} 
+                      alt={`${menu.category} dining experience`}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
+                    <div className="absolute top-4 left-4 flex items-center gap-3">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                        <Icon className="text-white" size={24} />
+                      </div>
+                      <h4 className="text-xl font-heading font-semibold text-white">
+                        {menu.category}
+                      </h4>
                     </div>
-                    <h4 className="text-xl font-heading font-semibold text-primary">
-                      {menu.category}
-                    </h4>
                   </div>
-                  <ul className="space-y-2">
-                    {menu.dishes.map((dish, i) => (
-                      <li key={i} className="flex items-center gap-2 text-muted-foreground">
-                        <span className="w-2 h-2 bg-gold rounded-full"></span>
-                        {dish}
-                      </li>
-                    ))}
-                  </ul>
+                  
+                  {/* Content Section */}
+                  <div className="p-6">
+                    <ul className="space-y-3">
+                      {menu.dishes.map((dish, i) => (
+                        <li key={i} className="flex items-center gap-3 text-muted-foreground">
+                          <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0"></span>
+                          <span className="text-sm leading-relaxed">{dish}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               );
             })}
@@ -95,41 +134,51 @@ const DiningSection = () => {
 
         {/* Special Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="mb-3 text-primary">
-              <Wine size={48} />
+          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
+            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
+              <Coffee className="text-gold" size={32} />
             </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
-              Wine & Beverages
+              Himalayan Tea Service
             </h4>
             <p className="text-muted-foreground text-sm">
-              Curated selection of wines, local brews, and signature cocktails
+              Local Himalayan tea and complimentary evening tea service for guests
             </p>
           </div>
 
-          <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="mb-3 text-primary">
-              <Cake size={48} />
+          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
+            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
+              <Clock className="text-gold" size={32} />
             </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
-              Special Occasions
+              Flexible Dining
             </h4>
             <p className="text-muted-foreground text-sm">
-              Customized menus for birthdays, anniversaries, and celebrations
+              Room service, packed lunches on request, and various breakfast options
             </p>
           </div>
 
-          <div className="bg-card p-6 rounded-lg shadow-card text-center">
-            <div className="mb-3 text-primary">
-              <Sprout size={48} />
+          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
+            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
+              <Phone className="text-gold" size={32} />
             </div>
             <h4 className="font-heading font-semibold text-primary mb-2">
-              Farm Fresh
+              Local Connections
             </h4>
             <p className="text-muted-foreground text-sm">
-              Ingredients from our organic garden and local farmers
+              Staff assistance with activity arrangements and local dining recommendations
             </p>
           </div>
+        </div>
+
+        {/* Guest Reviews Highlight */}
+        <div className="mt-16 bg-gradient-to-r from-gold/5 to-primary/5 rounded-lg p-8 text-center">
+          <blockquote className="text-lg italic text-muted-foreground mb-4">
+            "Guests frequently praise the authentic, home-cooked taste and the café's scenic ambiance"
+          </blockquote>
+          <p className="text-sm text-muted-foreground">
+            — Based on guest reviews across multiple platforms
+          </p>
         </div>
       </div>
     </section>

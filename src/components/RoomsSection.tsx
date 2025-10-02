@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { MapPin, Users, Ruler } from "lucide-react";
+import { useState } from "react";
+import { MapPin, Users, Ruler, Bed, Bath, Wifi, Coffee, Car, Eye, Home, Crown, Utensils, Wind } from "lucide-react";
 import { AnimatedSection, AnimatedText, AnimatedCard, AnimatedButton } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
@@ -7,62 +8,227 @@ import roomImage from "@/assets/room-luxury.jpg";
 
 const rooms = [
   {
-    name: "6 Bed Mixed Dormitory",
-    description: "Budget-friendly shared accommodation with comfortable bunk beds, daily housekeeping, Wi-Fi, and shared bathroom facilities",
-    price: "₹810",
-    amenities: ["Bunk Bed", "Wi-Fi", "Daily Housekeeping", "Shared Bathroom", "Mineral Water", "Iron/Ironing Board"],
+    id: 1,
+    name: "6-Bed Mixed Dormitory",
+    category: "Dormitory",
+    description: "Budget-friendly shared accommodation with comfortable bunk beds, daily housekeeping, Wi-Fi, and shared bathroom facilities. Perfect for backpackers and solo travelers.",
+    amenities: [
+      { name: "Bunk Bed", icon: Bed },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Shared Bathroom", icon: Bath },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Iron/Ironing Board", icon: Home },
+      { name: "Lockers", icon: Home }
+    ],
     image: roomImage,
     size: "Shared Space",
     occupancy: "1 Guest",
-    gradient: "from-secondary/8 to-secondary/4",
-    borderColor: "border-secondary/20",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
     featured: false,
   },
   {
-    name: "Deluxe Room - Monastery View",
-    description: "Comfortable private room with stunning monastery and mountain views, king bed, daily housekeeping, and modern amenities",
-    price: "₹2,714",
-    amenities: ["King Bed", "Monastery View", "Mountain View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
+    id: 2,
+    name: "Triple Sharing Mixed Dormitory",
+    category: "Dormitory",
+    description: "Comfortable 3-bed mixed dormitory with shared facilities and essential amenities for a pleasant stay.",
+    amenities: [
+      { name: "3 Beds", icon: Bed },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Shared Bathroom", icon: Bath },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Iron/Ironing Board", icon: Home },
+      { name: "In-room Dining", icon: Utensils }
+    ],
+    image: roomImage,
+    size: "Shared Space",
+    occupancy: "1 Guest",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 3,
+    name: "Female Triple Share Dormitory",
+    category: "Dormitory",
+    description: "Safe and comfortable female-only dormitory with 3 beds, perfect for solo female travelers seeking a secure environment.",
+    amenities: [
+      { name: "3 Beds", icon: Bed },
+      { name: "Female Only", icon: Users },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Shared Bathroom", icon: Bath },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Iron/Ironing Board", icon: Home }
+    ],
+    image: roomImage,
+    size: "Shared Space",
+    occupancy: "1 Guest",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 4,
+    name: "Twin Bed Dormitory with Balcony",
+    category: "Dormitory Premium",
+    description: "Upgraded twin dormitory featuring a private balcony with stunning mountain views and enhanced amenities for a comfortable stay.",
+    amenities: [
+      { name: "Twin Bed", icon: Bed },
+      { name: "Private Balcony", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Laundry Service", icon: Home },
+      { name: "Heater (Winter)", icon: Wind }
+    ],
+    image: roomImage,
+    size: "Shared with Balcony",
+    occupancy: "1-2 Guests",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 5,
+    name: "Deluxe Room - King Bed",
+    category: "Private Room",
+    description: "Spacious private room with king bed, private bathroom, and modern amenities for couples or guests seeking comfort and privacy.",
+    amenities: [
+      { name: "King Bed", icon: Bed },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Laundry Service", icon: Home },
+      { name: "Heater (Seasonal)", icon: Wind }
+    ],
     image: roomImage,
     size: "Private Room",
     occupancy: "2 Adults",
-    gradient: "from-gold/12 to-gold/6",
-    borderColor: "border-gold/30",
-    featured: true,
-  },
-  {
-    name: "Twin Bed Dormitory with Balcony",
-    description: "Shared room with twin beds, private balcony, stunning mountain views, and all essential amenities for a comfortable stay",
-    price: "₹1,457",
-    amenities: ["Twin Bed", "Balcony", "Mountain View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
-    image: roomImage,
-    size: "Shared with Balcony",
-    occupancy: "2 Adults",
-    gradient: "from-primary/8 to-primary/4",
-    borderColor: "border-primary/20",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
     featured: false,
   },
   {
-    name: "Luxury Studio - Monastery View",
-    description: "Premium studio accommodation with monastery and mountain views, air conditioning, and luxury amenities for the ultimate comfort",
-    price: "₹3,529",
-    amenities: ["Double Bed", "Air Conditioning", "Monastery View", "Wi-Fi", "Daily Housekeeping", "Mineral Water"],
+    id: 6,
+    name: "Deluxe Room - Monastery & Mountain View",
+    category: "Private Room",
+    description: "Private room with breathtaking monastery and mountain views, king bed, and premium amenities for an unforgettable experience.",
+    amenities: [
+      { name: "King Bed", icon: Bed },
+      { name: "Monastery View", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Laundry Service", icon: Home }
+    ],
     image: roomImage,
-    size: "Studio",
+    size: "Private Room",
     occupancy: "2 Adults",
-    gradient: "from-accent/8 to-accent/4",
-    borderColor: "border-accent/20",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: true,
+  },
+  {
+    id: 7,
+    name: "Deluxe Room with Kitchen - Monastery View",
+    category: "Private Room",
+    description: "Self-catering room with kitchenette, stunning monastery and mountain views, perfect for extended stays and culinary enthusiasts.",
+    amenities: [
+      { name: "King Bed", icon: Bed },
+      { name: "Kitchenette", icon: Utensils },
+      { name: "Monastery View", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "In-room Dining", icon: Utensils },
+      { name: "Laundry Service", icon: Home }
+    ],
+    image: roomImage,
+    size: "Private Room + Kitchen",
+    occupancy: "2 Adults",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 8,
+    name: "Suite Room - Monastery & Mountain View",
+    category: "Luxury Suite",
+    description: "Spacious suite with separate living area, king bed, and panoramic monastery and mountain views for the ultimate luxury experience.",
+    amenities: [
+      { name: "King Bed", icon: Bed },
+      { name: "Living Area", icon: Home },
+      { name: "Monastery View", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Iron/Ironing Board", icon: Home },
+      { name: "Laundry Service", icon: Home },
+      { name: "Heater Available", icon: Wind }
+    ],
+    image: roomImage,
+    size: "Suite",
+    occupancy: "2 Adults",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 9,
+    name: "Luxury Studio - Monastery & Mountain View",
+    category: "Luxury Suite",
+    description: "Premium studio apartment with balcony/terrace, air conditioning, and luxury amenities offering the finest accommodation experience.",
+    amenities: [
+      { name: "Studio Layout", icon: Home },
+      { name: "Air Conditioning", icon: Wind },
+      { name: "Balcony/Terrace", icon: Eye },
+      { name: "Monastery View", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "Mineral Water", icon: Coffee },
+      { name: "Iron/Ironing Board", icon: Home },
+      { name: "Laundry Service", icon: Home }
+    ],
+    image: roomImage,
+    size: "Luxury Studio",
+    occupancy: "2 Adults",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
     featured: false,
   },
 ];
 
 const RoomsSection = () => {
   const { ref, inView } = useScrollAnimation(0.1);
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const handleBooking = (roomName: string) => {
-    // Redirect to MakeMyTrip or booking platform
-    window.open("https://www.makemytrip.com/hotels/chokling_arthouse_the_treasure_of_himalayas-details-bir_billing.html", "_blank");
-  };
+  const filteredRooms = selectedCategory === "All" 
+    ? rooms 
+    : rooms.filter(room => {
+        if (selectedCategory === "Dormitory") {
+          return room.category === "Dormitory" || room.category === "Dormitory Premium";
+        }
+        return room.category === selectedCategory;
+      });
 
   return (
     <AnimatedSection 
@@ -116,13 +282,13 @@ const RoomsSection = () => {
         <div className="text-center mb-16">
           <AnimatedText
             variant="slide"
-            className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold bg-gradient-to-r from-primary via-amber-600 to-orange-600 bg-clip-text text-transparent mb-6"
           >
             Rooms & Suites
           </AnimatedText>
           
           <motion.div 
-            className="w-24 h-1 bg-gold mx-auto mb-6"
+            className="w-24 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mb-6 rounded-full"
             initial={{ width: 0 }}
             animate={inView ? { width: 96 } : { width: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
@@ -132,129 +298,162 @@ const RoomsSection = () => {
           <AnimatedText
             variant="fade"
             delay={0.3}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
           >
-            Each room is thoughtfully designed to blend comfort with cultural authenticity
+            From budget-friendly dormitories to luxury suites with monastery views, discover your perfect sanctuary in the heart of the Himalayas
           </AnimatedText>
+          
+          {/* Room Stats */}
+          <motion.div
+            className="flex justify-center items-center gap-8 mt-8 text-sm text-gray-500"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
+            <div className="flex items-center gap-2">
+              <Bed size={16} className="text-amber-500" />
+              <span>9 Room Types</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Eye size={16} className="text-amber-500" />
+              <span>Mountain & Monastery Views</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Crown size={16} className="text-amber-500" />
+              <span>Budget to Luxury Options</span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Room Categories Filter */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex bg-card/50 backdrop-blur-sm rounded-full p-1 border border-border/20">
+            {["All", "Dormitory", "Private Room", "Luxury Suite"].map((category, index) => (
+              <motion.button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                  category === selectedCategory 
+                    ? "bg-primary text-primary-foreground shadow-md" 
+                    : "text-muted-foreground hover:text-primary hover:bg-primary/10"
+                }`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {category}
+              </motion.button>
+            ))}
+          </div>
         </div>
 
         {/* Rooms Grid */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8"
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
+          key={selectedCategory}
         >
-          {rooms.map((room, index) => (
+          {filteredRooms.map((room, index) => (
             <motion.div
-              key={index}
+              key={room.id}
               variants={staggerItem}
-              className={`group ${room.featured ? 'md:col-span-2 lg:col-span-1 xl:col-span-2' : ''}`}
+              className={`group ${room.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}
             >
               <AnimatedCard
                 hoverEffect="lift"
-                className={`bg-gradient-to-br ${room.gradient} bg-card/90 backdrop-blur-sm border ${room.borderColor} rounded-xl overflow-hidden shadow-card hover:shadow-elegant transition-all duration-500 h-full relative ${room.featured ? 'ring-2 ring-gold/30' : ''}`}
+                className={`bg-gradient-to-br ${room.gradient} backdrop-blur-sm border ${room.borderColor} rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full relative ${room.featured ? 'ring-2 ring-amber-300/50 transform scale-[1.02]' : ''}`}
               >
+                {/* Category Badge */}
+                <motion.div
+                  className={`absolute top-4 left-4 z-20 px-3 py-1 ${room.categoryColor} text-xs font-semibold rounded-full shadow-sm`}
+                  initial={{ scale: 0, x: -10 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                >
+                  {room.category}
+                </motion.div>
+
                 {/* Featured Badge */}
                 {room.featured && (
                   <motion.div
-                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-gold text-primary-foreground text-xs font-semibold rounded-full"
+                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-bold rounded-full shadow-lg"
                     initial={{ scale: 0, rotate: -10 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                   >
-                    Most Popular
+                    ⭐ Most Popular
                   </motion.div>
                 )}
 
                 {/* Image Section */}
-                <div className={`relative overflow-hidden ${room.featured ? 'h-80' : 'h-64'}`}>
+                <div className="relative overflow-hidden h-56">
                   <motion.img
                     src={room.image}
                     alt={room.name}
                     className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
                   />
                   
                   {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-                  
-                  {/* Price Badge */}
-                  <motion.div
-                    className="absolute bottom-4 left-4 bg-card/95 backdrop-blur-sm px-4 py-2 rounded-full border border-border/20"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                  >
-                    <span className="text-xl font-heading font-bold text-primary">
-                      {room.price}
-                    </span>
-                    <span className="text-sm text-muted-foreground">/night</span>
-                  </motion.div>
-                  
-                  {/* Hover Overlay */}
-                  <motion.div
-                    className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    initial={false}
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 </div>
                 
                 {/* Content Section */}
                 <div className="p-6">
-                  <h3 className="text-2xl font-heading font-semibold text-primary mb-3 group-hover:text-gold transition-colors duration-300">
-                    {room.name}
-                  </h3>
-                  
-                  {/* Room Details */}
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                    <div className="flex items-center gap-1">
-                      <Ruler size={14} />
-                      <span>{room.size}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Users size={14} />
-                      <span>{room.occupancy}</span>
+                  {/* Room Title */}
+                  <div className="mb-4">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-600 transition-colors duration-300">
+                      {room.name}
+                    </h3>
+                    
+                    {/* Room Details */}
+                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                      <div className="flex items-center gap-1">
+                        <Ruler size={14} className="text-gray-400" />
+                        <span>{room.size}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Users size={14} className="text-gray-400" />
+                        <span>{room.occupancy}</span>
+                      </div>
                     </div>
                   </div>
                   
-                  <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
+                  <p className="text-gray-700 mb-6 leading-relaxed text-sm">
                     {room.description}
                   </p>
                   
-                  {/* Amenities */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {room.amenities.slice(0, 4).map((amenity, i) => (
-                      <motion.span
-                        key={i}
-                        className="px-3 py-1 bg-muted/30 text-muted-foreground text-xs rounded-full border border-border/30 hover:bg-primary/10 hover:text-primary transition-colors duration-300"
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                      >
-                        {amenity}
-                      </motion.span>
-                    ))}
-                    {room.amenities.length > 4 && (
-                      <span className="px-3 py-1 bg-muted/40 text-muted-foreground text-xs rounded-full border border-border/30">
-                        +{room.amenities.length - 4} more
-                      </span>
-                    )}
+                  {/* Amenities Grid */}
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-gray-900 mb-3">Amenities</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      {room.amenities.slice(0, 6).map((amenity, i) => {
+                        const IconComponent = amenity.icon;
+                        return (
+                          <motion.div
+                            key={i}
+                            className="flex items-center gap-2 text-xs text-gray-600 p-2 bg-white/50 rounded-lg hover:bg-white/80 transition-colors duration-200"
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ type: "spring", stiffness: 300 }}
+                          >
+                            <IconComponent size={12} className="text-gray-500 flex-shrink-0" />
+                            <span className="truncate">{amenity.name}</span>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  
-                  {/* Book Button */}
-                  <AnimatedButton
-                    variant="default"
-                    magnetic
-                    onClick={() => handleBooking(room.name)}
-                    className="w-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:from-gold hover:to-primary"
-                  >
-                    Book Now
-                  </AnimatedButton>
                 </div>
                 
                 {/* Card Border Effect */}
                 <motion.div
-                  className={`absolute inset-0 rounded-xl border-2 ${room.featured ? 'border-gold/30 group-hover:border-gold/50' : 'border-primary/0 group-hover:border-primary/20'} transition-all duration-500`}
+                  className={`absolute inset-0 rounded-2xl border-2 ${
+                    room.featured 
+                      ? 'border-amber-300/30 group-hover:border-amber-400/60' 
+                      : 'border-transparent group-hover:border-gray-200'
+                  } transition-all duration-500`}
                   initial={false}
                 />
               </AnimatedCard>

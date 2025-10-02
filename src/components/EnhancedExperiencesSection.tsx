@@ -1,81 +1,129 @@
 import { Button } from "./ui/button";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
-import { Palette, Church, Heart, Mountain, Sunrise, Flower, Clock } from "lucide-react";
+import { 
+  Compass, 
+  Church, 
+  Heart, 
+  Mountain, 
+  Sunrise, 
+  Flower, 
+  Clock, 
+  MapPin,
+  Camera,
+  TreePine,
+  Bike,
+  Tent,
+  Coffee,
+  Star,
+  Users,
+  Leaf,
+  Phone
+} from "lucide-react";
 
 const experienceCategories = [
   {
-    category: "Cultural Experiences",
-    icon: Palette,
-    color: "gold",
-    experiences: [
-      {
-        title: "Chokling Monastery Visit",
-        description: "Explore the historic monastery directly opposite our property",
-        duration: "1-2 hours",
-        image: meditationImage,
-      },
-      {
-        title: "Local Market Tours",
-        description: "Walk to nearby Bir Chowgan Market and local cafés",
-        duration: "2-3 hours",
-        image: trekkingImage,
-      },
-      {
-        title: "Tea Garden Visits",
-        description: "Visit Bir Tea Factory & Tea Gardens in the area",
-        duration: "Half day",
-        image: meditationImage,
-      },
-    ],
-  },
-  {
     category: "Adventure & Nature",
     icon: Mountain,
-    color: "secondary",
+    color: "from-emerald-500 to-teal-600",
     experiences: [
       {
         title: "Paragliding Adventure",
-        description: "Just 3 minutes walk to world-famous Bir Billing Paragliding",
+        description: "Tandem paragliding flights from Bir-Billing with short walks to take-off points",
         duration: "Half day",
         image: trekkingImage,
+        icon: Compass,
       },
       {
-        title: "Mountain Views",
-        description: "Enjoy spectacular monastery and mountain views from your room",
-        duration: "All day",
-        image: meditationImage,
-      },
-      {
-        title: "Nature Walks",
-        description: "Peaceful walks through the serene Himalayan environment",
+        title: "Nature Walks & Short Treks",
+        description: "Gentle forest or village walks with beautiful ridgelines, ideal for sunrise/sunset",
         duration: "1-2 hours",
         image: meditationImage,
+        icon: TreePine,
+      },
+      {
+        title: "Mountain Biking & Cycling",
+        description: "Ride through local trails and village roads toward Billing with scenic offroad routes",
+        duration: "2-4 hours",
+        image: trekkingImage,
+        icon: Bike,
+      },
+      {
+        title: "Camping & Glamping",
+        description: "Overnight nature stays with bonfire, stargazing and rural immersion experiences",
+        duration: "Overnight",
+        image: meditationImage,
+        icon: Tent,
       },
     ],
   },
   {
-    category: "Comfort & Convenience",
-    icon: Heart,
-    color: "accent",
+    category: "Cultural & Spiritual",
+    icon: Church,
+    color: "from-amber-500 to-orange-600",
     experiences: [
       {
-        title: "Rooftop Café",
-        description: "Enjoy delicious food with spectacular mountain views",
+        title: "Chokling Monastery Visit",
+        description: "Located directly opposite the property - observe monastery life, rituals, and chants",
+        duration: "1-2 hours",
+        image: meditationImage,
+        icon: Church,
+      },
+      {
+        title: "Nearby Monasteries & Spiritual Sites",
+        description: "Explore Paplung Sherabling and other monasteries to understand Buddhist culture",
+        duration: "Half day",
+        image: meditationImage,
+        icon: Flower,
+      },
+      {
+        title: "Local Market & Village Walks",
+        description: "Walk through Tibetan Colony, Bir Chowgan, interact with artisans and local life",
+        duration: "2-3 hours",
+        image: trekkingImage,
+        icon: Users,
+      },
+      {
+        title: "Tea Garden & Factory Visit",
+        description: "Explore local tea gardens and Bir Tea Factory, observe processing among plantations",
+        duration: "Half day",
+        image: meditationImage,
+        icon: Leaf,
+      },
+    ],
+  },
+  {
+    category: "Relaxation & Comfort",
+    icon: Heart,
+    color: "from-rose-500 to-pink-600",
+    experiences: [
+      {
+        title: "Rooftop Café Scenic Dining",
+        description: "Eat and drink while enjoying mountain views and Chokling Monastery vistas",
         duration: "All day",
         image: trekkingImage,
+        icon: Coffee,
       },
       {
-        title: "Peaceful Environment",
-        description: "Clean, quiet setting perfect for relaxation and reflection",
+        title: "Peaceful Quiet Environment",
+        description: "Tranquil surroundings with less traffic, natural sounds, and clean mountain air",
         duration: "Always",
-        image: trekkingImage,
+        image: meditationImage,
+        icon: Sunrise,
       },
       {
-        title: "Local Connections",
-        description: "Meet fellow travelers and connect with the local community",
-        duration: "Throughout stay",
-        image: trekkingImage,
+        title: "Stargazing & Evening Atmosphere",
+        description: "Clear mountain skies with low light pollution for relaxing evenings",
+        duration: "Evening",
+        image: meditationImage,
+        icon: Star,
+      },
+      {
+        title: "Yoga & Meditation Workshops",
+        description: "Spiritual retreat opportunities, meditation, and quiet time in monastery spaces",
+        duration: "1-3 hours",
+        image: meditationImage,
+        icon: Heart,
       },
     ],
   },
@@ -85,83 +133,144 @@ const EnhancedExperiencesSection = () => {
   return (
     <section id="experiences" className="py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
             Experiences & Activities
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Discover authentic Himalayan experiences right from our prime location in Bir
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Discover experiences that give you an authentic taste of Himalayan life — culture, nature, 
+            adventure — all easily accessible from the hotel
           </p>
+          <div className="mt-8 flex justify-center">
+            <div className="bg-gradient-to-r from-gold/20 to-primary/20 px-6 py-2 rounded-full">
+              <span className="text-sm font-medium text-primary">Adventure • Culture • Relaxation</span>
+            </div>
+          </div>
         </div>
 
-        <div className="space-y-16">
+        <div className="space-y-20">
           {experienceCategories.map((category, catIndex) => {
-            const Icon = category.icon;
+            const CategoryIcon = category.icon;
             return (
-              <div key={catIndex}>
-                {/* Category Header */}
-                <div className="flex items-center gap-4 mb-8">
-                  <div className={`w-12 h-12 bg-${category.color}/20 rounded-full flex items-center justify-center`}>
-                    <Icon className={`text-${category.color}`} size={24} />
+              <div key={catIndex} className="relative">
+                {/* Category Header with Enhanced Design */}
+                <div className="text-center mb-12">
+                  <div className={`inline-flex items-center gap-4 px-8 py-4 rounded-full mb-6`}>
+                    <div className={`w-14 h-14 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center shadow-lg`}>
+                      <CategoryIcon className="text-white" size={28} />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-primary">
+                      {category.category}
+                    </h3>
                   </div>
-                  <h3 className="text-3xl font-heading font-bold text-primary">
-                    {category.category}
-                  </h3>
                 </div>
 
-                {/* Experiences Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {category.experiences.map((exp, expIndex) => (
-                    <div
-                      key={expIndex}
-                      className="bg-card rounded-lg overflow-hidden shadow-card hover:shadow-elegant transition-all duration-500 hover:-translate-y-2 group"
-                    >
-                      <div className="relative overflow-hidden h-48">
-                        <img
-                          src={exp.image}
-                          alt={exp.title}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
-                        <div className="absolute bottom-4 left-4 right-4">
-                          <span className="text-xs text-primary-foreground/80 flex items-center gap-1">
-                            <Clock size={12} /> {exp.duration}
-                          </span>
+                {/* Enhanced Experiences Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {category.experiences.map((exp, expIndex) => {
+                    const ExpIcon = exp.icon;
+                    return (
+                      <div
+                        key={expIndex}
+                        className="bg-card rounded-xl overflow-hidden shadow-card hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-border/50"
+                      >
+                        {/* Image Section with Overlay */}
+                        <div className="relative overflow-hidden h-44">
+                          <img
+                            src={exp.image}
+                            alt={exp.title}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          />
+                          <div className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent`} />
+                          
+                          {/* Duration Badge */}
+                          <div className="absolute top-3 right-3">
+                            <div className="bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
+                              <Clock size={12} className="text-gold" />
+                              <span className="font-medium">{exp.duration}</span>
+                            </div>
+                          </div>
+
+                          
+
+                          {/* Bottom Icon */}
+                          <div className="absolute bottom-3 left-3">
+                            <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                              <ExpIcon className="text-white" size={20} />
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Content Section */}
+                        <div className="p-5">
+                          <h4 className="text-lg font-heading font-semibold text-primary mb-2 line-clamp-2">
+                            {exp.title}
+                          </h4>
+                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+                            {exp.description}
+                          </p>
                         </div>
                       </div>
-                      
-                      <div className="p-6">
-                        <h4 className="text-xl font-heading font-semibold text-primary mb-2">
-                          {exp.title}
-                        </h4>
-                        <p className="text-muted-foreground text-sm mb-4">
-                          {exp.description}
-                        </p>
-                        <Button variant="outline" size="sm" className="w-full">
-                          Learn More
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
+
+                {/* Category Separator */}
+                {catIndex < experienceCategories.length - 1 && (
+                  <div className="mt-16 flex justify-center">
+                    <div className="w-32 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
 
-        {/* Custom Experience CTA */}
-        <div className="mt-16 bg-muted/50 p-8 rounded-lg text-center">
-          <h3 className="text-2xl font-heading font-semibold text-primary mb-4">
-            Want a Personalized Experience?
-          </h3>
-          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Our team can curate custom itineraries combining multiple activities, 
-            arranging private sessions, or organizing special cultural experiences.
-          </p>
-          <Button variant="secondary" size="lg">
-            Request Custom Itinerary
-          </Button>
+        {/* Enhanced CTA Section */}
+        <div className="mt-20">
+          <div className="bg-gradient-to-r from-primary/5 via-gold/5 to-primary/5 rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
+            {/* Background Pattern */}
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute top-4 left-4"><Mountain size={24} /></div>
+              <div className="absolute top-8 right-8"><Church size={20} /></div>
+              <div className="absolute bottom-6 left-8"><TreePine size={18} /></div>
+              <div className="absolute bottom-4 right-4"><Star size={22} /></div>
+            </div>
+            
+            <div className="relative z-10">
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 bg-gold/20 text-gold px-4 py-2 rounded-full text-sm font-medium mb-4">
+                  <Camera size={16} />
+                  Personalized Adventures
+                </div>
+              </div>
+              
+              <h3 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-4">
+                Create Your Perfect Himalayan Experience
+              </h3>
+              <p className="text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+                Our local team can help arrange paragliding sessions, monastery visits, tea garden tours, 
+                and trekking adventures. We'll customize activities based on weather, your preferences, 
+                and seasonal availability.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button size="lg" className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70">
+                  <Users size={18} className="mr-2" />
+                  Plan My Activities
+                </Button>
+                <Button variant="outline" size="lg">
+                  <Phone className="mr-2" size={18} />
+                  Speak with Local Guide
+                </Button>
+              </div>
+              
+              <div className="mt-6 text-sm text-muted-foreground">
+                <span className="italic">*Durations may vary based on individual pace, weather, and season</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
