@@ -248,7 +248,7 @@ const RoomsSection = () => {
                     onClick={() => handleBooking(room.name)}
                     className="w-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:from-gold hover:to-primary"
                   >
-                    Book Now on MakeMyTrip
+                    Book Now
                   </AnimatedButton>
                 </div>
                 

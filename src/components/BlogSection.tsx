@@ -1,6 +1,6 @@
 import { Button } from "./ui/button";
 import { Calendar, User, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-himalaya.jpg";
+import heroImage from "@/assets/heroimg2.png";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
 

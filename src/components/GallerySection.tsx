@@ -4,7 +4,7 @@ import { Search, Play } from "lucide-react";
 import { AnimatedSection, AnimatedText } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
-import heroImage from "@/assets/hero-himalaya.jpg";
+import heroImage from "@/assets/heroimg2.png";
 import roomImage from "@/assets/room-luxury.jpg";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";

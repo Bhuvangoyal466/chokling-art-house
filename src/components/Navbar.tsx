@@ -73,9 +73,10 @@ const Navbar = () => {
             {/* Animated Logo */}
             <div className="flex-shrink-0">
               <h1 
-                className={`text-2xl md:text-3xl font-heading font-bold cursor-pointer ${
+                className={`text-2xl md:text-3xl cursor-pointer ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
                 }`}
+                style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
                 onClick={() => scrollToSection("hero")}
               >
                 Chokling Art House
@@ -88,10 +89,12 @@ const Navbar = () => {
                 <motion.button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg ${
+                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
                     isScrolled ? "text-foreground" : "text-primary-foreground"
                   } ${
-                    activeSection === item.id ? "text-gold" : "hover:text-gold"
+                    activeSection === item.id 
+                      ? "text-gold bg-gold/15 shadow-md" 
+                      : "hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25"
                   }`}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -99,12 +102,12 @@ const Navbar = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  {item.label}
+                  <span className="relative z-10">{item.label}</span>
                   
                   {/* Active Indicator */}
                   {activeSection === item.id && (
                     <motion.div
-                      className="absolute bottom-0 left-1/2 w-1 h-1 bg-gold rounded-full"
+                      className="absolute bottom-0 left-1/2 w-2 h-2 bg-gold rounded-full shadow-lg shadow-gold/50"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0, opacity: 0 }}
@@ -118,11 +121,22 @@ const Navbar = () => {
                     />
                   )}
                   
-                  {/* Hover Background */}
+                  {/* Enhanced Hover Background */}
                   <motion.div
-                    className="absolute inset-0 bg-gold/10 rounded-lg opacity-0"
+                    className="absolute inset-0 bg-gold/25 rounded-lg opacity-0 backdrop-blur-sm border border-gold/30"
                     whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  />
+                  
+                  {/* Hover Glow Effect */}
+                  <motion.div
+                    className="absolute inset-0 rounded-lg opacity-0"
+                    style={{
+                      background: "radial-gradient(circle at center, hsl(var(--gold) / 0.4) 0%, transparent 70%)",
+                      filter: "blur(8px)",
+                    }}
+                    whileHover={{ opacity: 1 }}
+                    transition={{ duration: 0.3 }}
                   />
                 </motion.button>
               ))}
@@ -147,8 +161,10 @@ const Navbar = () => {
             <div className="lg:hidden">
               <motion.button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors ${
-                  isScrolled ? "text-foreground hover:text-gold" : "text-primary-foreground hover:text-gold"
+                className={`p-2 rounded-lg transition-all duration-300 relative group ${
+                  isScrolled 
+                    ? "text-foreground hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25" 
+                    : "text-primary-foreground hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25"
                 }`}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -199,13 +215,19 @@ const Navbar = () => {
                   <motion.button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className="block w-full text-left text-foreground hover:text-gold transition-all duration-300 py-3 px-4 rounded-lg hover:bg-muted/50"
+                    className="block w-full text-left text-foreground hover:text-white transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gold/20 hover:shadow-md hover:shadow-gold/20 relative group"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                     whileHover={{ x: 5 }}
                   >
-                    {item.label}
+                    <span className="relative z-10">{item.label}</span>
+                    {/* Mobile Hover Glow */}
+                    <motion.div
+                      className="absolute inset-0 rounded-lg opacity-0 border border-gold/30 bg-gold/15"
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
                   </motion.button>
                 ))}
                 
@@ -220,7 +242,7 @@ const Navbar = () => {
                     onClick={handleBooking}
                     className="w-full bg-gradient-to-r from-gold to-primary text-primary-foreground py-3 rounded-lg font-semibold"
                   >
-                    Book Now on MakeMyTrip
+                    Book Now
                   </AnimatedButton>
                 </motion.div>
               </motion.div>

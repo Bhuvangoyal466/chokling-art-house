@@ -3,7 +3,7 @@ import { useRef, useEffect, useState } from "react";
 import { AnimatedButton, AnimatedText } from "./ui/animated-components";
 import { useParallax, useSmoothScroll, useReducedMotion } from "@/hooks/useAnimations";
 import { textReveal, floating, gradientShift } from "@/lib/animations";
-import heroImage from "@/assets/hero-himalaya.jpg";
+import heroImage from "@/assets/heroimg2.png";
 
 const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -63,7 +63,7 @@ const HeroSection = () => {
         
         {/* Dynamic Gradient Overlay */}
         <motion.div 
-          className="absolute inset-0 bg-gradient-to-br from-primary/70 via-primary/50 to-secondary/60"
+          className="absolute inset-0 bg-gradient-to-br from-black/60 via-primary/60 to-secondary/40"
           animate={prefersReducedMotion ? {} : {
             backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
           }}
@@ -73,10 +73,12 @@ const HeroSection = () => {
             repeat: Infinity,
           }}
           style={{ 
-            backgroundSize: "200% 200%",
-            opacity: prefersReducedMotion ? 1 : opacity 
+            backgroundSize: "200% 200%"
           }}
         />
+        
+        {/* Light Dark Overlay for Text Readability */}
+        <div className="absolute inset-0 bg-black/15" />
         
         {/* Floating Decorative Elements */}
         {!prefersReducedMotion && (
@@ -121,7 +123,7 @@ const HeroSection = () => {
           <AnimatedText
             variant="slide"
             delay={0.3}
-            className="text-xl md:text-2xl text-primary-foreground/90 mb-8 font-light"
+            className="text-xl md:text-2xl text-primary-foreground mb-8 "
           >
             Experience Himalayan luxury at Chokling Art House
           </AnimatedText>
@@ -130,7 +132,7 @@ const HeroSection = () => {
           <AnimatedText
             variant="fade"
             delay={0.6}
-            className="text-lg md:text-xl text-primary-foreground/80 mb-12 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-primary-foreground mb-12 max-w-2xl mx-auto leading-relaxed"
           >
             Immerse yourself in cultural heritage, breathtaking mountain views, and authentic experiences
           </AnimatedText>
@@ -148,7 +150,7 @@ const HeroSection = () => {
               className="text-lg px-8 py-6 bg-secondary text-secondary-foreground shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full font-medium"
               onClick={() => window.open("https://www.makemytrip.com/hotels/chokling_arthouse_the_treasure_of_himalayas-details-bir_billing.html", "_blank")}
             >
-              Book Now on MakeMyTrip
+              Book Now
             </AnimatedButton>
             
             <AnimatedButton
@@ -197,16 +199,6 @@ const HeroSection = () => {
         </motion.div>
         <p className="text-primary-foreground/60 text-sm mt-2 font-light">Scroll to explore</p>
       </motion.div>
-      
-      {/* Ambient Light Effect */}
-      {!prefersReducedMotion && (
-        <motion.div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at ${mousePosition.x + 50}% ${mousePosition.y + 50}%, rgba(255,255,255,0.1) 0%, transparent 50%)`,
-          }}
-        />
-      )}
     </section>
   );
 };
