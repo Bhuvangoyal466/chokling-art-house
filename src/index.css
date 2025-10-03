@@ -360,6 +360,43 @@ All colors MUST be HSL.
     }
 }
 
+/* Mobile Touch Optimization */
+@layer utilities {
+    .touch-manipulation {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+    .touch-pan-y {
+        touch-action: pan-y;
+    }
+
+    .prevent-zoom {
+        touch-action: manipulation;
+    }
+}
+
+/* Mobile Menu Specific Fixes */
+@media (max-width: 1024px) {
+    .mobile-menu-button {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 12px;
+    }
+
+    .mobile-menu-item {
+        min-height: 48px;
+        padding: 16px 12px;
+        font-size: 16px;
+        line-height: 1.2;
+    }
+}
+
 /* Responsive Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
     *,

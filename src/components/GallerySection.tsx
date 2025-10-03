@@ -4,8 +4,7 @@ import { Search, Play } from "lucide-react";
 import { AnimatedSection, AnimatedText } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
-import { DetailPopup } from "./ui/detail-popup";
-import { galleryData, getGalleryDetailContent } from "@/data/experiencesData";
+
 import Lightbox from "./Lightbox";
 
 // Import all gallery images
@@ -179,8 +178,7 @@ const GallerySection = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string | null>(null);
-  const [isGalleryPopupOpen, setIsGalleryPopupOpen] = useState(false);
+
   const { ref, inView } = useScrollAnimation(0.1);
 
   const filteredImages = activeCategory === "All" 
@@ -211,14 +209,12 @@ const GallerySection = () => {
   };
 
   const handleViewFullGallery = () => {
-    setSelectedGalleryCategory('landscapes'); // Default to landscapes gallery
-    setIsGalleryPopupOpen(true);
+    // Open lightbox with all images from current category
+    setCurrentImageIndex(0);
+    setLightboxOpen(true);
   };
 
-  const handleCloseGalleryPopup = () => {
-    setIsGalleryPopupOpen(false);
-    setSelectedGalleryCategory(null);
-  };
+
 
   // Masonry grid layout calculation
   const getItemSpan = (index: number) => {
@@ -302,19 +298,19 @@ const GallerySection = () => {
         <AnimatePresence mode="wait">
           <motion.div 
             key={activeCategory}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[200px] gap-4"
+            className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] gap-2 sm:gap-4"
             variants={staggerContainer}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
             exit="hidden"
           >
-            {filteredImages.map((image, index) => (
+            {filteredImages.slice(0, 8).map((image, index) => (
               <motion.div
                 key={`${activeCategory}-${index}`}
                 variants={staggerItem}
                 layout
                 onClick={() => openLightbox(index)}
-                className={`relative overflow-hidden rounded-xl shadow-card hover:shadow-elegant transition-all duration-500 group cursor-pointer ${getItemSpan(index)}`}
+                className={`relative overflow-hidden rounded-lg sm:rounded-xl shadow-card hover:shadow-elegant transition-all duration-500 group cursor-pointer ${index < 6 ? getItemSpan(index) : 'md:col-span-1 md:row-span-1'}`}
               >
                 {/* Image */}
                 <motion.img
@@ -334,33 +330,28 @@ const GallerySection = () => {
                 
                 {/* Content Overlay */}
                 <motion.div
-                  className="absolute inset-0 flex flex-col justify-between p-4 opacity-0 group-hover:opacity-100 transition-all duration-500"
+                  className="absolute inset-0 flex flex-col justify-between p-2 sm:p-4 opacity-0 group-hover:opacity-100 transition-all duration-500"
                   initial={false}
                 >
-                  {/* Category Badge */}
-                  <div className="self-start">
-                    <span className="px-3 py-1 bg-background/20 backdrop-blur-sm text-primary-foreground text-xs font-medium rounded-full">
-                      {image.category}
-                    </span>
-                  </div>
+                  
                   
                   {/* Bottom Content */}
                   <div className="flex items-end justify-between">
-                    <div>
-                      <h4 className="text-primary-foreground font-medium text-sm mb-1">
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-primary-foreground font-medium text-xs sm:text-sm mb-1 line-clamp-2">
                         {image.alt}
                       </h4>
                     </div>
                     
                     <motion.div
-                      className="w-10 h-10 bg-gold/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-gold/40"
+                      className="w-8 h-8 sm:w-10 sm:h-10 bg-gold/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-gold/40 flex-shrink-0 ml-2"
                       whileHover={{ scale: 1.1 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       {image.isVideo ? (
-                        <Play size={16} className="text-primary-foreground ml-0.5" />
+                        <Play size={14} className="sm:w-4 sm:h-4 text-primary-foreground ml-0.5" />
                       ) : (
-                        <Search size={16} className="text-primary-foreground" />
+                        <Search size={14} className="sm:w-4 sm:h-4 text-primary-foreground" />
                       )}
                     </motion.div>
                   </div>
@@ -369,18 +360,18 @@ const GallerySection = () => {
                 {/* Video Indicator */}
                 {image.isVideo && (
                   <motion.div
-                    className="absolute top-4 right-4 w-8 h-8 bg-gold/90 rounded-full flex items-center justify-center"
+                    className="absolute top-2 right-2 sm:top-4 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 bg-gold/90 rounded-full flex items-center justify-center"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 0.3, delay: 0.2 }}
                   >
-                    <Play size={14} className="text-primary-foreground ml-0.5" />
+                    <Play size={12} className="sm:w-3.5 sm:h-3.5 text-primary-foreground ml-0.5" />
                   </motion.div>
                 )}
                 
                 {/* Hover Border Effect */}
                 <motion.div
-                  className="absolute inset-0 rounded-xl border-2 border-gold/0 group-hover:border-gold/30 transition-all duration-500"
+                  className="absolute inset-0 rounded-lg sm:rounded-xl border-2 border-gold/0 group-hover:border-gold/30 transition-all duration-500"
                   initial={false}
                 />
               </motion.div>
@@ -418,14 +409,7 @@ const GallerySection = () => {
           )}
         </AnimatePresence>
 
-        {/* Gallery Detail Popup */}
-        {selectedGalleryCategory && (
-          <DetailPopup
-            isOpen={isGalleryPopupOpen}
-            onClose={handleCloseGalleryPopup}
-            content={getGalleryDetailContent(selectedGalleryCategory)!}
-          />
-        )}
+
       </div>
     </AnimatedSection>
   );

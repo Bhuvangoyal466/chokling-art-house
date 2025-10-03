@@ -341,14 +341,6 @@ const EnhancedExperiencesSection = () => {
                   <Users size={18} className="mr-2" />
                   Plan My Activities
                 </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg"
-                  onClick={handleSpeakWithGuide}
-                >
-                  <Phone className="mr-2" size={18} />
-                  Speak with Local Guide
-                </Button>
               </div>
               
               <div className="mt-6 text-sm text-muted-foreground">

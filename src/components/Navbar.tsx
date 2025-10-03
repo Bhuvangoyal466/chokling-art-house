@@ -34,12 +34,6 @@ const Navbar = () => {
     { id: "events", label: "Events", icon: CalendarDays },
     { id: "gallery", label: "Gallery", icon: Images },
   ];
-  const mobileExtraItems = [
-    { id: "offers", label: "Special Offers", icon: Tag },
-    { id: "sustainability", label: "Sustainability", icon: Leaf },
-    { id: "blog", label: "Blog", icon: BookText },
-    { id: "contact", label: "Contact", icon: Mail },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,8 +62,19 @@ const Navbar = () => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      // Close mobile menu first
       setIsMobileMenuOpen(false);
+      
+      // Add a small delay to ensure menu closes before scrolling
+      setTimeout(() => {
+        const yOffset = -80; // Account for fixed navbar height
+        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        
+        window.scrollTo({ 
+          top: y, 
+          behavior: "smooth" 
+        });
+      }, 300);
     }
   };
 
@@ -183,12 +188,27 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <div className="lg:hidden">
               <motion.button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`p-2 rounded-lg transition-all duration-300 relative group ${
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsMobileMenuOpen(!isMobileMenuOpen);
+                }}
+                onTouchEnd={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsMobileMenuOpen(!isMobileMenuOpen);
+                }}
+                className={`p-3 rounded-lg transition-all duration-300 relative group touch-manipulation mobile-menu-button ${
                   isScrolled 
                     ? "text-foreground hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25" 
                     : "text-primary-foreground hover:text-white hover:bg-gold/20 hover:shadow-lg hover:shadow-gold/25"
                 }`}
+                style={{ 
+                  WebkitTapHighlightColor: 'transparent',
+                  WebkitTouchCallout: 'none',
+                  WebkitUserSelect: 'none',
+                  userSelect: 'none'
+                }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
               >
@@ -223,31 +243,57 @@ const Navbar = () => {
           <AnimatePresence>
             {isMobileMenuOpen && (
               <motion.div
-                className="lg:hidden bg-background/95 backdrop-blur-md shadow-2xl rounded-lg mt-2 p-4 space-y-2 border border-border/50 max-h-[70vh] overflow-y-auto"
+                className="lg:hidden bg-background/95 backdrop-blur-md shadow-2xl rounded-lg mt-2 p-4 space-y-2 border border-border/50 max-h-[70vh] overflow-y-auto relative z-50"
+                style={{ 
+                  WebkitOverflowScrolling: 'touch',
+                  touchAction: 'pan-y'
+                }}
                 initial={{ opacity: 0, height: 0, y: -20 }}
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: -20 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
               >
-                {[...navItems, ...mobileExtraItems].map((item, index) => {
+                {[...navItems].map((item, index) => {
                   const Icon = item.icon;
                   return (
                     <motion.button
                       key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className="block w-full text-left text-foreground hover:text-white transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gold/20 hover:shadow-md hover:shadow-gold/20 relative group"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        scrollToSection(item.id);
+                      }}
+                      onTouchStart={(e) => {
+                        e.stopPropagation();
+                      }}
+                      onTouchEnd={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Prevent double firing on mobile
+                        if (e.type === 'touchend') {
+                          setTimeout(() => scrollToSection(item.id), 50);
+                        }
+                      }}
+                      className="block w-full text-left text-foreground hover:text-white transition-all duration-300 py-4 px-4 rounded-lg hover:bg-gold/20 hover:shadow-md hover:shadow-gold/20 relative group touch-manipulation mobile-menu-item"
+                      style={{ 
+                        WebkitTapHighlightColor: 'transparent',
+                        WebkitTouchCallout: 'none',
+                        WebkitUserSelect: 'none',
+                        userSelect: 'none'
+                      }}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.05 }}
                       whileHover={{ x: 5 }}
+                      whileTap={{ scale: 0.98 }}
                     >
-                      <span className="relative z-10 flex items-center gap-2">
+                      <span className="relative z-10 flex items-center gap-2 pointer-events-none">
                         <Icon size={18} className="inline-block" />
                         {item.label}
                       </span>
                       {/* Mobile Hover Glow */}
                       <motion.div
-                        className="absolute inset-0 rounded-lg opacity-0 border border-gold/30 bg-gold/15"
+                        className="absolute inset-0 rounded-lg opacity-0 border border-gold/30 bg-gold/15 pointer-events-none"
                         whileHover={{ opacity: 1 }}
                         transition={{ duration: 0.3 }}
                       />
@@ -262,11 +308,25 @@ const Navbar = () => {
                 >
                   <AnimatedButton
                     variant="default"
-                    onClick={handleBooking}
-                    className="w-full bg-gradient-to-r from-gold to-primary text-primary-foreground py-3 rounded-lg font-semibold"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleBooking();
+                    }}
+                    onTouchEnd={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleBooking();
+                    }}
+                    className="w-full bg-gradient-to-r from-gold to-primary text-primary-foreground py-3 rounded-lg font-semibold touch-manipulation"
+                    style={{ 
+                      WebkitTapHighlightColor: 'transparent',
+                      WebkitTouchCallout: 'none'
+                    }}
                   >
                     Book Now
                   </AnimatedButton>
+                  <div className="pb-6" />
                 </motion.div>
               </motion.div>
             )}

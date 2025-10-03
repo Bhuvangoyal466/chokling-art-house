@@ -71,20 +71,7 @@ export const getEventDetailContent = (eventId: string): DetailPopupContent | nul
         availability: "Subject to weather conditions"
       },
       tags: [event.difficulty, event.duration, event.groupSize]
-    },
-    actions: {
-      primary: {
-        label: "Book Now",
-        action: () => {
-          window.open("https://wa.me/919888474447", "_blank");
-        }
-      },
-      secondary: {
-        label: "Inquire Details",
-        action: () => {
-          window.open(`mailto:thechoklingbir@gmail.com?subject=Inquiry about ${event.title}`);
-        }
-      }
     }
+    // Removed actions to hide "Book Now" and "Inquire Details" buttons
   };
 };

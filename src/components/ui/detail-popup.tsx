@@ -114,80 +114,80 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
   };
 
   const renderHeader = () => (
-    <div className="relative">
+    <div className="relative flex-shrink-0">
       {content.mainImage && (
-        <div className="w-full h-64 md:h-80 overflow-hidden rounded-t-lg">
+        <div className="w-full h-40 sm:h-48 md:h-56 lg:h-64 overflow-hidden rounded-t-lg">
           <img 
             src={content.mainImage} 
             alt={content.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         </div>
       )}
       
-      <div className={`${content.mainImage ? 'absolute bottom-0 left-0 right-0 text-white p-6' : 'p-6 pb-0'}`}>
-        <div className="flex justify-between items-start">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-heading font-bold mb-2">
-              {content.title}
-            </h2>
-            {content.subtitle && (
-              <p className={`text-lg ${content.mainImage ? 'text-white/90' : 'text-muted-foreground'}`}>
-                {content.subtitle}
-              </p>
-            )}
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClose}
-            className={`${content.mainImage ? 'text-white hover:bg-white/20' : ''} ml-4`}
-          >
-            <X size={20} />
-          </Button>
+      {/* Close button positioned absolutely in top-right */}
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onClose}
+        className={`absolute top-2 right-2 sm:top-3 sm:right-3 ${content.mainImage ? 'text-white hover:bg-white/20' : 'text-muted-foreground hover:bg-muted'} flex-shrink-0 h-8 w-8 p-0 z-10`}
+      >
+        <X size={16} className="sm:w-5 sm:h-5" />
+      </Button>
+      
+      <div className={`${content.mainImage ? 'absolute bottom-0 left-0 right-0 text-white p-3 sm:p-4 md:p-6' : 'p-3 sm:p-4 md:p-6 pb-2'}`}>
+        <div className="space-y-2 sm:space-y-3">
+          <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl font-heading font-bold leading-tight pr-10">
+            {content.title}
+          </h2>
+          {content.subtitle && (
+            <p className={`text-xs sm:text-sm md:text-base ${content.mainImage ? 'text-white/90' : 'text-muted-foreground'} leading-relaxed line-clamp-3`}>
+              {content.subtitle}
+            </p>
+          )}
+
+          {/* Metadata */}
+          {content.content.metadata && (
+            <div className="flex flex-wrap gap-2 sm:gap-3 text-xs">
+              {content.content.metadata.author && (
+                <div className="flex items-center gap-1">
+                  <User size={10} className="sm:w-3 sm:h-3" />
+                  <span className="truncate">{content.content.metadata.author}</span>
+                </div>
+              )}
+              {content.content.metadata.date && (
+                <div className="flex items-center gap-1">
+                  <Calendar size={10} className="sm:w-3 sm:h-3" />
+                  <span className="truncate">{content.content.metadata.date}</span>
+                </div>
+              )}
+              {content.content.metadata.readTime && (
+                <div className="flex items-center gap-1">
+                  <Clock size={10} className="sm:w-3 sm:h-3" />
+                  <span className="truncate">{content.content.metadata.readTime}</span>
+                </div>
+              )}
+              {content.content.metadata.rating && (
+                <div className="flex items-center gap-1">
+                  <Star size={10} className="sm:w-3 sm:h-3 fill-current text-yellow-400" />
+                  <span className="truncate">{content.content.metadata.rating} ({content.content.metadata.reviews})</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Tags */}
+          {content.content.tags && (
+            <div className="flex flex-wrap gap-1 sm:gap-2">
+              {content.content.tags.map((tag, index) => (
+                <Badge key={index} variant="secondary" className="text-xs px-2 py-0.5 h-auto">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
         </div>
-
-        {/* Metadata */}
-        {content.content.metadata && (
-          <div className="flex flex-wrap gap-4 mt-4 text-sm">
-            {content.content.metadata.author && (
-              <div className="flex items-center gap-1">
-                <User size={14} />
-                {content.content.metadata.author}
-              </div>
-            )}
-            {content.content.metadata.date && (
-              <div className="flex items-center gap-1">
-                <Calendar size={14} />
-                {content.content.metadata.date}
-              </div>
-            )}
-            {content.content.metadata.readTime && (
-              <div className="flex items-center gap-1">
-                <Clock size={14} />
-                {content.content.metadata.readTime}
-              </div>
-            )}
-            {content.content.metadata.rating && (
-              <div className="flex items-center gap-1">
-                <Star size={14} className="fill-current text-yellow-400" />
-                {content.content.metadata.rating} ({content.content.metadata.reviews} reviews)
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Tags */}
-        {content.content.tags && (
-          <div className="flex flex-wrap gap-2 mt-3">
-            {content.content.tags.map((tag, index) => (
-              <Badge key={index} variant="secondary" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );
@@ -197,7 +197,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Description */}
       {content.content.description && (
         <div>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
             {content.content.description}
           </p>
         </div>
@@ -208,7 +208,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
         <div>
           <div className="prose prose-slate max-w-none">
             {content.content.fullContent.split('\n').map((paragraph, index) => (
-              <p key={index} className="mb-4 text-foreground leading-relaxed">
+              <p key={index} className="mb-3 sm:mb-4 text-foreground leading-relaxed text-sm sm:text-base">
                 {paragraph}
               </p>
             ))}
@@ -219,12 +219,12 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Highlights */}
       {content.content.highlights && content.content.highlights.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold mb-3">Highlights</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Highlights</h3>
+          <div className="grid grid-cols-1 gap-2">
             {content.content.highlights.map((highlight, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
-                <span className="text-sm">{highlight}</span>
+              <div key={index} className="flex items-start gap-2">
+                <div className="w-2 h-2 bg-gold rounded-full flex-shrink-0 mt-1.5" />
+                <span className="text-xs sm:text-sm leading-relaxed">{highlight}</span>
               </div>
             ))}
           </div>
@@ -234,11 +234,11 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Features */}
       {content.content.features && content.content.features.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold mb-3">Features</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Features</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
             {content.content.features.map((feature, index) => (
-              <div key={index} className="bg-muted/50 rounded-lg p-3 text-center">
-                <span className="text-sm font-medium">{feature}</span>
+              <div key={index} className="bg-muted/50 rounded-lg p-2 sm:p-3 text-center">
+                <span className="text-xs sm:text-sm font-medium">{feature}</span>
               </div>
             ))}
           </div>
@@ -248,12 +248,12 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Specifications */}
       {content.content.specifications && (
         <div>
-          <h3 className="text-lg font-semibold mb-3">Details</h3>
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Details</h3>
           <div className="grid gap-2">
             {Object.entries(content.content.specifications).map(([key, value]) => (
-              <div key={key} className="flex justify-between py-2 border-b border-border/50 last:border-0">
-                <span className="font-medium">{key}</span>
-                <span className="text-muted-foreground">{value}</span>
+              <div key={key} className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-0 py-2 border-b border-border/50 last:border-0">
+                <span className="font-medium text-sm sm:text-base">{key}</span>
+                <span className="text-muted-foreground text-sm sm:text-base break-words">{value}</span>
               </div>
             ))}
           </div>
@@ -262,33 +262,33 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
       {/* Schedule & Pricing Side by Side */}
       {(content.content.schedule || content.content.pricing) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6">
           {/* Schedule */}
           {content.content.schedule && (
             <div>
-              <h3 className="text-lg font-semibold mb-3">Schedule & Timing</h3>
-              <div className="grid gap-3">
+              <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Schedule & Timing</h3>
+              <div className="grid gap-2 sm:gap-3">
                 {content.content.schedule.duration && (
-                  <div className="flex items-center gap-2">
-                    <Clock size={16} className="text-muted-foreground" />
-                    <span>Duration: {content.content.schedule.duration}</span>
+                  <div className="flex items-start gap-2">
+                    <Clock size={14} className="text-muted-foreground mt-0.5 flex-shrink-0" />
+                    <span className="text-sm sm:text-base">Duration: {content.content.schedule.duration}</span>
                   </div>
                 )}
                 {content.content.schedule.timing && (
-                  <div className="flex items-center gap-2">
-                    <Calendar size={16} className="text-muted-foreground" />
-                    <span>Timing: {content.content.schedule.timing}</span>
+                  <div className="flex items-start gap-2">
+                    <Calendar size={14} className="text-muted-foreground mt-0.5 flex-shrink-0" />
+                    <span className="text-sm sm:text-base">Timing: {content.content.schedule.timing}</span>
                   </div>
                 )}
                 {content.content.schedule.availability && (
-                  <div className="flex items-center gap-2">
-                    <MapPin size={16} className="text-muted-foreground" />
-                    <span>Availability: {content.content.schedule.availability}</span>
+                  <div className="flex items-start gap-2">
+                    <MapPin size={14} className="text-muted-foreground mt-0.5 flex-shrink-0" />
+                    <span className="text-sm sm:text-base">Availability: {content.content.schedule.availability}</span>
                   </div>
                 )}
                 {content.content.schedule.seasons && (
                   <div>
-                    <span className="font-medium">Best Seasons: </span>
+                    <span className="font-medium text-sm sm:text-base">Best Seasons: </span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {content.content.schedule.seasons.map((season, index) => (
                         <Badge key={index} variant="outline" className="text-xs">
@@ -304,25 +304,25 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
           {/* Pricing */}
           {content.content.pricing && (
-            <div className="bg-gradient-to-r from-primary/5 to-gold/5 rounded-lg p-4">
-              <h3 className="text-lg font-semibold mb-3">Pricing</h3>
-              <div className="text-2xl font-bold text-primary mb-2">
+            <div className="bg-gradient-to-r from-primary/5 to-gold/5 rounded-lg p-3 sm:p-4">
+              <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Pricing</h3>
+              <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary mb-2">
                 {content.content.pricing.price}
                 {content.content.pricing.period && (
-                  <span className="text-sm font-normal text-muted-foreground ml-2">
+                  <span className="text-xs sm:text-sm font-normal text-muted-foreground ml-2 block sm:inline">
                     {content.content.pricing.period}
                   </span>
                 )}
               </div>
               
               {content.content.pricing.includes && (
-                <div className="mt-4">
-                  <h4 className="font-medium text-green-600 mb-2">Includes:</h4>
-                  <ul className="text-sm space-y-1">
+                <div className="mt-3 sm:mt-4">
+                  <h4 className="font-medium text-green-600 mb-2 text-sm sm:text-base">Includes:</h4>
+                  <ul className="text-xs sm:text-sm space-y-1">
                     {content.content.pricing.includes.map((item, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                        {item}
+                      <li key={index} className="flex items-start gap-2">
+                        <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 flex-shrink-0" />
+                        <span className="leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -330,13 +330,13 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
               )}
               
               {content.content.pricing.excludes && (
-                <div className="mt-4">
-                  <h4 className="font-medium text-red-600 mb-2">Excludes:</h4>
-                  <ul className="text-sm space-y-1">
+                <div className="mt-3 sm:mt-4">
+                  <h4 className="font-medium text-red-600 mb-2 text-sm sm:text-base">Excludes:</h4>
+                  <ul className="text-xs sm:text-sm space-y-1">
                     {content.content.pricing.excludes.map((item, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
-                        {item}
+                      <li key={index} className="flex items-start gap-2">
+                        <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 flex-shrink-0" />
+                        <span className="leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -350,28 +350,28 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Contact Info */}
       {content.content.contact && (
         <div>
-          <h3 className="text-lg font-semibold mb-3">Contact Information</h3>
-          <div className="grid gap-3">
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Contact Information</h3>
+          <div className="grid gap-2 sm:gap-3">
             {content.content.contact.phone && (
               <div className="flex items-center gap-2">
-                <Phone size={16} className="text-muted-foreground" />
-                <a href={`tel:${content.content.contact.phone}`} className="hover:text-primary">
+                <Phone size={14} className="text-muted-foreground flex-shrink-0" />
+                <a href={`tel:${content.content.contact.phone}`} className="hover:text-primary text-sm sm:text-base break-all">
                   {content.content.contact.phone}
                 </a>
               </div>
             )}
             {content.content.contact.email && (
               <div className="flex items-center gap-2">
-                <Mail size={16} className="text-muted-foreground" />
-                <a href={`mailto:${content.content.contact.email}`} className="hover:text-primary">
+                <Mail size={14} className="text-muted-foreground flex-shrink-0" />
+                <a href={`mailto:${content.content.contact.email}`} className="hover:text-primary text-sm sm:text-base break-all">
                   {content.content.contact.email}
                 </a>
               </div>
             )}
             {content.content.contact.website && (
               <div className="flex items-center gap-2">
-                <Globe size={16} className="text-muted-foreground" />
-                <a href={content.content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Globe size={14} className="text-muted-foreground flex-shrink-0" />
+                <a href={content.content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary text-sm sm:text-base">
                   Visit Website
                 </a>
               </div>
@@ -383,8 +383,8 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Gallery */}
       {content.gallery && content.gallery.images.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold mb-3">Gallery</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Gallery</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {content.gallery.images.slice(0, 6).map((image, index) => (
               <div key={index} className="aspect-square overflow-hidden rounded-lg">
                 <img 
@@ -401,19 +401,19 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Related Items */}
       {content.relatedItems && content.relatedItems.length > 0 && (
         <div>
-          <Separator className="mb-6" />
-          <h3 className="text-lg font-semibold mb-4">Related</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Separator className="mb-4 sm:mb-6" />
+          <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Related</h3>
+          <div className="grid grid-cols-1 gap-3 sm:gap-4">
             {content.relatedItems.map((item, index) => (
               <div key={index} className="flex gap-3 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                 <img 
                   src={item.image} 
                   alt={item.title}
-                  className="w-16 h-16 object-cover rounded"
+                  className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded flex-shrink-0"
                 />
-                <div>
-                  <h4 className="font-medium text-sm">{item.title}</h4>
-                  <Button variant="link" size="sm" className="p-0 h-auto text-xs">
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium text-xs sm:text-sm line-clamp-2">{item.title}</h4>
+                  <Button variant="link" size="sm" className="p-0 h-auto text-xs mt-1">
                     Learn More
                   </Button>
                 </div>
@@ -429,11 +429,11 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
     if (!content.actions) return null;
 
     return (
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col gap-2 sm:gap-3">
         {content.actions.primary && (
           <Button 
-            size="lg" 
-            className="flex-1"
+            size="default"
+            className="w-full text-sm sm:text-base"
             onClick={content.actions.primary.action}
           >
             {content.actions.primary.label}
@@ -442,8 +442,8 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
         {content.actions.secondary && (
           <Button 
             variant="outline" 
-            size="lg" 
-            className="flex-1"
+            size="default"
+            className="w-full text-sm sm:text-base"
             onClick={content.actions.secondary.action}
           >
             {content.actions.secondary.label}
@@ -471,7 +471,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
           {/* Modal */}
           <motion.div
-            className="relative bg-background rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
+            className="relative bg-background rounded-lg shadow-2xl w-full max-w-xs sm:max-w-md md:max-w-2xl lg:max-w-4xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden flex flex-col"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -479,9 +479,16 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
           >
             {renderHeader()}
             
-            <div className="p-6">
+            <ScrollArea className="flex-1 p-3 sm:p-4 md:p-6">
               {renderContent()}
-            </div>
+            </ScrollArea>
+
+            {/* Actions at bottom for better mobile UX */}
+            {content.actions && (
+              <div className="p-3 sm:p-4 md:p-6 pt-0 border-t">
+                {renderActions()}
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

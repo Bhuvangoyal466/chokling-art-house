@@ -21,44 +21,11 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
       if (e.key === "ArrowRight") onNext();
     };
 
-    // Add touch event listeners for better mobile support
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartX.current = e.touches[0].clientX;
-      touchStartY.current = e.touches[0].clientY;
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (!touchStartX.current || !touchStartY.current) return;
-
-      const touchEndX = e.changedTouches[0].clientX;
-      const touchEndY = e.changedTouches[0].clientY;
-      
-      const deltaX = touchStartX.current - touchEndX;
-      const deltaY = touchStartY.current - touchEndY;
-      
-      // Only handle horizontal swipes (ignore vertical scrolling)
-      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
-        e.preventDefault();
-        if (deltaX > 0) {
-          onNext(); // Swipe left = next image
-        } else {
-          onPrev(); // Swipe right = previous image
-        }
-      }
-      
-      touchStartX.current = 0;
-      touchStartY.current = 0;
-    };
-
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("touchstart", handleTouchStart, { passive: false });
-    document.addEventListener("touchend", handleTouchEnd, { passive: false });
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("touchstart", handleTouchStart);
-      document.removeEventListener("touchend", handleTouchEnd);
       document.body.style.overflow = "unset";
     };
   }, [onClose, onNext, onPrev]);
@@ -142,38 +109,24 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
             transition={{ duration: 0.3, ease: "easeInOut" }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.3}
+            dragElastic={0.2}
             dragSnapToOrigin={true}
+            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
             whileDrag={{ 
-              scale: 0.95,
-              rotateY: 5
-            }}
-            onDragStart={() => {
-              // Prevent default touch behavior
-              document.body.style.overflow = 'hidden';
+              scale: 0.98,
+              rotateY: 3
             }}
             onDragEnd={(e, info) => {
-              document.body.style.overflow = 'hidden';
-              
-              // More sensitive swipe detection for mobile
-              const threshold = window.innerWidth < 768 ? 50 : 100;
+              // Improved swipe detection
+              const threshold = window.innerWidth < 768 ? 75 : 100;
               const velocity = Math.abs(info.velocity.x);
               
-              if (info.offset.x > threshold || velocity > 500) {
+              // Check both distance and velocity for better responsiveness
+              if (info.offset.x > threshold || (velocity > 300 && info.offset.x > 30)) {
                 onPrev();
-              } else if (info.offset.x < -threshold || velocity > 500) {
+              } else if (info.offset.x < -threshold || (velocity > 300 && info.offset.x < -30)) {
                 onNext();
               }
-            }}
-            // Add touch event handlers for better mobile support
-            onTouchStart={(e) => {
-              e.preventDefault();
-            }}
-            onTouchMove={(e) => {
-              // Allow the drag to handle this
-            }}
-            onTouchEnd={(e) => {
-              e.preventDefault();
             }}
           />
         </AnimatePresence>
@@ -181,27 +134,22 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
 
       {/* Enhanced Counter */}
       <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white bg-black/50 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg"
+        className="fixed bottom-6 left-1/2 transform -translate-x-1/2 text-white bg-black/50 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg z-[100000]"
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.4 }}
+        style={{ 
+          position: 'fixed',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 100000
+        }}
       >
-        <span className="font-medium">
+        <span className="font-medium text-center block">
           {currentIndex + 1} / {images.length}
         </span>
       </motion.div>
 
-      {/* Image Title */}
-      <motion.div
-        className="absolute bottom-20 left-1/2 -translate-x-1/2 text-center max-w-md"
-        initial={{ y: 30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        <h3 className="text-white text-lg font-medium mb-2">
-          {images[currentIndex].alt}
-        </h3>
-      </motion.div>
 
 
     </motion.div>

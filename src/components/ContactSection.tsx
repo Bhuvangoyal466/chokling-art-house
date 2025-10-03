@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Mail, Phone, MapPin, MessageCircle, ExternalLink } from "lucide-react";
 import { ContactPopup } from "./ui/contact-popup";
 
+
 const ContactSection = () => {
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 
@@ -31,8 +32,8 @@ const ContactSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Information */}
-          <div className="space-y-8">
+          {/* Left Column: Contact Info & Map */}
+          <div className="flex flex-col gap-8">
             <div>
               <h3 className="text-2xl font-heading font-semibold text-primary mb-6">
                 Get In Touch
@@ -77,7 +78,24 @@ const ContactSection = () => {
                 </div>
               </div>
             </div>
+            {/* Map Embed */}
+            <div className="bg-card p-2 rounded-lg shadow-card overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.8421920193755!2d76.3190078!3d32.2190123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391b5272f0000001%3A0x0!2zMzLCsDEzJzA4LjQiTiA3NsKwMTknMDguNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                width="100%"
+                height="200"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="rounded-lg"
+                title="Chokling Art House Location"
+              />
+            </div>
+          </div>
 
+          {/* Right Column: Booking Actions & Contact Form */}
+          <div className="flex flex-col gap-8">
             <div className="space-y-4">
               <div className="bg-card p-6 rounded-lg shadow-card">
                 <h4 className="font-heading font-semibold text-primary mb-3">
@@ -110,120 +128,9 @@ const ContactSection = () => {
                   <ExternalLink size={16} /> Visit Linktree
                 </Button>
               </div>
-
-              {/* Map Embed */}
-              <div className="bg-card p-2 rounded-lg shadow-card overflow-hidden">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.8421920193755!2d76.3190078!3d32.2190123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391b5272f0000001%3A0x0!2zMzLCsDEzJzA4LjQiTiA3NsKwMTknMDguNCJF!5e0!3m2!1sen!2sin!4v1234567890"
-                  width="100%"
-                  height="200"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="rounded-lg"
-                  title="Chokling Art House Location"
-                />
-              </div>
             </div>
-          </div>
 
-          {/* Contact Form */}
-          <div className="bg-card p-8 rounded-lg shadow-card">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                    Full Name *
-                  </label>
-                  <Input
-                    id="name"
-                    type="text"
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                    Email *
-                  </label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="your@email.com"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                    Phone Number *
-                  </label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="+91 XXXXX XXXXX"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="guests" className="block text-sm font-medium text-foreground mb-2">
-                    Number of Guests
-                  </label>
-                  <Input
-                    id="guests"
-                    type="number"
-                    placeholder="2"
-                    min="1"
-                    max="10"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="checkin" className="block text-sm font-medium text-foreground mb-2">
-                    Check-in Date
-                  </label>
-                  <Input
-                    id="checkin"
-                    type="date"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="checkout" className="block text-sm font-medium text-foreground mb-2">
-                    Check-out Date
-                  </label>
-                  <Input
-                    id="checkout"
-                    type="date"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Special Requests / Message
-                </label>
-                <Textarea
-                  id="message"
-                  placeholder="Tell us about your preferences, dietary requirements, or special occasions..."
-                  rows={4}
-                />
-              </div>
-
-              <Button type="submit" variant="default" size="lg" className="w-full">
-                Submit Booking Inquiry
-              </Button>
-              <p className="text-xs text-muted-foreground text-center">
-                * Required fields. We'll respond within 24 hours.
-              </p>
-            </form>
+            
           </div>
         </div>
       </div>
