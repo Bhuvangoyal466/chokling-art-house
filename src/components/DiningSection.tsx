@@ -5,19 +5,19 @@ const menuHighlights = [
     category: "Silk Route Café",
     icon: Coffee,
     dishes: ["Himalayan Tea & High Tea Service", "Home-style Himachali Dishes", "Indian & Continental Breakfast", "Authentic Himalayan Flavors"],
-    image: "/placeholder.svg", // Add actual dining image path
+    image: "/silkroutecafe.jpg", // Add actual dining image path
   },
   {
     category: "Rooftop Restaurant",
     icon: UtensilsCrossed,
     dishes: ["Views of Chokling Monastery", "Mountain Views Dining", "Open-air Terrace Experience", "Room Service Available"],
-    image: "/placeholder.svg", // Add actual rooftop dining image path
+    image: "/rooftop.jpg", // Add actual rooftop dining image path
   },
   {
     category: "Guest Favorites",
     icon: Leaf,
     dishes: ["Home-cooked Taste", "Good Value for Money", "Packed Lunches on Request", "Dietary Accommodations"],
-    image: "/placeholder.svg", // Add actual food image path
+    image: "/food.jpg", // Add actual food image path
   },
 ];
 
@@ -55,7 +55,7 @@ const DiningSection = () => {
             {/* Featured Image */}
             <div className="relative rounded-lg overflow-hidden shadow-lg">
               <img 
-                src="/placeholder.svg" 
+                src="/silkroute.jpg"
                 alt="Silk Route Café rooftop dining with mountain views" 
                 className="w-full h-48 object-cover"
               />

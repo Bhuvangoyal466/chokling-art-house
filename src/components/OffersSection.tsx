@@ -16,7 +16,7 @@ const offers = [
       "Shared Bathroom Facilities",
     ],
     badge: "🏡 Best Value",
-    image: "/src/assets/placeholder.svg", // Add your dormitory image here
+    image: "/src/assets/6bedmixed.png", // Add your dormitory image here
   },
   {
     icon: Mountain,
@@ -30,7 +30,7 @@ const offers = [
       "Daily Housekeeping",
     ],
     badge: "🏔️ Most Popular",
-    image: "/src/assets/placeholder.svg", // Add your monastery view image here
+    image: "/src/assets/deluxemountain.png", // Add your monastery view image here
   },
   {
     icon: Star,
@@ -44,7 +44,7 @@ const offers = [
       "Daily Housekeeping",
     ],
     badge: "🌟 Premium",
-    image: "/src/assets/placeholder.svg", // Add your luxury studio image here
+    image: "/src/assets/deluxeking.png", // Add your luxury studio image here
   },
   {
     icon: Plane,
@@ -58,7 +58,7 @@ const offers = [
       "Breakfast Available",
     ],
     badge: "🪂 Adventure Special",
-    image: "/src/assets/placeholder.svg", // Add your paragliding image here
+    image: "/src/assets/twinbedbalcony.png", // Add your paragliding image here
   },
 ];
 

@@ -1,5 +1,5 @@
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface LightboxProps {
@@ -11,6 +11,9 @@ interface LightboxProps {
 }
 
 const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxProps) => {
+  const touchStartX = useRef<number>(0);
+  const touchStartY = useRef<number>(0);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -18,11 +21,44 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
       if (e.key === "ArrowRight") onNext();
     };
 
+    // Add touch event listeners for better mobile support
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartX.current = e.touches[0].clientX;
+      touchStartY.current = e.touches[0].clientY;
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!touchStartX.current || !touchStartY.current) return;
+
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      
+      const deltaX = touchStartX.current - touchEndX;
+      const deltaY = touchStartY.current - touchEndY;
+      
+      // Only handle horizontal swipes (ignore vertical scrolling)
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+        e.preventDefault();
+        if (deltaX > 0) {
+          onNext(); // Swipe left = next image
+        } else {
+          onPrev(); // Swipe right = previous image
+        }
+      }
+      
+      touchStartX.current = 0;
+      touchStartY.current = 0;
+    };
+
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("touchstart", handleTouchStart, { passive: false });
+    document.addEventListener("touchend", handleTouchEnd, { passive: false });
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("touchstart", handleTouchStart);
+      document.removeEventListener("touchend", handleTouchEnd);
       document.body.style.overflow = "unset";
     };
   }, [onClose, onNext, onPrev]);
@@ -93,26 +129,51 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
       </motion.button>
 
       {/* Image Container with Animation */}
-      <div className="max-w-7xl max-h-[90vh] mx-auto px-24 flex items-center justify-center">
+      <div className="max-w-5xl max-h-[75vh] mx-auto px-4 md:px-24 flex items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.img
             key={currentIndex}
             src={images[currentIndex].src}
             alt={images[currentIndex].alt}
-            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl cursor-grab active:cursor-grabbing select-none"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.2}
+            dragElastic={0.3}
+            dragSnapToOrigin={true}
+            whileDrag={{ 
+              scale: 0.95,
+              rotateY: 5
+            }}
+            onDragStart={() => {
+              // Prevent default touch behavior
+              document.body.style.overflow = 'hidden';
+            }}
             onDragEnd={(e, info) => {
-              if (info.offset.x > 100) {
+              document.body.style.overflow = 'hidden';
+              
+              // More sensitive swipe detection for mobile
+              const threshold = window.innerWidth < 768 ? 50 : 100;
+              const velocity = Math.abs(info.velocity.x);
+              
+              if (info.offset.x > threshold || velocity > 500) {
                 onPrev();
-              } else if (info.offset.x < -100) {
+              } else if (info.offset.x < -threshold || velocity > 500) {
                 onNext();
               }
+            }}
+            // Add touch event handlers for better mobile support
+            onTouchStart={(e) => {
+              e.preventDefault();
+            }}
+            onTouchMove={(e) => {
+              // Allow the drag to handle this
+            }}
+            onTouchEnd={(e) => {
+              e.preventDefault();
             }}
           />
         </AnimatePresence>
@@ -142,39 +203,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }: LightboxPro
         </h3>
       </motion.div>
 
-      {/* Thumbnail Navigation */}
-      <motion.div
-        className="absolute bottom-32 left-1/2 -translate-x-1/2 flex gap-2 max-w-xs overflow-x-auto"
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.6 }}
-      >
-        {images.map((image, index) => (
-          <button
-            key={index}
-            onClick={() => {
-              // We need to update the parent's currentIndex
-              const diff = index - currentIndex;
-              if (diff > 0) {
-                for (let i = 0; i < diff; i++) onNext();
-              } else if (diff < 0) {
-                for (let i = 0; i < Math.abs(diff); i++) onPrev();
-              }
-            }}
-            className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition-all duration-300 ${
-              index === currentIndex 
-                ? 'border-white shadow-lg' 
-                : 'border-white/30 opacity-60 hover:opacity-100'
-            }`}
-          >
-            <img
-              src={image.src}
-              alt={image.alt}
-              className="w-full h-full object-cover"
-            />
-          </button>
-        ))}
-      </motion.div>
+
     </motion.div>
   );
 };

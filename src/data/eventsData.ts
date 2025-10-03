@@ -1,7 +1,7 @@
 import { DetailPopupContent } from "@/components/ui/detail-popup";
-import trekkingImage from "@/assets/trekking.jpg";
-import meditationImage from "@/assets/meditation.jpg";
-import himalayaImage from "@/assets/hero-himalaya.jpg";
+import meditationRetreatImage from "@/assets/meditationretreat.png";
+import photoGraphyExpeditionImage from "@/assets/photography.png";
+import cookingImage from "@/assets/cooking.png";
 
 export interface EventDetails {
   id: string;
@@ -24,7 +24,7 @@ export const eventsData: EventDetails[] = [
     difficulty: 'Easy',
     groupSize: "2-12 people",
     price: "₹45,000 per person",
-    image: 'meditationImage',
+    image: meditationRetreatImage,
     content: `Escape the chaos and discover inner peace on this profound retreat for all experience levels. Led by seasoned teachers, the program combines Vipassana, loving-kindness, and Tibetan meditation techniques at sacred sites. The journey emphasizes mindful living through conscious eating, a digital detox, and a deep connection with nature. The retreat is all-inclusive, covering 6 nights' accommodation, all organic vegetarian meals, professional instruction, and transportation to practice locations.`
   },
   {
@@ -35,7 +35,7 @@ export const eventsData: EventDetails[] = [
     difficulty: 'Moderate',
     groupSize: "2-8 people",
     price: "₹65,000 per person",
-    image: 'himalayaImage',
+    image: photoGraphyExpeditionImage,
     content: `Join professional photographers on an expedition to capture the essence of the Himalayas, designed for all skill levels. This tour provides access to carefully selected locations for dramatic landscapes and cultural portraits while teaching advanced techniques and responsible photography practices. Daily post-processing sessions will help you refine your work, ensuring you return with a portfolio-quality collection. The price includes professional instruction, all accommodation and meals, transport, and necessary permits.`
   },
   {
@@ -46,7 +46,7 @@ export const eventsData: EventDetails[] = [
     difficulty: 'Easy',
     groupSize: "2-10 people",
     price: "₹18,000 per person",
-    image: 'trekkingImage',
+    image: cookingImage,
     content: `Immerse yourself in the rich culinary traditions of the Himalayas with this hands-on masterclass. Working alongside local chefs, you will learn to prepare authentic Tibetan and regional dishes using organic ingredients, some of which you'll gather on guided foraging walks. This experience goes beyond recipes to explore the stories and cultural significance behind the food. The package includes all instruction, ingredients, prepared meals, and a recipe collection to take home.`
   }
 ];

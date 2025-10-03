@@ -6,70 +6,174 @@ import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
 import { DetailPopup } from "./ui/detail-popup";
 import { galleryData, getGalleryDetailContent } from "@/data/experiencesData";
-import heroImage from "@/assets/heroimg2.png";
-import roomImage from "@/assets/room-luxury.jpg";
-import meditationImage from "@/assets/meditation.jpg";
-import trekkingImage from "@/assets/trekking.jpg";
 import Lightbox from "./Lightbox";
 
+// Import all gallery images
+import adventurehubImg from "@/assets/gallery/adventurehub.png";
+import bikingImg from "@/assets/gallery/biking.png";
+import campingImg from "@/assets/gallery/camping.png";
+import cartoonImg from "@/assets/gallery/cartoon.JPG";
+import drawingroomImg from "@/assets/gallery/drawingroom.jpg";
+import heroHimalayaImg from "@/assets/gallery/hero-himalaya.jpg";
+import heroimgImg from "@/assets/gallery/heroimg.png";
+import lobbyImg from "@/assets/gallery/lobby.jpg";
+import monasteryImg from "@/assets/gallery/monastery.jpg";
+import monastery2Img from "@/assets/gallery/monastery2.jpg";
+import receptionImg from "@/assets/gallery/reception.JPG";
+import restaurantImg from "@/assets/gallery/restaurant.jpg";
+import restaurant2Img from "@/assets/gallery/restaurant2.jpg";
+import rooftopImg from "@/assets/gallery/rooftop.jpg";
+import rooftop2Img from "@/assets/gallery/rooftop2.jpg";
+import roomImg from "@/assets/gallery/room.jpg";
+import room2Img from "@/assets/gallery/room2.jpg";
+import room3Img from "@/assets/gallery/room3.jpg";
+import room4Img from "@/assets/gallery/room4.jpg";
+import room5Img from "@/assets/gallery/room5.jpg";
+import templeImg from "@/assets/gallery/temple.JPG";
+
 const galleryImages = [
+  // Views & Landscapes
   { 
-    src: heroImage, 
+    src: heroHimalayaImg, 
     alt: "Himalayan Mountain Panorama",
     category: "Views",
     isVideo: false
   },
   { 
-    src: roomImage, 
+    src: heroimgImg, 
+    alt: "Scenic Mountain Vista",
+    category: "Views",
+    isVideo: false
+  },
+  
+  // Rooms & Accommodation
+  { 
+    src: roomImg, 
     alt: "Luxury Heritage Room",
     category: "Rooms",
     isVideo: false
   },
   { 
-    src: meditationImage, 
-    alt: "Traditional Meditation Space",
-    category: "Wellness",
-    isVideo: false
-  },
-  { 
-    src: trekkingImage, 
-    alt: "Mountain Trekking Trail",
-    category: "Adventure",
-    isVideo: true  // Example video content
-  },
-  { 
-    src: heroImage, 
-    alt: "Sunset Over Peaks",
-    category: "Views",
-    isVideo: false
-  },
-  { 
-    src: roomImage, 
-    alt: "Suite Interior Design",
+    src: room2Img, 
+    alt: "Comfortable Guest Room",
     category: "Rooms",
     isVideo: false
   },
   { 
-    src: meditationImage, 
-    alt: "Prayer Room with Mountain View",
-    category: "Wellness",
+    src: room3Img, 
+    alt: "Traditional Mountain Room",
+    category: "Rooms",
     isVideo: false
   },
   { 
-    src: trekkingImage, 
-    alt: "Forest Trail Adventure",
+    src: room4Img, 
+    alt: "Cozy Room Interior",
+    category: "Rooms",
+    isVideo: false
+  },
+  { 
+    src: room5Img, 
+    alt: "Premium Suite",
+    category: "Rooms",
+    isVideo: false
+  },
+  
+  // Restaurant & Dining
+  { 
+    src: restaurantImg, 
+    alt: "Traditional Dining Area",
+    category: "Dining",
+    isVideo: false
+  },
+  { 
+    src: restaurant2Img, 
+    alt: "Restaurant Interior",
+    category: "Dining",
+    isVideo: false
+  },
+  
+  // Rooftop & Outdoor Areas
+  { 
+    src: rooftopImg, 
+    alt: "Rooftop Terrace View",
+    category: "Rooftop",
+    isVideo: false
+  },
+  { 
+    src: rooftop2Img, 
+    alt: "Rooftop Dining Space",
+    category: "Rooftop",
+    isVideo: false
+  },
+  
+  // Monastery & Spiritual
+  { 
+    src: monasteryImg, 
+    alt: "Traditional Monastery",
+    category: "Spiritual",
+    isVideo: false
+  },
+  { 
+    src: monastery2Img, 
+    alt: "Monastery Interior",
+    category: "Spiritual",
+    isVideo: false
+  },
+  { 
+    src: templeImg, 
+    alt: "Sacred Temple",
+    category: "Spiritual",
+    isVideo: false
+  },
+  
+  // Common Areas & Facilities
+  { 
+    src: lobbyImg, 
+    alt: "Welcome Lobby",
+    category: "Facilities",
+    isVideo: false
+  },
+  { 
+    src: receptionImg, 
+    alt: "Reception Area",
+    category: "Facilities",
+    isVideo: false
+  },
+  { 
+    src: drawingroomImg, 
+    alt: "Drawing Room",
+    category: "Facilities",
+    isVideo: false
+  },
+  { 
+    src: cartoonImg, 
+    alt: "Artistic Decoration",
+    category: "Facilities",
+    isVideo: false
+  },
+  
+  // Adventure & Activities
+  { 
+    src: adventurehubImg, 
+    alt: "Adventure Hub",
     category: "Adventure",
     isVideo: false
   },
   { 
-    src: heroImage, 
-    alt: "Golden Hour Vista",
-    category: "Views",
+    src: bikingImg, 
+    alt: "Mountain Biking",
+    category: "Adventure",
+    isVideo: false
+  },
+  { 
+    src: campingImg, 
+    alt: "Camping Experience",
+    category: "Adventure",
     isVideo: false
   },
 ];
 
-const categories = ["All", "Views", "Rooms", "Wellness", "Adventure"];
+const categories = ["All", "Views", "Rooms", "Dining", "Rooftop", "Spiritual", "Facilities", "Adventure"];
 
 const GallerySection = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);

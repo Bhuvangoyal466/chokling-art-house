@@ -72,7 +72,7 @@ export const ContactPopup = ({
             <Button
               onClick={handleWhatsApp}
               variant="outline"
-              className="w-full flex items-center justify-center gap-3 border-green-500 text-green-600 hover:bg-green-50 hover:border-green-600"
+              className="w-full flex items-center justify-center gap-3 border-green-500 text-green-600 hover:bg-green-50 hover:border-green-600 hover:text-green-700"
               size="lg"
             >
               <MessageCircle size={20} />

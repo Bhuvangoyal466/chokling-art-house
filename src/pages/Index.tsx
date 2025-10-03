@@ -13,7 +13,6 @@ import OffersSection from "@/components/OffersSection";
 import SustainabilitySection from "@/components/SustainabilitySection";
 import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -41,7 +40,6 @@ const Index = () => {
       <SustainabilitySection />
       <GallerySection />
       <TestimonialsSection />
-      <BlogSection />
       <ContactSection />
       <Footer />
     </motion.div>
