@@ -9,7 +9,7 @@
 - **Guest Rating:** ~8.7 / 10 (Excellent)  
 - **Reviews:** 390+ (Booking.com)  
 - **Check-in / Check-out:** Check-in from 1:00 PM, Check-out by 11:00 AM  
-- **Booking:** External via MakeMyTrip / Booking.com / Hostelworld  
+- **Booking:** WhatsApp +91 9888474447 | Email: thechoklingbir@gmail.com | Instagram: @choklingarthouse | All Links: https://linktr.ee/choklingarthouse  
 
 ---
 

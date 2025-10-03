@@ -147,15 +147,15 @@ const EnhancedExperiencesSection = () => {
   };
 
   const handlePlanActivities = () => {
-    window.open(`mailto:info@choklingartahouse.com?subject=Plan My Activities`);
+    window.open(`mailto:thechoklingbir@gmail.com?subject=Plan My Activities`);
   };
 
   const handleSpeakWithGuide = () => {
-    window.open(`tel:+91-1234567890`); // Replace with actual phone number
+    window.open(`tel:+919888474447`);
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-background via-muted/20 to-background">
+    <section id="experiences" className="py-24 bg-gradient-to-b from-background via-muted/20 to-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Enhanced Hero Section */}
@@ -246,21 +246,20 @@ const EnhancedExperiencesSection = () => {
                               onClick={() => {
                                 // Map experience titles to IDs for detailed data
                                 const experienceMap: { [key: string]: string } = {
-                                  "Paragliding Adventure": "guided-himalayan-trekking",
-                                  "Nature Walks & Short Treks": "guided-himalayan-trekking", 
-                                  "Mountain Biking & Cycling": "guided-himalayan-trekking",
-                                  "Camping Under Stars": "guided-himalayan-trekking",
-                                  "Monastery Visits": "cultural-monastery-visits",
-                                  "Village Cultural Tours": "cultural-monastery-visits",
-                                  "Traditional Art Workshops": "traditional-craft-workshops",
-                                  "Local Festival Participation": "cultural-monastery-visits",
-                                  "Meditation & Yoga Sessions": "cultural-monastery-visits",
-                                  "Spa & Wellness Treatments": "cultural-monastery-visits",
-                                  "Organic Farm Visits": "cultural-monastery-visits",
-                                  "Cooking Classes": "traditional-craft-workshops",
-                                  "Wildlife Photography": "wildlife-photography-safari"
+                                  "Paragliding Adventure": "paragliding-adventure",
+                                  "Nature Walks & Short Treks": "nature-walks-short-treks", 
+                                  "Mountain Biking & Cycling": "mountain-biking-cycling",
+                                  "Camping & Glamping": "camping-glamping",
+                                  "Chokling Monastery Visit": "chokling-monastery-visit",
+                                  "Nearby Monasteries & Spiritual Sites": "nearby-monasteries-spiritual-sites",
+                                  "Local Market & Village Walks": "local-market-village-walks",
+                                  "Tea Garden & Factory Visit": "tea-garden-factory-visit",
+                                  "Rooftop Café Scenic Dining": "rooftop-cafe-scenic-dining",
+                                  "Peaceful Quiet Environment": "peaceful-quiet-environment",
+                                  "Stargazing & Evening Atmosphere": "stargazing-evening-atmosphere",
+                                  "Yoga & Meditation Workshops": "yoga-meditation-workshops"
                                 };
-                                const mappedId = experienceMap[exp.title] || "guided-himalayan-trekking";
+                                const mappedId = experienceMap[exp.title] || "paragliding-adventure";
                                 handleLearnMore(mappedId);
                               }}
                             >

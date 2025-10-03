@@ -77,6 +77,11 @@ interface DetailPopupProps {
 }
 
 export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
+  // Early return if content is null
+  if (!content) {
+    return null;
+  }
+
   const backdropVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1 }
@@ -255,83 +260,88 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
         </div>
       )}
 
-      {/* Schedule */}
-      {content.content.schedule && (
-        <div>
-          <h3 className="text-lg font-semibold mb-3">Schedule & Timing</h3>
-          <div className="grid gap-3">
-            {content.content.schedule.duration && (
-              <div className="flex items-center gap-2">
-                <Clock size={16} className="text-muted-foreground" />
-                <span>Duration: {content.content.schedule.duration}</span>
+      {/* Schedule & Pricing Side by Side */}
+      {(content.content.schedule || content.content.pricing) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Schedule */}
+          {content.content.schedule && (
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Schedule & Timing</h3>
+              <div className="grid gap-3">
+                {content.content.schedule.duration && (
+                  <div className="flex items-center gap-2">
+                    <Clock size={16} className="text-muted-foreground" />
+                    <span>Duration: {content.content.schedule.duration}</span>
+                  </div>
+                )}
+                {content.content.schedule.timing && (
+                  <div className="flex items-center gap-2">
+                    <Calendar size={16} className="text-muted-foreground" />
+                    <span>Timing: {content.content.schedule.timing}</span>
+                  </div>
+                )}
+                {content.content.schedule.availability && (
+                  <div className="flex items-center gap-2">
+                    <MapPin size={16} className="text-muted-foreground" />
+                    <span>Availability: {content.content.schedule.availability}</span>
+                  </div>
+                )}
+                {content.content.schedule.seasons && (
+                  <div>
+                    <span className="font-medium">Best Seasons: </span>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {content.content.schedule.seasons.map((season, index) => (
+                        <Badge key={index} variant="outline" className="text-xs">
+                          {season}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
-            {content.content.schedule.timing && (
-              <div className="flex items-center gap-2">
-                <Calendar size={16} className="text-muted-foreground" />
-                <span>Timing: {content.content.schedule.timing}</span>
-              </div>
-            )}
-            {content.content.schedule.availability && (
-              <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-muted-foreground" />
-                <span>Availability: {content.content.schedule.availability}</span>
-              </div>
-            )}
-            {content.content.schedule.seasons && (
-              <div>
-                <span className="font-medium">Best Seasons: </span>
-                <div className="flex flex-wrap gap-1 mt-1">
-                  {content.content.schedule.seasons.map((season, index) => (
-                    <Badge key={index} variant="outline" className="text-xs">
-                      {season}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Pricing */}
-      {content.content.pricing && (
-        <div className="bg-gradient-to-r from-primary/5 to-gold/5 rounded-lg p-6">
-          <h3 className="text-lg font-semibold mb-3">Pricing</h3>
-          <div className="text-2xl font-bold text-primary mb-2">
-            {content.content.pricing.price}
-            {content.content.pricing.period && (
-              <span className="text-sm font-normal text-muted-foreground ml-2">
-                {content.content.pricing.period}
-              </span>
-            )}
-          </div>
-          
-          {content.content.pricing.includes && (
-            <div className="mt-4">
-              <h4 className="font-medium text-green-600 mb-2">Includes:</h4>
-              <ul className="text-sm space-y-1">
-                {content.content.pricing.includes.map((item, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
-          
-          {content.content.pricing.excludes && (
-            <div className="mt-4">
-              <h4 className="font-medium text-red-600 mb-2">Excludes:</h4>
-              <ul className="text-sm space-y-1">
-                {content.content.pricing.excludes.map((item, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+
+          {/* Pricing */}
+          {content.content.pricing && (
+            <div className="bg-gradient-to-r from-primary/5 to-gold/5 rounded-lg p-4">
+              <h3 className="text-lg font-semibold mb-3">Pricing</h3>
+              <div className="text-2xl font-bold text-primary mb-2">
+                {content.content.pricing.price}
+                {content.content.pricing.period && (
+                  <span className="text-sm font-normal text-muted-foreground ml-2">
+                    {content.content.pricing.period}
+                  </span>
+                )}
+              </div>
+              
+              {content.content.pricing.includes && (
+                <div className="mt-4">
+                  <h4 className="font-medium text-green-600 mb-2">Includes:</h4>
+                  <ul className="text-sm space-y-1">
+                    {content.content.pricing.includes.map((item, index) => (
+                      <li key={index} className="flex items-center gap-2">
+                        <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              
+              {content.content.pricing.excludes && (
+                <div className="mt-4">
+                  <h4 className="font-medium text-red-600 mb-2">Excludes:</h4>
+                  <ul className="text-sm space-y-1">
+                    {content.content.pricing.excludes.map((item, index) => (
+                      <li key={index} className="flex items-center gap-2">
+                        <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -419,7 +429,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
     if (!content.actions) return null;
 
     return (
-      <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-border">
+      <div className="flex flex-col sm:flex-row gap-3">
         {content.actions.primary && (
           <Button 
             size="lg" 
@@ -461,7 +471,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
           {/* Modal */}
           <motion.div
-            className="relative bg-background rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden"
+            className="relative bg-background rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -469,12 +479,9 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
           >
             {renderHeader()}
             
-            <ScrollArea className="max-h-[60vh]">
-              <div className="p-6">
-                {renderContent()}
-                {renderActions()}
-              </div>
-            </ScrollArea>
+            <div className="p-6">
+              {renderContent()}
+            </div>
           </motion.div>
         </motion.div>
       )}

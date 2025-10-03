@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail } from "lucide-react";
+import { MessageCircle, Instagram, Mail, ExternalLink } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,22 +17,38 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://wa.me/919888474447"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-gold transition-colors duration-300"
+                title="WhatsApp"
               >
-                <Facebook size={20} />
+                <MessageCircle size={20} />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/choklingarthouse"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-gold transition-colors duration-300"
+                title="Instagram"
               >
                 <Instagram size={20} />
               </a>
               <a
-                href="#"
+                href="mailto:thechoklingbir@gmail.com"
                 className="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-gold transition-colors duration-300"
+                title="Email"
               >
                 <Mail size={20} />
+              </a>
+              <a
+                href="https://linktr.ee/choklingarthouse"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-gold transition-colors duration-300"
+                title="All Links"
+              >
+                <ExternalLink size={20} />
               </a>
             </div>
           </div>
@@ -76,7 +92,21 @@ const Footer = () => {
               <li>Peme Awam Choegar Gyurme Ling Monastery</li>
               <li>Bir Colony, Bir, Himachal Pradesh</li>
               <li>Opposite Chokling Monastery</li>
-              <li>Book via MakeMyTrip</li>
+              <li>
+                <a href="tel:+919888474447" className="hover:text-gold transition-colors">
+                  +91 9888474447
+                </a>
+              </li>
+              <li>
+                <a href="mailto:thechoklingbir@gmail.com" className="hover:text-gold transition-colors">
+                  thechoklingbir@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="https://linktr.ee/choklingarthouse" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
+                  All Our Links
+                </a>
+              </li>
             </ul>
           </div>
         </div>

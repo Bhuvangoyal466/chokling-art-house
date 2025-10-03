@@ -80,9 +80,11 @@ npm run preview
 ## 📱 External Integrations
 
 ### Booking System
-- **MakeMyTrip Integration**: All "Book Now" buttons redirect to MakeMyTrip
+- **WhatsApp Booking**: All "Book Now" buttons redirect to WhatsApp (+91 9888474447)
 - **WhatsApp Contact**: Direct messaging for inquiries
-- **Email Contact**: Professional contact forms
+- **Email Contact**: Professional contact forms (thechoklingbir@gmail.com)
+- **Instagram**: Follow us @choklingarthouse
+- **Linktree**: All links in one place - https://linktr.ee/choklingarthouse
 
 ### No Backend Required
 - **Frontend-Only**: Static site that can be deployed anywhere

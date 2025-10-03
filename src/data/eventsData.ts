@@ -496,15 +496,13 @@ export const getEventDetailContent = (eventId: string): DetailPopupContent | nul
       primary: {
         label: "Book Now",
         action: () => {
-          // Implement booking logic
-          alert("Booking functionality will be implemented here");
+          window.open("https://wa.me/919888474447", "_blank");
         }
       },
       secondary: {
         label: "Inquire Details",
         action: () => {
-          // Implement inquiry logic
-          window.open(`mailto:info@choklingartahouse.com?subject=Inquiry about ${event.title}`);
+          window.open(`mailto:thechoklingbir@gmail.com?subject=Inquiry about ${event.title}`);
         }
       }
     }

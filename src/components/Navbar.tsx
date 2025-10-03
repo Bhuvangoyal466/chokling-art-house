@@ -72,7 +72,7 @@ const Navbar = () => {
   };
 
   const handleBooking = () => {
-    window.open("https://www.makemytrip.com/hotels/chokling_arthouse_the_treasure_of_himalayas-details-bir_billing.html", "_blank");
+    window.open("https://wa.me/919888474447", "_blank");
   };
 
   return (

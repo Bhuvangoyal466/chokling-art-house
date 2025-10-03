@@ -61,8 +61,16 @@ const offers = [
 ];
 
 const OffersSection = () => {
+  const handleBookPackage = (packageTitle: string) => {
+    window.open(`https://wa.me/919888474447?text=Hi, I would like to book the ${packageTitle}`, "_blank");
+  };
+
+  const handleCustomPackage = () => {
+    window.open(`https://wa.me/919888474447?text=Hi, I would like to request a custom package`, "_blank");
+  };
+
   return (
-    <section id="offers" className="py-24 bg-background">
+    <section id="offers" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
@@ -126,7 +134,12 @@ const OffersSection = () => {
                   </div>
 
                   {/* CTA */}
-                  <Button variant="default" size="lg" className="w-full">
+                  <Button 
+                    variant="default" 
+                    size="lg" 
+                    className="w-full"
+                    onClick={() => handleBookPackage(offer.title)}
+                  >
                     Book This Package
                   </Button>
                 </div>
@@ -144,7 +157,11 @@ const OffersSection = () => {
             Let us create a personalized package tailored to your preferences, dates, and budget. 
             Contact our team for bespoke experiences.
           </p>
-          <Button variant="secondary" size="lg">
+          <Button 
+            variant="secondary" 
+            size="lg"
+            onClick={handleCustomPackage}
+          >
             Request Custom Package
           </Button>
         </div>

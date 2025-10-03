@@ -25,7 +25,7 @@ const EventsSection = () => {
   };
 
   const handleInquire = (eventTitle: string) => {
-    window.open(`mailto:info@choklingartahouse.com?subject=Inquiry about ${eventTitle}`);
+    window.open(`mailto:thechoklingbir@gmail.com?subject=Inquiry about ${eventTitle}`);
   };
 
   const handleClosePopup = () => {

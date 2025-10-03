@@ -1,7 +1,7 @@
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, ExternalLink } from "lucide-react";
 
 const ContactSection = () => {
   const handleSubmit = (e: React.FormEvent) => {
@@ -50,7 +50,9 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Phone</h4>
-                    <p className="text-muted-foreground">Available on request via MakeMyTrip</p>
+                    <a href="tel:+919888474447" className="text-muted-foreground hover:text-primary transition-colors">
+                      +91 9888474447
+                    </a>
                   </div>
                 </div>
 
@@ -60,7 +62,9 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Email</h4>
-                    <p className="text-muted-foreground">Book through MakeMyTrip platform</p>
+                    <a href="mailto:thechoklingbir@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+                      thechoklingbir@gmail.com
+                    </a>
                   </div>
                 </div>
               </div>
@@ -74,8 +78,28 @@ const ContactSection = () => {
                 <p className="text-muted-foreground mb-4 text-sm">
                   Get instant responses and book your stay directly through WhatsApp
                 </p>
-                <Button variant="secondary" className="w-full flex items-center gap-2">
+                <Button 
+                  variant="secondary" 
+                  className="w-full flex items-center gap-2"
+                  onClick={() => window.open("https://wa.me/919888474447", "_blank")}
+                >
                   <MessageCircle size={16} /> Chat on WhatsApp
+                </Button>
+              </div>
+
+              <div className="bg-card p-6 rounded-lg shadow-card">
+                <h4 className="font-heading font-semibold text-primary mb-3">
+                  All Our Links
+                </h4>
+                <p className="text-muted-foreground mb-4 text-sm">
+                  Access all our social media, booking platforms, and contact options in one place
+                </p>
+                <Button 
+                  variant="outline" 
+                  className="w-full flex items-center gap-2"
+                  onClick={() => window.open("https://linktr.ee/choklingarthouse", "_blank")}
+                >
+                  <ExternalLink size={16} /> Visit Linktree
                 </Button>
               </div>
 
