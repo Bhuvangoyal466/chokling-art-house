@@ -427,3 +427,23 @@ All colors MUST be HSL.
         display: none;
     }
 }
+
+/* iPad Pro specific navbar fixes */
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .navbar-ipad-pro .desktop-nav {
+        gap: 0.125rem !important; /* space-x-0.5 */
+    }
+    
+    .navbar-ipad-pro .nav-item {
+        padding-left: 0.5rem !important; /* px-2 */
+        padding-right: 0.5rem !important;
+        font-size: 0.75rem !important; /* text-xs */
+    }
+    
+    .navbar-ipad-pro .book-btn {
+        padding-left: 0.75rem !important; /* px-3 */
+        padding-right: 0.75rem !important;
+        margin-left: 0.5rem !important; /* ml-2 */
+        font-size: 0.75rem !important; /* text-xs */
+    }
+}

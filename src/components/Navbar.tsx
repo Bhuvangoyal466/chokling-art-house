@@ -85,7 +85,7 @@ const Navbar = () => {
   return (
     <>
       <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 navbar-ipad-pro ${
           isScrolled
             ? "bg-background/95 backdrop-blur-md shadow-2xl border-b border-border/50"
             : "bg-transparent"
@@ -94,12 +94,12 @@ const Navbar = () => {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-2 ipad-pro:px-3 xl:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Animated Logo */}
             <div className="flex-shrink-0">
               <h1 
-                className={`text-2xl md:text-3xl cursor-pointer ${
+                className={`text-xl ipad-pro:text-xl md:text-2xl xl:text-3xl cursor-pointer ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
                 }`}
                 style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
@@ -110,14 +110,14 @@ const Navbar = () => {
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
+            <div className="hidden lg:flex items-center space-x-0.5 ipad-pro:space-x-1 xl:space-x-2 desktop-nav">
               {navItems.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <motion.button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
+                    className={`nav-item relative px-2 ipad-pro:px-2 xl:px-4 py-2 text-xs ipad-pro:text-xs lg:text-sm font-medium transition-all duration-300 rounded-lg group ${
                       isScrolled ? "text-foreground" : "text-primary-foreground"
                     } ${
                       activeSection === item.id 
@@ -130,9 +130,9 @@ const Navbar = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <span className="relative z-10 flex items-center gap-2">
-                      <Icon size={18} className="inline-block" />
-                      {item.label}
+                    <span className="relative z-10 flex items-center gap-1 lg:gap-2">
+                      <Icon size={16} className="inline-block ipad-pro:w-4 ipad-pro:h-4 lg:w-[18px] lg:h-[18px]" />
+                      <span className="text-xs ipad-pro:text-xs lg:text-sm">{item.label}</span>
                     </span>
                     {/* Active Indicator */}
                     {activeSection === item.id && (
@@ -178,9 +178,10 @@ const Navbar = () => {
                   variant="default"
                   magnetic
                   onClick={handleBooking}
-                  className="ml-4 bg-gradient-to-r from-gold to-primary text-primary-foreground px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="book-btn ml-2 ipad-pro:ml-2 xl:ml-4 bg-gradient-to-r from-gold to-primary text-primary-foreground px-3 ipad-pro:px-3 xl:px-6 py-2 rounded-full font-semibold text-xs ipad-pro:text-xs lg:text-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 >
-                  Book Now
+                  <span className="hidden ipad-pro:inline">Book Now</span>
+                  <span className="ipad-pro:hidden">Book</span>
                 </AnimatedButton>
               </motion.div>
             </div>

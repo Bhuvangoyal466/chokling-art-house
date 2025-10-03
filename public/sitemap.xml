@@ -17,32 +17,32 @@
     </image:image>
     
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/heroimg2.png</image:loc>
+      <image:loc>https://choklingarthouse.com/heroimg2.png</image:loc>
       <image:caption>Chokling Art House - Beautiful hotel exterior with mountain backdrop</image:caption>
       <image:title>Hotel Exterior View</image:title>
     </image:image>
     
     <!-- Room Images -->
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/deluxemountain.png</image:loc>
+      <image:loc>https://choklingarthouse.com/deluxemountain.png</image:loc>
       <image:caption>Deluxe Mountain View Room at Chokling Art House with panoramic Himalayan views</image:caption>
       <image:title>Deluxe Mountain View Room</image:title>
     </image:image>
     
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/deluxeking.png</image:loc>
+      <image:loc>https://choklingarthouse.com/deluxeking.png</image:loc>
       <image:caption>Deluxe King Room - Luxury accommodation at Chokling Art House</image:caption>
       <image:title>Deluxe King Room</image:title>
     </image:image>
     
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/twinbedbalcony.png</image:loc>
+      <image:loc>https://choklingarthouse.com/twinbedbalcony.png</image:loc>
       <image:caption>Twin Bed Room with Private Balcony overlooking mountains</image:caption>
       <image:title>Twin Bed Balcony Room</image:title>
     </image:image>
     
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/6bedmixed.png</image:loc>
+      <image:loc>https://choklingarthouse.com/6bedmixed.png</image:loc>
       <image:caption>6-Bed Mixed Dormitory - Budget-friendly accommodation for backpackers</image:caption>
       <image:title>6-Bed Mixed Dormitory</image:title>
     </image:image>

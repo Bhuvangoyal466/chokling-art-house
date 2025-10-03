@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { ContactPopup } from "./ui/contact-popup";
 import { Home, Mountain, Star, Plane } from "lucide-react";
+import sixBedMixed from "@/assets/6bedmixed.png";
+import deluxemountain from "@/assets/deluxemountain.png";
+import twinBedBalcony from "@/assets/twinbedbalcony.png";
+import deluxeking from "@/assets/deluxeking.png";
 
 const offers = [
   {
@@ -16,7 +20,7 @@ const offers = [
       "Shared Bathroom Facilities",
     ],
     badge: "🏡 Best Value",
-    image: "/src/assets/6bedmixed.png", // Add your dormitory image here
+    image: sixBedMixed,
   },
   {
     icon: Mountain,
@@ -30,7 +34,7 @@ const offers = [
       "Daily Housekeeping",
     ],
     badge: "🏔️ Most Popular",
-    image: "/src/assets/deluxemountain.png", // Add your monastery view image here
+    image: deluxemountain,
   },
   {
     icon: Star,
@@ -44,7 +48,7 @@ const offers = [
       "Daily Housekeeping",
     ],
     badge: "🌟 Premium",
-    image: "/src/assets/deluxeking.png", // Add your luxury studio image here
+    image: deluxeking,
   },
   {
     icon: Plane,
@@ -58,7 +62,7 @@ const offers = [
       "Breakfast Available",
     ],
     badge: "🪂 Adventure Special",
-    image: "/src/assets/twinbedbalcony.png", // Add your paragliding image here
+    image: twinBedBalcony,
   },
 ];
 
