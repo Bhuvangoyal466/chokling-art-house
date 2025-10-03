@@ -11,14 +11,12 @@ import Lightbox from "./Lightbox";
 import adventurehubImg from "@/assets/gallery/adventurehub.png";
 import bikingImg from "@/assets/gallery/biking.png";
 import campingImg from "@/assets/gallery/camping.png";
-import cartoonImg from "@/assets/gallery/cartoon.JPG";
 import drawingroomImg from "@/assets/gallery/drawingroom.jpg";
 import heroHimalayaImg from "@/assets/gallery/hero-himalaya.jpg";
 import heroimgImg from "@/assets/gallery/heroimg.png";
 import lobbyImg from "@/assets/gallery/lobby.jpg";
 import monasteryImg from "@/assets/gallery/monastery.jpg";
 import monastery2Img from "@/assets/gallery/monastery2.jpg";
-import receptionImg from "@/assets/gallery/reception.JPG";
 import restaurantImg from "@/assets/gallery/restaurant.jpg";
 import restaurant2Img from "@/assets/gallery/restaurant2.jpg";
 import rooftopImg from "@/assets/gallery/rooftop.jpg";
@@ -28,7 +26,6 @@ import room2Img from "@/assets/gallery/room2.jpg";
 import room3Img from "@/assets/gallery/room3.jpg";
 import room4Img from "@/assets/gallery/room4.jpg";
 import room5Img from "@/assets/gallery/room5.jpg";
-import templeImg from "@/assets/gallery/temple.JPG";
 
 const galleryImages = [
   // Views & Landscapes
@@ -118,12 +115,6 @@ const galleryImages = [
     category: "Spiritual",
     isVideo: false
   },
-  { 
-    src: templeImg, 
-    alt: "Sacred Temple",
-    category: "Spiritual",
-    isVideo: false
-  },
   
   // Common Areas & Facilities
   { 
@@ -133,20 +124,8 @@ const galleryImages = [
     isVideo: false
   },
   { 
-    src: receptionImg, 
-    alt: "Reception Area",
-    category: "Facilities",
-    isVideo: false
-  },
-  { 
     src: drawingroomImg, 
     alt: "Drawing Room",
-    category: "Facilities",
-    isVideo: false
-  },
-  { 
-    src: cartoonImg, 
-    alt: "Artistic Decoration",
     category: "Facilities",
     isVideo: false
   },

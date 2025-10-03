@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Home Page -->
+  <url>
+    <loc>https://choklingarthouse.com/</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    
+    <!-- Hero Images -->
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/hero-himalaya.jpg</image:loc>
+      <image:caption>Chokling Art House - Stunning Himalayan mountain views from boutique heritage hotel in Bir</image:caption>
+      <image:title>Chokling Art House Hero View</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/heroimg2.png</image:loc>
+      <image:caption>Chokling Art House - Beautiful hotel exterior with mountain backdrop</image:caption>
+      <image:title>Hotel Exterior View</image:title>
+    </image:image>
+    
+    <!-- Room Images -->
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/deluxemountain.png</image:loc>
+      <image:caption>Deluxe Mountain View Room at Chokling Art House with panoramic Himalayan views</image:caption>
+      <image:title>Deluxe Mountain View Room</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/deluxeking.png</image:loc>
+      <image:caption>Deluxe King Room - Luxury accommodation at Chokling Art House</image:caption>
+      <image:title>Deluxe King Room</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/twinbedbalcony.png</image:loc>
+      <image:caption>Twin Bed Room with Private Balcony overlooking mountains</image:caption>
+      <image:title>Twin Bed Balcony Room</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/6bedmixed.png</image:loc>
+      <image:caption>6-Bed Mixed Dormitory - Budget-friendly accommodation for backpackers</image:caption>
+      <image:title>6-Bed Mixed Dormitory</image:title>
+    </image:image>
+    
+    <!-- Dining & Restaurant -->
+    <image:image>
+      <image:loc>https://choklingarthouse.com/public/silkroutecafe.jpg</image:loc>
+      <image:caption>Silk Route Cafe - In-house restaurant serving authentic Himalayan and continental cuisine</image:caption>
+      <image:title>Silk Route Cafe Restaurant</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/rooftop.png</image:loc>
+      <image:caption>Rooftop terrace dining area with panoramic mountain and monastery views</image:caption>
+      <image:title>Rooftop Terrace Dining</image:title>
+    </image:image>
+    
+    <!-- Gallery & Experiences -->
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/monastery.jpg</image:loc>
+      <image:caption>Chokling Monastery - Located directly opposite the hotel for spiritual experiences</image:caption>
+      <image:title>Chokling Monastery</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/paragliding.png</image:loc>
+      <image:caption>Paragliding adventures at Bir Billing - World's second-best paragliding site</image:caption>
+      <image:title>Paragliding at Bir Billing</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/meditation.jpg</image:loc>
+      <image:caption>Meditation and wellness retreats in peaceful Himalayan setting</image:caption>
+      <image:title>Meditation & Wellness</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/trekking.jpg</image:loc>
+      <image:caption>Trekking and nature walks in the beautiful Himalayan landscape around Bir</image:caption>
+      <image:title>Himalayan Trekking</image:title>
+    </image:image>
+    
+    <!-- Hotel Facilities -->
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/gallery/lobby.jpg</image:loc>
+      <image:caption>Hotel reception and lobby area with traditional Himalayan decor</image:caption>
+      <image:title>Hotel Lobby</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/gallery/restaurant.jpg</image:loc>
+      <image:caption>Indoor restaurant dining area with comfortable seating and mountain views</image:caption>
+      <image:title>Restaurant Interior</image:title>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://choklingarthouse.com/src/assets/gallery/rooftop.jpg</image:loc>
+      <image:caption>Rooftop seating area perfect for stargazing and enjoying mountain views</image:caption>
+      <image:title>Rooftop Seating</image:title>
+    </image:image>
+  </url>
+  
+  <!-- About Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#about</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Rooms Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#rooms</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Dining Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#dining</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Experiences Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#experiences</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Gallery Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#gallery</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Contact Section (virtual page) -->
+  <url>
+    <loc>https://choklingarthouse.com/#contact</loc>
+    <lastmod>2025-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+</urlset>
