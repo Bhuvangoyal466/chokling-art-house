@@ -3,7 +3,6 @@ import trekkingImage from "@/assets/trekking.jpg";
 import meditationImage from "@/assets/meditation.jpg";
 import himalayaImage from "@/assets/hero-himalaya.jpg";
 import heroImage from "@/assets/heroimg2.png";
-import { exec } from "child_process";
 
 export interface ExperienceDetails {
   id: string;

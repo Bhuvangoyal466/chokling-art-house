@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Button } from "./ui/button";
+import { ContactPopup } from "./ui/contact-popup";
 import { Home, Mountain, Star, Plane } from "lucide-react";
 
 const offers = [
@@ -61,12 +63,23 @@ const offers = [
 ];
 
 const OffersSection = () => {
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const [contactContext, setContactContext] = useState({ title: "", description: "" });
+
   const handleBookPackage = (packageTitle: string) => {
-    window.open(`https://wa.me/919888474447?text=Hi, I would like to book the ${packageTitle}`, "_blank");
+    setContactContext({
+      title: "Book Package",
+      description: `Contact us to book "${packageTitle}"`
+    });
+    setIsContactPopupOpen(true);
   };
 
   const handleCustomPackage = () => {
-    window.open(`https://wa.me/919888474447?text=Hi, I would like to request a custom package`, "_blank");
+    setContactContext({
+      title: "Custom Package",
+      description: "Contact us to create your personalized package"
+    });
+    setIsContactPopupOpen(true);
   };
 
   return (
@@ -133,15 +146,7 @@ const OffersSection = () => {
                     </ul>
                   </div>
 
-                  {/* CTA */}
-                  <Button 
-                    variant="default" 
-                    size="lg" 
-                    className="w-full"
-                    onClick={() => handleBookPackage(offer.title)}
-                  >
-                    Book This Package
-                  </Button>
+                  
                 </div>
               </div>
             );
@@ -166,6 +171,14 @@ const OffersSection = () => {
           </Button>
         </div>
       </div>
+
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title={contactContext.title}
+        description={contactContext.description}
+      />
     </section>
   );
 };

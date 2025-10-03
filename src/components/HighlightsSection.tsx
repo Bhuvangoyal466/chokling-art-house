@@ -2,6 +2,10 @@ import { motion } from "framer-motion";
 import { Mountain, Palette, Armchair, Trees } from "lucide-react";
 import { AnimatedSection, AnimatedText, AnimatedCard } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
+import heroHimalaya from "@/assets/primelocation.png";
+import trekking from "@/assets/adventurehub.png";
+import roomLuxury from "@/assets/service.png";
+import meditation from "@/assets/peaceful.png";
 import { useScrollAnimation } from "@/hooks/useAnimations";
 
 const highlights = [
@@ -12,6 +16,7 @@ const highlights = [
     color: "from-primary/20 to-primary/15",
     iconBg: "bg-primary/25 group-hover:bg-primary/35",
     iconColor: "text-primary",
+  bgImage: heroHimalaya,
   },
   {
     icon: Palette,
@@ -20,6 +25,7 @@ const highlights = [
     color: "from-primary/20 to-primary/15",
     iconBg: "bg-primary/25 group-hover:bg-primary/35",
     iconColor: "text-primary",
+  bgImage: trekking,
   },
   {
     icon: Armchair,
@@ -28,6 +34,7 @@ const highlights = [
     color: "from-primary/20 to-primary/15",
     iconBg: "bg-primary/25 group-hover:bg-primary/35",
     iconColor: "text-primary",
+  bgImage: roomLuxury,
   },
   {
     icon: Trees,
@@ -36,6 +43,7 @@ const highlights = [
     color: "from-primary/20 to-primary/15",
     iconBg: "bg-primary/25 group-hover:bg-primary/35",
     iconColor: "text-primary",
+  bgImage: meditation,
   },
 ];
 
@@ -133,38 +141,62 @@ const HighlightsSection = () => {
               >
                 <AnimatedCard
                   hoverEffect="lift"
-                  className={`bg-gradient-to-br ${highlight.color} bg-card/80 backdrop-blur-sm border border-border/20 p-8 rounded-xl shadow-card hover:shadow-elegant transition-all duration-500 text-center relative overflow-hidden h-full min-h-[320px] flex flex-col`}
+                  className="bg-white/5 backdrop-blur-sm border border-white/20 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-400 text-center relative overflow-hidden h-full min-h-[320px] flex flex-col"
                 >
-                  {/* Card Background Effect */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    initial={false}
-                    animate={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
+                  {/* Card Background Image */}
+                  <div
+                    className="absolute inset-0 w-full h-full z-0 transition-all duration-400 group-hover:scale-105"
+                    style={{
+                      backgroundImage: `url(${highlight.bgImage})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                      pointerEvents: "none",
+                    }}
                   />
                   
-                  {/* Icon */}
-                  <motion.div 
-                    className={`w-16 h-16 ${highlight.iconBg} rounded-full flex items-center justify-center mx-auto mb-6 transition-all duration-300 relative z-10`}
-                    whileHover={{ 
-                      scale: 1.1,
-                      rotate: 5,
+                  {/* Dark Semi-Transparent Gradient Overlay */}
+                  <div 
+                    className="absolute inset-0 z-5 transition-all duration-400"
+                    style={{
+                      background: "linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6))"
                     }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    <Icon className={`${highlight.iconColor}`} size={32} />
-                  </motion.div>
+                  />
                   
                   {/* Content */}
-                  <div className="flex-1 flex flex-col">
-                    <h3 className="text-xl font-heading font-semibold text-primary mb-3 relative z-10">
+                  <div className="flex-1 flex flex-col relative z-10 text-center">
+                    <h3 
+                      className="text-xl font-heading font-bold mb-4"
+                      style={{
+                        color: "#fff",
+                        textShadow: "0 2px 4px rgba(0,0,0,0.5)"
+                      }}
+                    >
                       {highlight.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed relative z-10 flex-1">
+                    
+                    {/* Icon with Glassmorphism Effect */}
+                    <motion.div 
+                      className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mt-5 mb-8 transition-all duration-300 relative z-10 shadow-lg border border-white/30"
+                      whileHover={{ 
+                        scale: 1.15,
+                        rotate: 5,
+                      }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <Icon className="text-white" size={32} />
+                    </motion.div>
+                    
+                    <p 
+                      className="leading-relaxed flex-1"
+                      style={{
+                        color: "#fff",
+                        textShadow: "0 1px 3px rgba(0,0,0,0.7)"
+                      }}
+                    >
                       {highlight.description}
                     </p>
                   </div>
-                  
                   {/* Hover Indicator */}
                   <motion.div
                     className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary"

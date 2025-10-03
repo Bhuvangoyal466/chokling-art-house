@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
 import { DetailPopup } from "./ui/detail-popup";
+import { ContactPopup } from "./ui/contact-popup";
 import { experiencesData, getExperienceDetailContent } from "@/data/experiencesData";
 import { 
   Compass, 
@@ -135,6 +136,9 @@ const experienceCategories = [
 const EnhancedExperiencesSection = () => {
   const [selectedExperience, setSelectedExperience] = useState<string | null>(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const [contactPopupTitle, setContactPopupTitle] = useState("");
+  const [contactPopupDescription, setContactPopupDescription] = useState("");
 
   const handleLearnMore = (experienceId: string) => {
     setSelectedExperience(experienceId);
@@ -147,11 +151,15 @@ const EnhancedExperiencesSection = () => {
   };
 
   const handlePlanActivities = () => {
-    window.open(`mailto:thechoklingbir@gmail.com?subject=Plan My Activities`);
+    setContactPopupTitle("Plan Your Activities");
+    setContactPopupDescription("Let us help you create the perfect itinerary with meditation sessions, cultural workshops, and trekking adventures customized to your preferences.");
+    setIsContactPopupOpen(true);
   };
 
   const handleSpeakWithGuide = () => {
-    window.open(`tel:+919888474447`);
+    setContactPopupTitle("Speak with Local Guide");
+    setContactPopupDescription("Connect directly with our experienced local guides to discuss your interests and get personalized recommendations.");
+    setIsContactPopupOpen(true);
   };
 
   return (
@@ -346,6 +354,14 @@ const EnhancedExperiencesSection = () => {
           content={getExperienceDetailContent(selectedExperience)!}
         />
       )}
+      
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title={contactPopupTitle}
+        description={contactPopupDescription}
+      />
     </section>
   );
 };

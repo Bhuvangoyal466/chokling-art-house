@@ -1,12 +1,20 @@
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
+import { useState } from "react";
 import { Mail, Phone, MapPin, MessageCircle, ExternalLink } from "lucide-react";
+import { ContactPopup } from "./ui/contact-popup";
 
 const ContactSection = () => {
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Form submission logic would go here
+  };
+
+  const handleWhatsAppClick = () => {
+    setIsContactPopupOpen(true);
   };
 
   return (
@@ -81,9 +89,9 @@ const ContactSection = () => {
                 <Button 
                   variant="secondary" 
                   className="w-full flex items-center gap-2"
-                  onClick={() => window.open("https://wa.me/919888474447", "_blank")}
+                  onClick={handleWhatsAppClick}
                 >
-                  <MessageCircle size={16} /> Chat on WhatsApp
+                  <MessageCircle size={16} /> Contact Us
                 </Button>
               </div>
 
@@ -219,6 +227,14 @@ const ContactSection = () => {
           </div>
         </div>
       </div>
+
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title="Book Your Stay"
+        description="Choose how you'd like to contact us for booking"
+      />
     </section>
   );
 };

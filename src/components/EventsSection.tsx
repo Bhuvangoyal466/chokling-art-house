@@ -2,22 +2,27 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { Calendar, Users, Clock } from "lucide-react";
 import { DetailPopup } from "./ui/detail-popup";
+import { ContactPopup } from "./ui/contact-popup";
 import { eventsData, getEventDetailContent } from "@/data/eventsData";
 
 // Map the existing events to the new data structure
 const upcomingEvents = eventsData.map(event => ({
   id: event.id,
   title: event.title,
-  date: `${new Date(event.startDate).toLocaleDateString()} - ${new Date(event.endDate).toLocaleDateString()}`,
+  date: event.duration,
   duration: event.duration,
-  participants: `Max ${event.maxParticipants} participants`,
+  participants: event.groupSize,
   description: event.description,
-  highlights: event.highlights.slice(0, 4), // Take first 4 highlights
+  difficulty: event.difficulty,
+  price: event.price,
 }));
 
 const EventsSection = () => {
   const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const [contactPopupTitle, setContactPopupTitle] = useState("");
+  const [contactPopupDescription, setContactPopupDescription] = useState("");
 
   const handleViewDetails = (eventId: string) => {
     setSelectedEvent(eventId);
@@ -25,7 +30,9 @@ const EventsSection = () => {
   };
 
   const handleInquire = (eventTitle: string) => {
-    window.open(`mailto:thechoklingbir@gmail.com?subject=Inquiry about ${eventTitle}`);
+    setContactPopupTitle(`Inquire About ${eventTitle}`);
+    setContactPopupDescription("Get more information about this event, pricing, and availability.");
+    setIsContactPopupOpen(true);
   };
 
   const handleClosePopup = () => {
@@ -76,13 +83,13 @@ const EventsSection = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     {event.description}
                   </p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {event.highlights.map((highlight, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span className="w-1.5 h-1.5 bg-gold rounded-full"></span>
-                        {highlight}
-                      </div>
-                    ))}
+                  <div className="flex items-center gap-4 text-sm">
+                    <span className="bg-gold/20 text-gold px-3 py-1 rounded-full font-medium">
+                      {event.difficulty}
+                    </span>
+                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">
+                      {event.price}
+                    </span>
                   </div>
                 </div>
 
@@ -119,7 +126,16 @@ const EventsSection = () => {
             Planning a corporate retreat, family gathering, or special celebration? We can customize 
             programs, meals, and activities to perfectly match your vision.
           </p>
-          <Button variant="outline" size="lg" className="bg-secondary-foreground/10 border-secondary-foreground/30 text-secondary-foreground hover:bg-secondary-foreground/20">
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="bg-secondary-foreground/10 border-secondary-foreground/30 text-secondary-foreground hover:bg-secondary-foreground/20"
+            onClick={() => {
+              setContactPopupTitle("Contact Event Coordinator");
+              setContactPopupDescription("Speak directly with our event coordinator to plan your private retreat or discuss custom arrangements.");
+              setIsContactPopupOpen(true);
+            }}
+          >
             Contact Event Coordinator
           </Button>
         </div>
@@ -133,6 +149,14 @@ const EventsSection = () => {
           content={getEventDetailContent(selectedEvent)!}
         />
       )}
+      
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title={contactPopupTitle}
+        description={contactPopupDescription}
+      />
     </section>
   );
 };

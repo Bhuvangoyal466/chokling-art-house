@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { AnimatedButton } from "./ui/animated-components";
+import { ContactPopup } from "./ui/contact-popup";
 import { useScrollProgress, useReducedMotion } from "@/hooks/useAnimations";
 
 import {
@@ -21,6 +22,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
   const scrollProgress = useScrollProgress();
   const prefersReducedMotion = useReducedMotion();
 
@@ -72,7 +74,7 @@ const Navbar = () => {
   };
 
   const handleBooking = () => {
-    window.open("https://wa.me/919888474447", "_blank");
+    setIsContactPopupOpen(true);
   };
 
   return (
@@ -271,6 +273,13 @@ const Navbar = () => {
           </AnimatePresence>
         </div>
       </motion.nav>
+      
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title="Book Your Stay"
+        description="Contact us to make a reservation or get more information about availability."
+      />
     </>
   );
 };
