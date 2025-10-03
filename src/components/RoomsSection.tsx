@@ -4,7 +4,16 @@ import { MapPin, Users, Ruler, Bed, Bath, Wifi, Coffee, Car, Eye, Home, Crown, U
 import { AnimatedSection, AnimatedText, AnimatedCard, AnimatedButton } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
-import roomImage from "@/assets/room-luxury.jpg";
+import roomLuxury from "@/assets/room-luxury.jpg";
+import sixBedMixed from "@/assets/6bedmixed.png";
+import tripleSharedMixed from "@/assets/triplesharedmixed.png";
+import femaleTriple from "@/assets/femaletriple.png";
+import twinBedBalcony from "@/assets/twinbedbalcony.png";
+import deluxeking from "@/assets/deluxeking.png";
+import deluxemountain from "@/assets/deluxemountain.png";
+import deluxekitchen from "@/assets/deluxekitchen.png";
+import suitemountain from "@/assets/suitemountain.png";
+import luxurymountain from "@/assets/luxurymountain.png";
 
 const rooms = [
   {
@@ -21,7 +30,7 @@ const rooms = [
       { name: "Iron/Ironing Board", icon: Home },
       { name: "Lockers", icon: Home }
     ],
-    image: roomImage,
+  image: sixBedMixed,
     size: "Shared Space",
     occupancy: "1 Guest",
     gradient: "from-slate-50 to-slate-100",
@@ -43,7 +52,7 @@ const rooms = [
       { name: "Iron/Ironing Board", icon: Home },
       { name: "In-room Dining", icon: Utensils }
     ],
-    image: roomImage,
+  image: tripleSharedMixed,
     size: "Shared Space",
     occupancy: "1 Guest",
     gradient: "from-slate-50 to-slate-100",
@@ -65,7 +74,7 @@ const rooms = [
       { name: "Mineral Water", icon: Coffee },
       { name: "Iron/Ironing Board", icon: Home }
     ],
-    image: roomImage,
+  image: femaleTriple,
     size: "Shared Space",
     occupancy: "1 Guest",
     gradient: "from-slate-50 to-slate-100",
@@ -87,7 +96,7 @@ const rooms = [
       { name: "Laundry Service", icon: Home },
       { name: "Heater (Winter)", icon: Wind }
     ],
-    image: roomImage,
+  image: twinBedBalcony,
     size: "Shared with Balcony",
     occupancy: "1-2 Guests",
     gradient: "from-slate-50 to-slate-100",
@@ -109,7 +118,7 @@ const rooms = [
       { name: "Laundry Service", icon: Home },
       { name: "Heater (Seasonal)", icon: Wind }
     ],
-    image: roomImage,
+  image: deluxeking,
     size: "Private Room",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
@@ -132,7 +141,7 @@ const rooms = [
       { name: "Mineral Water", icon: Coffee },
       { name: "Laundry Service", icon: Home }
     ],
-    image: roomImage,
+  image: deluxemountain,
     size: "Private Room",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
@@ -156,7 +165,7 @@ const rooms = [
       { name: "In-room Dining", icon: Utensils },
       { name: "Laundry Service", icon: Home }
     ],
-    image: roomImage,
+  image: deluxekitchen,
     size: "Private Room + Kitchen",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
@@ -181,7 +190,7 @@ const rooms = [
       { name: "Laundry Service", icon: Home },
       { name: "Heater Available", icon: Wind }
     ],
-    image: roomImage,
+  image: suitemountain,
     size: "Suite",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
@@ -207,7 +216,7 @@ const rooms = [
       { name: "Iron/Ironing Board", icon: Home },
       { name: "Laundry Service", icon: Home }
     ],
-    image: roomImage,
+  image: luxurymountain,
     size: "Luxury Studio",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
