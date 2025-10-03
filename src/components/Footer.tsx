@@ -9,17 +9,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* About */}
           <div>
-            <h3 className="text-2xl font-heading font-bold mb-4">
-              Chokling Art House
-            </h3>
-            <p className="text-primary-foreground/80 mb-4">
-              The Treasure of Himalayas - Where luxury meets cultural heritage in the heart of the mountains.
-            </p>
-            <div className="flex gap-4">
+            <h3 className="text-2xl font-heading font-bold mb-4">Chokling Art House</h3>
+            <p className="text-primary-foreground/80 mb-4">A space for art, culture, and community in Bir.</p>
+            <div className="flex gap-2 mt-2">
               <a
                 href="https://wa.me/919888474447"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-gold transition-colors duration-300"
                 title="WhatsApp"
               >
@@ -87,27 +81,20 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-heading font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-primary-foreground/80">
-              <li>Peme Awam Choegar Gyurme Ling Monastery</li>
-              <li>Bir Colony, Bir, Himachal Pradesh</li>
-              <li>Opposite Chokling Monastery</li>
-              <li>
-                <a href="tel:+919888474447" className="hover:text-gold transition-colors">
-                  +91 9888474447
-                </a>
-              </li>
-              <li>
-                <a href="mailto:thechoklingbir@gmail.com" className="hover:text-gold transition-colors">
-                  thechoklingbir@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="https://linktr.ee/choklingarthouse" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-                  All Our Links
-                </a>
-              </li>
-            </ul>
+            <section className="contact-section bg-[#5a4232] text-white p-6 rounded-lg max-w-xs">
+              <h4 className="text-lg font-heading font-bold mb-3">Contact</h4>
+              <address className="not-italic leading-relaxed mb-3">
+                <div>Peme Awam Choegar Gyurme Ling Monastery</div>
+                <div>Bir Colony, Bir, Himachal Pradesh</div>
+                <div>Opposite Chokling Monastery</div>
+              </address>
+              <div className="mb-2">
+                <a href="tel:+919888474447" className="text-white font-medium hover:underline">+91 9888474447</a>
+              </div>
+              <div className="mb-2">
+                <a href="mailto:thechoklingbir@gmail.com" className="text-white font-medium hover:underline">thechoklingbir@gmail.com</a>
+              </div>
+            </section>
           </div>
         </div>
 
