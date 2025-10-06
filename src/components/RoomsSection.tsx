@@ -18,116 +18,6 @@ import luxurymountain from "@/assets/luxurymountain.png";
 const rooms = [
   {
     id: 1,
-    name: "6-Bed Mixed Dormitory",
-    category: "Dormitory",
-    description: "Budget-friendly shared accommodation with comfortable bunk beds, daily housekeeping, Wi-Fi, and shared bathroom facilities. Perfect for backpackers and solo travelers.",
-    amenities: [
-      { name: "Bunk Bed", icon: Bed },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Shared Bathroom", icon: Bath },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Iron/Ironing Board", icon: Home },
-      { name: "Lockers", icon: Home }
-    ],
-  image: sixBedMixed,
-    size: "Shared Space",
-    occupancy: "1 Guest",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 2,
-    name: "Triple Sharing Mixed Dormitory",
-    category: "Dormitory",
-    description: "Comfortable 3-bed mixed dormitory with shared facilities and essential amenities for a pleasant stay.",
-    amenities: [
-      { name: "3 Beds", icon: Bed },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Shared Bathroom", icon: Bath },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Iron/Ironing Board", icon: Home },
-      { name: "In-room Dining", icon: Utensils }
-    ],
-  image: tripleSharedMixed,
-    size: "Shared Space",
-    occupancy: "1 Guest",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 3,
-    name: "Female Triple Share Dormitory",
-    category: "Dormitory",
-    description: "Safe and comfortable female-only dormitory with 3 beds, perfect for solo female travelers seeking a secure environment.",
-    amenities: [
-      { name: "3 Beds", icon: Bed },
-      { name: "Female Only", icon: Users },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Shared Bathroom", icon: Bath },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Iron/Ironing Board", icon: Home }
-    ],
-  image: femaleTriple,
-    size: "Shared Space",
-    occupancy: "1 Guest",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 4,
-    name: "Twin Bed Dormitory with Balcony",
-    category: "Dormitory Premium",
-    description: "Upgraded twin dormitory featuring a private balcony with stunning mountain views and enhanced amenities for a comfortable stay.",
-    amenities: [
-      { name: "Twin Bed", icon: Bed },
-      { name: "Private Balcony", icon: Eye },
-      { name: "Mountain View", icon: Eye },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Laundry Service", icon: Home },
-      { name: "Heater (Winter)", icon: Wind }
-    ],
-  image: twinBedBalcony,
-    size: "Shared with Balcony",
-    occupancy: "1-2 Guests",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 5,
-    name: "Deluxe Room - King Bed",
-    category: "Private Room",
-    description: "Spacious private room with king bed, private bathroom, and modern amenities for couples or guests seeking comfort and privacy.",
-    amenities: [
-      { name: "King Bed", icon: Bed },
-      { name: "Private Bathroom", icon: Bath },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Laundry Service", icon: Home },
-      { name: "Heater (Seasonal)", icon: Wind }
-    ],
-  image: deluxeking,
-    size: "Private Room",
-    occupancy: "2 Adults",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 6,
     name: "Deluxe Room - Monastery & Mountain View",
     category: "Private Room",
     description: "Private room with breathtaking monastery and mountain views, king bed, and premium amenities for an unforgettable experience.",
@@ -150,31 +40,7 @@ const rooms = [
     featured: true,
   },
   {
-    id: 7,
-    name: "Deluxe Room with Kitchen - Monastery View",
-    category: "Private Room",
-    description: "Self-catering room with kitchenette, stunning monastery and mountain views, perfect for extended stays and culinary enthusiasts.",
-    amenities: [
-      { name: "King Bed", icon: Bed },
-      { name: "Kitchenette", icon: Utensils },
-      { name: "Monastery View", icon: Eye },
-      { name: "Mountain View", icon: Eye },
-      { name: "Private Bathroom", icon: Bath },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "In-room Dining", icon: Utensils },
-      { name: "Laundry Service", icon: Home }
-    ],
-  image: deluxekitchen,
-    size: "Private Room + Kitchen",
-    occupancy: "2 Adults",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 8,
+    id: 2,
     name: "Suite Room - Monastery & Mountain View",
     category: "Luxury Suite",
     description: "Spacious suite with separate living area, king bed, and panoramic monastery and mountain views for the ultimate luxury experience.",
@@ -199,7 +65,7 @@ const rooms = [
     featured: false,
   },
   {
-    id: 9,
+    id: 3,
     name: "Luxury Studio - Monastery & Mountain View",
     category: "Luxury Suite",
     description: "Premium studio apartment with balcony/terrace, air conditioning, and luxury amenities offering the finest accommodation experience.",
@@ -218,6 +84,30 @@ const rooms = [
     ],
   image: luxurymountain,
     size: "Luxury Studio",
+    occupancy: "2 Adults",
+    gradient: "from-slate-50 to-slate-100",
+    borderColor: "border-slate-200",
+    categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 4,
+    name: "Deluxe Room with Kitchen - Monastery View",
+    category: "Private Room",
+    description: "Self-catering room with kitchenette, stunning monastery and mountain views, perfect for extended stays and culinary enthusiasts.",
+    amenities: [
+      { name: "King Bed", icon: Bed },
+      { name: "Kitchenette", icon: Utensils },
+      { name: "Monastery View", icon: Eye },
+      { name: "Mountain View", icon: Eye },
+      { name: "Private Bathroom", icon: Bath },
+      { name: "Wi-Fi", icon: Wifi },
+      { name: "Daily Housekeeping", icon: Home },
+      { name: "In-room Dining", icon: Utensils },
+      { name: "Laundry Service", icon: Home }
+    ],
+  image: deluxekitchen,
+    size: "Private Room + Kitchen",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
     borderColor: "border-slate-200",
@@ -321,7 +211,7 @@ const RoomsSection = () => {
           >
             <div className="flex items-center gap-2">
               <Bed size={16} className="text-amber-500" />
-              <span>9 Room Types</span>
+              <span>7+ Room Types</span>
             </div>
             <div className="flex items-center gap-2">
               <Eye size={16} className="text-amber-500" />
@@ -332,27 +222,6 @@ const RoomsSection = () => {
               <span>Budget to Luxury Options</span>
             </div>
           </motion.div>
-        </div>
-
-        {/* Room Categories Filter */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex bg-card/50 backdrop-blur-sm rounded-full p-1 border border-border/20">
-            {["All", "Dormitory", "Private Room", "Luxury Suite"].map((category, index) => (
-              <motion.button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  category === selectedCategory 
-                    ? "bg-primary text-primary-foreground shadow-md" 
-                    : "text-muted-foreground hover:text-primary hover:bg-primary/10"
-                }`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {category}
-              </motion.button>
-            ))}
-          </div>
         </div>
 
         {/* Rooms Grid */}
@@ -468,6 +337,26 @@ const RoomsSection = () => {
               </AnimatedCard>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Many More Text */}
+        <motion.div 
+          className="text-center mt-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-amber-400"></div>
+            <div className="text-3xl md:text-4xl font-heading font-bold text-primary bg-clip-text ">
+              + Many More
+            </div>
+            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-amber-400"></div>
+          </div>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Explore our full collection of accommodation options including budget dormitories, 
+            family rooms, meditation retreats, and exclusive heritage suites tailored to every traveler's needs.
+          </p>
         </motion.div>
       </div>
     </AnimatedSection>

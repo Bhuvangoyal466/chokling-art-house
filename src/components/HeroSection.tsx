@@ -4,7 +4,7 @@ import { AnimatedButton, AnimatedText } from "./ui/animated-components";
 import { ContactPopup } from "./ui/contact-popup";
 import { useParallax, useSmoothScroll, useReducedMotion } from "@/hooks/useAnimations";
 import { textReveal, floating, gradientShift } from "@/lib/animations";
-import heroImage from "@/assets/heroimg2.png";
+import heroImage from "@/assets/heroimg4.png";
 
 const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,6 +60,7 @@ const HeroSection = () => {
             backgroundImage: `url(${heroImage})`,
             x: prefersReducedMotion ? 0 : mousePosition.x * 0.5,
             y: prefersReducedMotion ? 0 : mousePosition.y * 0.5,
+            filter: 'brightness(1.0)', // Adjust this value (0.0 to 1.0)
           }}
         />
         
