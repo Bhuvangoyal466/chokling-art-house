@@ -113,13 +113,24 @@ const HeroSection = () => {
       >
         <div className="max-w-4xl">
           {/* Main Title with Letter Animation */}
-          <AnimatedText
-            variant="reveal"
-            split={!prefersReducedMotion}
-            className="hero-title text-5xl md:text-7xl font-heading font-bold text-primary-foreground mb-6 leading-tight"
-          >
-            The Treasure of Himalayas
-          </AnimatedText>
+          <div className="w-full overflow-hidden">
+            <AnimatedText
+              variant="reveal"
+              split={!prefersReducedMotion}
+              className="hero-title font-heading font-bold text-primary-foreground mb-6 leading-tight text-center"
+              style={{ 
+                fontSize: 'clamp(1.5rem, 8vw, 4.5rem)',
+                whiteSpace: 'nowrap',
+                wordBreak: 'keep-all',
+                overflowWrap: 'normal',
+                hyphens: 'none',
+                display: 'inline-block',
+                width: '100%'
+              }}
+            >
+              The Treasure of Himalayas
+            </AnimatedText>
+          </div>
           
           {/* Big Logo */}
           <motion.div 
