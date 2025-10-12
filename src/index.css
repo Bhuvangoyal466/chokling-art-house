@@ -447,7 +447,7 @@ All colors MUST be HSL.
     .animate-gradient-flow {
         animation: none !important;
     }
-    
+
     /* Disable complex animations on reduced motion */
     .framer-motion-animate {
         animation: none !important;

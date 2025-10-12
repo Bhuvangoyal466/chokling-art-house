@@ -57,10 +57,6 @@ export default defineConfig(({ mode }) => ({
     // Chunk size warnings
     chunkSizeWarningLimit: 1000,
   },
-  // Enable CSS code splitting
-  css: {
-    codeSplit: true,
-  },
   // Optimize dependencies
   optimizeDeps: {
     include: [
