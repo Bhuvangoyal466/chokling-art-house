@@ -4,6 +4,7 @@ import { Search, Play } from "lucide-react";
 import { AnimatedSection, AnimatedText } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
+import { optimizeCloudinaryUrl } from "@/utils/imageOptimization";
 
 import Lightbox from "./Lightbox";
 
@@ -74,27 +75,27 @@ const galleryImages = [
     isVideo: false
   },
 
-  // Six-Bed Dormitory - Cloudinary Images
+  // Six-Bed Dormitory - Cloudinary Images (Optimized)
   {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg',
+    src: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg', { width: 600, quality: 'auto:good' }),
     alt: "Six-Bed Dormitory Room View 1",
     category: "Rooms",
     isVideo: false
   },
   {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg',
+    src: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg', { width: 600, quality: 'auto:good' }),
     alt: "Six-Bed Dormitory Room View 2",
     category: "Rooms",
     isVideo: false
   },
   {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg',
+    src: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg', { width: 600, quality: 'auto:good' }),
     alt: "Six-Bed Dormitory Room View 3",
     category: "Rooms",
     isVideo: false
   },
   {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg',
+    src: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg', { width: 600, quality: 'auto:good' }),
     alt: "Six-Bed Dormitory Room View 4",
     category: "Rooms",
     isVideo: false

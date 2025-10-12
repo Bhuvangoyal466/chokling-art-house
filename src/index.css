@@ -397,6 +397,39 @@ All colors MUST be HSL.
     }
 }
 
+/* Performance Optimizations */
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+.will-change-auto {
+    will-change: auto;
+}
+
+.gpu-accelerate {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.optimize-rendering {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+}
+
+/* Reduced motion animations */
+.animate-reduced {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+}
+
 /* Responsive Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -413,6 +446,12 @@ All colors MUST be HSL.
     .animate-pulse-glow,
     .animate-gradient-flow {
         animation: none !important;
+    }
+    
+    /* Disable complex animations on reduced motion */
+    .framer-motion-animate {
+        animation: none !important;
+        transform: none !important;
     }
 }
 

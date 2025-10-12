@@ -55,46 +55,11 @@ const HighlightsSection = () => {
       id="highlights" 
       className="py-24 gradient-earth relative overflow-hidden"
     >
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 pointer-events-none opacity-60">
-        <motion.div
-          className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-primary/15 to-gold/10 rounded-full blur-2xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.4, 0.7, 0.4],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-br from-secondary/15 to-accent/10 rounded-full blur-2xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-        />
-        <motion.div
-          className="absolute top-1/2 right-1/4 w-24 h-24 bg-gradient-to-br from-gold/20 to-primary/10 rounded-full blur-xl"
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.2, 0.5, 0.2],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 4,
-          }}
-        />
+      {/* Simplified Background Decorative Elements - Optimized for performance */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-primary/10 to-gold/5 rounded-full blur-2xl opacity-60" />
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-br from-secondary/10 to-accent/5 rounded-full blur-2xl opacity-50" />
+        <div className="absolute top-1/2 right-1/4 w-24 h-24 bg-gradient-to-br from-gold/15 to-primary/5 rounded-full blur-xl opacity-40" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

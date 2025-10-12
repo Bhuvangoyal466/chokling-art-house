@@ -83,19 +83,18 @@ const HeroSection = () => {
         {/* Light Dark Overlay for Text Readability */}
         <div className="absolute inset-0 bg-black/15" />
         
-        {/* Floating Decorative Elements */}
+        {/* Simplified Decorative Elements - Reduced for performance */}
         {!prefersReducedMotion && (
           <>
             <motion.div 
-              className="absolute top-20 left-10 w-4 h-4 bg-secondary/30 rounded-full blur-sm"
-              variants={floating}
-              animate="animate"
+              className="absolute top-20 left-10 w-4 h-4 bg-secondary/20 rounded-full blur-sm will-change-transform"
+              animate={{ y: [-10, 10, -10] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.div 
-              className="absolute top-40 right-20 w-6 h-6 bg-accent/20 rounded-full blur-sm"
-              variants={floating}
-              animate="animate"
-              transition={{ delay: 1 }}
+              className="absolute top-40 right-20 w-6 h-6 bg-accent/15 rounded-full blur-sm will-change-transform"
+              animate={{ y: [10, -10, 10] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
             />
             <motion.div 
               className="absolute bottom-40 left-20 w-3 h-3 bg-primary-foreground/20 rounded-full blur-sm"

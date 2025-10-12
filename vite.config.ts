@@ -16,4 +16,60 @@ export default defineConfig(({ mode }) => ({
     },
   },
   assetsInclude: ['**/*.JPG'],
+  build: {
+    // Performance optimizations
+    target: 'esnext',
+    minify: 'esbuild',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Manual chunk splitting for better caching
+        manualChunks: {
+          // Vendor chunks
+          'react-vendor': ['react', 'react-dom'],
+          'framer-vendor': ['framer-motion'],
+          'ui-vendor': ['@radix-ui/react-dialog', '@radix-ui/react-scroll-area', '@radix-ui/react-tooltip'],
+          'animation-vendor': ['lenis', '@studio-freight/lenis'],
+          // Component chunks
+          'gallery-chunk': ['./src/components/GallerySection'],
+          'rooms-chunk': ['./src/components/RoomsSection'],
+          'experiences-chunk': ['./src/components/EnhancedExperiencesSection'],
+        },
+        // Optimize chunk names for caching
+        chunkFileNames: (chunkInfo) => {
+          const facadeModuleId = chunkInfo.facadeModuleId ? chunkInfo.facadeModuleId.split('/').pop()?.replace('.tsx', '').replace('.ts', '') : 'chunk';
+          return `js/${facadeModuleId}-[hash].js`;
+        },
+        // Optimize asset names
+        assetFileNames: (assetInfo) => {
+          const info = assetInfo.name?.split('.') || [];
+          const extType = info[info.length - 1] || '';
+          if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(extType)) {
+            return `images/[name]-[hash][extname]`;
+          }
+          if (/css/i.test(extType)) {
+            return `css/[name]-[hash][extname]`;
+          }
+          return `assets/[name]-[hash][extname]`;
+        },
+      },
+    },
+    // Chunk size warnings
+    chunkSizeWarningLimit: 1000,
+  },
+  // Enable CSS code splitting
+  css: {
+    codeSplit: true,
+  },
+  // Optimize dependencies
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'framer-motion',
+      'lenis',
+      'react-intersection-observer',
+    ],
+    exclude: ['web-vitals'], // Don't pre-bundle if not installed
+  },
 }));

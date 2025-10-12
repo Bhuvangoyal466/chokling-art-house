@@ -11,6 +11,7 @@ import { useScrollAnimation } from "@/hooks/useAnimations";
 import { DetailPopup, DetailPopupContent } from "./ui/detail-popup";
 import { AutoScrollCarousel } from "./ui/auto-scroll-carousel";
 import { ContactPopup } from "./ui/contact-popup";
+import { optimizeCloudinaryUrl } from "@/utils/imageOptimization";
 
 // Type definitions
 interface Amenity {
@@ -34,53 +35,54 @@ interface Room {
   featured: boolean;
 }
 
-const sixbed1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg';
-const sixbed2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg';
-const sixbed3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg';
-const sixbed4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg';
-const sixbed5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9256_hhwxmi.jpg';
-const sixbed6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9252_im9f7j.jpg';
-const sixbed7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9258_vazzye.jpg';
-const sixbed8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9245_wvorxj.jpg';
-const sixbed9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9249_crbzg4.jpg';
-const sixbed10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9246_lt7zi2.jpg';
+// Optimized Cloudinary URLs with f_auto, q_auto for better performance
+const sixbed1 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg', { width: 800, quality: 'auto:good' });
+const sixbed2 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg', { width: 800, quality: 'auto:good' });
+const sixbed3 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg', { width: 800, quality: 'auto:good' });
+const sixbed4 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg', { width: 800, quality: 'auto:good' });
+const sixbed5 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9256_hhwxmi.jpg', { width: 800, quality: 'auto:good' });
+const sixbed6 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9252_im9f7j.jpg', { width: 800, quality: 'auto:good' });
+const sixbed7 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9258_vazzye.jpg', { width: 800, quality: 'auto:good' });
+const sixbed8 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9245_wvorxj.jpg', { width: 800, quality: 'auto:good' });
+const sixbed9 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9249_crbzg4.jpg', { width: 800, quality: 'auto:good' });
+const sixbed10 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9246_lt7zi2.jpg', { width: 800, quality: 'auto:good' });
 
-const tripleshared2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176400/_DSC9301_dbakgn.jpg';
-const tripleshared3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9297_cdvwt8.jpg';
-const tripleshared4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9296_hz1g93.jpg';
-const tripleshared5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9295_lhr1ze.jpg';
-const tripleshared6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9294_zcupyz.jpg';
-const tripleshared7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176407/_DSC9299_t3samd.jpg';
-const tripleshared8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176411/_DSC9302_tkgcrd.jpg';
-const tripleshared9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176412/_DSC9307_ee6qzl.jpg';
-const tripleshared10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176413/_DSC9303_x8t5db.jpg';
+const tripleshared2 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176400/_DSC9301_dbakgn.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared3 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9297_cdvwt8.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared4 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9296_hz1g93.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared5 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9295_lhr1ze.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared6 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9294_zcupyz.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared7 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176407/_DSC9299_t3samd.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared8 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176411/_DSC9302_tkgcrd.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared9 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176412/_DSC9307_ee6qzl.jpg', { width: 800, quality: 'auto:good' });
+const tripleshared10 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760176413/_DSC9303_x8t5db.jpg', { width: 800, quality: 'auto:good' });
 
-const luxurySuite1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/04_tsslst.jpg';
-const luxurySuite2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/03_s2o0dj.jpg';
-const luxurySuite3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/06_liygka.jpg';
-const luxurySuite4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/01_loroko.jpg';
-const luxurySuite5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/05_mmtufn.jpg';
-const luxurySuite6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257078/08_svphjz.jpg';
-const luxurySuite7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/02_yfbppq.jpg';
-const luxurySuite8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/10_scvvgq.jpg';
-const luxurySuite9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/07_slyboo.jpg';
-const luxurySuite10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257088/13_h16sbn.jpg';
-const luxurySuite11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/12_sihwmt.jpg';
-const luxurySuite12 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/09_uxzq58.jpg';
-const luxurySuite13 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257082/11_vsjygf.jpg';
-const luxurySuite14 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257093/15_h1hemb.jpg';
+const luxurySuite1 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/04_tsslst.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite2 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/03_s2o0dj.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite3 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/06_liygka.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite4 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/01_loroko.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite5 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/05_mmtufn.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite6 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257078/08_svphjz.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite7 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/02_yfbppq.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite8 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/10_scvvgq.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite9 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/07_slyboo.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite10 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257088/13_h16sbn.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite11 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/12_sihwmt.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite12 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/09_uxzq58.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite13 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257082/11_vsjygf.jpg', { width: 800, quality: 'auto:good' });
+const luxurySuite14 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257093/15_h1hemb.jpg', { width: 800, quality: 'auto:good' });
 
-const twinroombalcony1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257207/_DSC9328_ugdfip.jpg';
-const twinroombalcony2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9330_gsuhcl.jpg';
-const twinroombalcony3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9332_grd2p5.jpg';
-const twinroombalcony4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9344_gaioox.jpg';
-const twinroombalcony5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9338_yv98nf.jpg';
-const twinroombalcony6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9350_cbodms.jpg';
-const twinroombalcony7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9346_pag5ow.jpg';
-const twinroombalcony8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9354_logi3p.jpg';
-const twinroombalcony9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9360_gkdtxt.jpg';
-const twinroombalcony10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9357_lziygw.jpg';
-const twinroombalcony11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257211/_DSC9362_c1tfip.jpg';
+const twinroombalcony1 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257207/_DSC9328_ugdfip.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony2 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9330_gsuhcl.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony3 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9332_grd2p5.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony4 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9344_gaioox.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony5 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9338_yv98nf.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony6 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9350_cbodms.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony7 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9346_pag5ow.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony8 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9354_logi3p.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony9 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9360_gkdtxt.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony10 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9357_lziygw.jpg', { width: 800, quality: 'auto:good' });
+const twinroombalcony11 = optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257211/_DSC9362_c1tfip.jpg', { width: 800, quality: 'auto:good' });
 
 
 
