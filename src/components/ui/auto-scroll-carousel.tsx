@@ -82,14 +82,7 @@ export const AutoScrollCarousel = ({
       )}
 
       {/* Image counter - moved to left side */}
-      {images.length > 1 && (
-        <div className="absolute top-4 left-4 bg-black/40 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/20 flex items-center gap-2">
-          {isPaused && (
-            <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" />
-          )}
-          {currentIndex + 1} / {images.length}
-        </div>
-      )}
+      {/* Removed image count overlay */}
     </div>
   );
 };

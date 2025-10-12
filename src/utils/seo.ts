@@ -39,7 +39,7 @@ export const SEO_CONFIG = {
     "Tibetan Colony Bir",
     "adventure tourism",
     "spiritual retreat",
-    "Silk Route Cafe",
+    "Chokling Art Café",
     "eco-friendly hotel",
     "sustainable tourism"
   ],
@@ -101,7 +101,7 @@ export const generateImageAlt = (context: string, description?: string) => {
   const contextMap: Record<string, string> = {
     'hero': 'Stunning Himalayan mountain views from boutique heritage hotel in Bir',
     'room': 'Comfortable and elegant hotel room with mountain views',
-    'dining': 'Silk Route Cafe restaurant serving authentic Himalayan cuisine',
+    'dining': 'Chokling Art Café restaurant serving authentic Himalayan cuisine',
     'gallery': 'Beautiful interior and exterior spaces at boutique hotel',
     'monastery': 'Chokling Monastery located directly opposite the hotel',
     'paragliding': 'Paragliding adventure activities near Bir Billing',

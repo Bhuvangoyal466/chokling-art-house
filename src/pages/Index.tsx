@@ -9,7 +9,7 @@ import RoomsSection from "@/components/RoomsSection";
 import DiningSection from "@/components/DiningSection";
 import EnhancedExperiencesSection from "@/components/EnhancedExperiencesSection";
 import EventsSection from "@/components/EventsSection";
-import OffersSection from "@/components/OffersSection";
+// import OffersSection from "@/components/OffersSection";
 import SustainabilitySection from "@/components/SustainabilitySection";
 import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -36,7 +36,7 @@ const Index = () => {
       <DiningSection />
       <EnhancedExperiencesSection />
       <EventsSection />
-      <OffersSection />
+      {/* <OffersSection /> */}
       <SustainabilitySection />
       <GallerySection />
       <TestimonialsSection />

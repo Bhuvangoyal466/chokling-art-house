@@ -1,23 +1,34 @@
 import { Coffee, UtensilsCrossed, Leaf, Wine, Cake, Sprout, MapPin, Clock, Phone } from "lucide-react";
+import { AutoScrollCarousel } from "./ui/auto-scroll-carousel";
 
 const menuHighlights = [
   {
-    category: "Silk Route Café",
+    category: "Chokling Art Cafe",
     icon: Coffee,
     dishes: ["Himalayan Tea & High Tea Service", "Home-style Himachali Dishes", "Indian & Continental Breakfast", "Authentic Himalayan Flavors"],
-    image: "/silkroutecafe.jpg", // Add actual dining image path
+    images: ["https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9624_to8ylg.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262917/_DSC9598_osonsl.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9601_igrp1l.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262914/_DSC9568_bbtxeh.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262913/_DSC9562_gcjjcl.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262895/_DSC9558_xscdeq.jpg",
+    ]
   },
   {
     category: "Rooftop Restaurant",
     icon: UtensilsCrossed,
     dishes: ["Views of Chokling Monastery", "Mountain Views Dining", "Open-air Terrace Experience", "Room Service Available"],
-    image: "/rooftop.jpg", // Add actual rooftop dining image path
+    images: ["https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8428_j5s4ns.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8430_ydekrb.jpg",
+    "https://res.cloudinary.com/divjsroxw/image/upload/v1760263544/_DSC8432_ld6cb4.jpg",
+  "https://res.cloudinary.com/divjsroxw/image/upload/v1760263545/_DSC8427_oybdbl.jpg",
+"https://res.cloudinary.com/divjsroxw/image/upload/v1760263546/_DSC8433_m9dqnp.jpg"], // Multiple images for carousel
   },
   {
     category: "Guest Favorites",
     icon: Leaf,
     dishes: ["Home-cooked Taste", "Good Value for Money", "Packed Lunches on Request", "Dietary Accommodations"],
-    image: "/food.jpg", // Add actual food image path
+    images: ["/food.jpg", "/silkroutecafe.jpg","/food2.jpg"], // Multiple images for carousel
   },
 ];
 
@@ -31,7 +42,7 @@ const DiningSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Experience home-style Himachali cuisine at Silk Route Café with stunning views of Chokling Monastery and the Himalayan mountains
+            Experience home-style Himachali cuisine at Chokling Art Café with stunning views of Chokling Monastery and the Himalayan mountains
           </p>
         </div>
 
@@ -39,7 +50,7 @@ const DiningSection = () => {
           {/* Dining Story */}
           <div className="space-y-6">
             <h3 className="text-3xl font-heading font-semibold text-primary">
-              Silk Route Café
+               Chokling Art Café
             </h3>
             <p className="text-muted-foreground leading-relaxed">
               Our rooftop restaurant serves home-style Himachali food alongside popular Indian and 
@@ -56,7 +67,7 @@ const DiningSection = () => {
             <div className="relative rounded-lg overflow-hidden shadow-lg">
               <img 
                 src="/silkroute.jpg"
-                alt="Silk Route Café rooftop dining with mountain views" 
+                alt="Chokling Art Café rooftop dining with mountain views" 
                 className="w-full h-48 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -97,15 +108,16 @@ const DiningSection = () => {
                   key={index}
                   className="bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 overflow-hidden"
                 >
-                  {/* Image Section */}
+                  {/* Image Carousel Section */}
                   <div className="relative h-40">
-                    <img 
-                      src={menu.image} 
+                    <AutoScrollCarousel
+                      images={menu.images}
+                      autoScrollInterval={3000}
                       alt={`${menu.category} dining experience`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full rounded-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
-                    <div className="absolute top-4 left-4 flex items-center gap-3">
+                    
+                    <div className="absolute top-4 left-4 flex items-center gap-3 z-10">
                       <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
                         <Icon className="text-white" size={24} />
                       </div>
