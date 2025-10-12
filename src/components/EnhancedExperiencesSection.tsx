@@ -263,7 +263,7 @@ const EnhancedExperiencesSection = () => {
                             <Button 
                               variant="ghost" 
                               size="sm" 
-                              className="text-xs p-2 h-auto text-primary hover:text-gold"
+                              className="text-xs p-2 h-auto text-primary hover:text-white hover:bg-gold border border-transparent hover:border-gold transition-all duration-300"
                               onClick={() => {
                                 // Map experience titles to IDs for detailed data
                                 const experienceMap: { [key: string]: string } = {
