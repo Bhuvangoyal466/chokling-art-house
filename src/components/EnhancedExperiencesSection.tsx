@@ -176,7 +176,7 @@ const EnhancedExperiencesSection = () => {
   };
 
   return (
-    <section id="experiences" className="py-24 bg-gradient-to-b from-background via-muted/20 to-background">
+    <section id="experiences" className=" bg-gradient-to-b from-background via-muted/20 to-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Enhanced Hero Section */}
@@ -198,7 +198,7 @@ const EnhancedExperiencesSection = () => {
           </div>
         </div>
 
-        <div className="space-y-20">
+        <div className="space-y-5">
           {experienceCategories.map((category, catIndex) => {
             const CategoryIcon = category.icon;
             return (
@@ -304,51 +304,7 @@ const EnhancedExperiencesSection = () => {
           })}
         </div>
 
-        {/* Enhanced CTA Section */}
-        <div className="mt-20">
-          <div className="bg-gradient-to-r from-primary/5 via-gold/5 to-primary/5 rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-5">
-              <div className="absolute top-4 left-4"><Mountain size={24} /></div>
-              <div className="absolute top-8 right-8"><Church size={20} /></div>
-              <div className="absolute bottom-6 left-8"><TreePine size={18} /></div>
-              <div className="absolute bottom-4 right-4"><Star size={22} /></div>
-            </div>
-            
-            <div className="relative z-10">
-              <div className="mb-6">
-                <div className="inline-flex items-center gap-2 bg-gold/20 text-gold px-4 py-2 rounded-full text-sm font-medium mb-4">
-                  <Camera size={16} />
-                  Personalized Adventures
-                </div>
-              </div>
-              
-              <h3 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-4">
-                Create Your Perfect Himalayan Experience
-              </h3>
-              <p className="text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-                Our local team can help arrange paragliding sessions, monastery visits, tea garden tours, 
-                and trekking adventures. We'll customize activities based on weather, your preferences, 
-                and seasonal availability.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
-                  onClick={handlePlanActivities}
-                >
-                  <Users size={18} className="mr-2" />
-                  Plan My Activities
-                </Button>
-              </div>
-              
-              <div className="mt-6 text-sm text-muted-foreground">
-                <span className="italic">*Durations may vary based on individual pace, weather, and season</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        
       </div>
 
       {/* Detail Popup */}

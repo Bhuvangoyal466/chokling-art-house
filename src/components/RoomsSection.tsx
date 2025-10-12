@@ -259,7 +259,7 @@ const RoomsSection = () => {
   return (
     <AnimatedSection 
       id="rooms" 
-      className="py-24 bg-gradient-to-br from-muted/20 via-background to-muted/30 relative overflow-hidden"
+      className=" bg-gradient-to-br from-muted/20 via-background to-muted/30 relative overflow-hidden"
     >
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 pointer-events-none opacity-40">

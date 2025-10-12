@@ -101,12 +101,24 @@ const Navbar = () => {
               <img 
                 src={isScrolled ? "/logo.png" : "/logowhite.png"} 
                 alt="Chokling Art House Logo" 
-                className="h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
+                className="h-10 sm:h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
               />
               <h1 
-                className={`text-lg ipad-pro:text-lg md:text-xl xl:text-2xl ${
+                className={`text-base sm:text-lg ipad-pro:text-lg md:text-xl xl:text-2xl ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
-                } hidden sm:block`}
+                } hidden sm:block font-heading`}
+                style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
+              >
+                Chokling Art House
+              </h1>
+            </div>
+
+            {/* Center Title for Mobile Only */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 sm:hidden">
+              <h1 
+                className={`text-xl ${
+                  isScrolled ? "text-primary" : "text-primary-foreground"
+                } font-heading text-center whitespace-nowrap`}
                 style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
               >
                 Chokling Art House

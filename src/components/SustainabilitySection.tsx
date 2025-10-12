@@ -25,7 +25,7 @@ const initiatives = [
 
 const SustainabilitySection = () => {
   return (
-    <section id="sustainability" className="py-24 bg-muted/30">
+    <section id="sustainability" className=" bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
@@ -81,18 +81,7 @@ const SustainabilitySection = () => {
           </div>
         </div>
 
-        {/* Commitment Statement */}
-        <div className="mt-16 bg-secondary/10 p-8 rounded-lg border-l-4 border-secondary">
-          <h3 className="text-2xl font-heading font-semibold text-primary mb-4">
-            Our Commitment
-          </h3>
-          <p className="text-muted-foreground leading-relaxed">
-            At Chokling Art House, sustainability isn't just a practice—it's our way of life. 
-            We are committed to operating in harmony with nature, supporting local communities, 
-            and ensuring that the Himalayan heritage we cherish today remains vibrant for 
-            generations to come. Every guest who stays with us becomes part of this mission.
-          </p>
-        </div>
+        
       </div>
     </section>
   );
