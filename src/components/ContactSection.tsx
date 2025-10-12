@@ -22,9 +22,16 @@ const ContactSection = () => {
     <section id="contact" className="py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-            Contact Us
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <img 
+              src="/logo.png" 
+              alt="Chokling Art House Logo" 
+              className="h-14 w-auto"
+            />
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary">
+              Contact Us
+            </h2>
+          </div>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Ready to experience Himalayan luxury? Get in touch with us

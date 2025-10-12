@@ -5,9 +5,16 @@ const AboutSection = () => {
     <section id="about" className="py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-8  lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6 animate-fade-in">
-            A Heritage Heaven
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-6 animate-fade-in">
+            <img 
+              src="/logo.png" 
+              alt="Chokling Art House Logo" 
+              className="h-16 w-auto"
+            />
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary">
+              A Heritage Heaven
+            </h2>
+          </div>
           <div className="w-24 h-1 bg-gold mx-auto mb-8" />
           {/* <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up">
             Situated directly opposite the beautiful Chokling Monastery in Bir, Himachal Pradesh, our property offers guests a unique opportunity to experience Himalayan spirituality and culture. Located just 3 minutes walk to Bir Billing Paragliding and 650m from the famous paragliding landing area, we provide the perfect base for adventure enthusiasts and peace seekers alike.

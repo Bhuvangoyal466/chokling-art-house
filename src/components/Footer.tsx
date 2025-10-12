@@ -9,7 +9,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* About */}
           <div>
-            <h3 className="text-2xl font-heading font-bold mb-4">Chokling Art House</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <img 
+                src="/logowhite.png" 
+                alt="Chokling Art House Logo" 
+                className="h-12 w-auto"
+              />
+              <h3 className="text-2xl font-heading font-bold">Chokling Art House</h3>
+            </div>
             <p className="text-primary-foreground/80 mb-4">A space for art, culture, and community in Bir.</p>
             <div className="flex gap-2 mt-2">
               <a

@@ -97,13 +97,17 @@ const Navbar = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-2 ipad-pro:px-3 xl:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Animated Logo */}
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection("hero")}>
+              <img 
+                src={isScrolled ? "/logo.png" : "/logowhite.png"} 
+                alt="Chokling Art House Logo" 
+                className="h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
+              />
               <h1 
-                className={`text-xl ipad-pro:text-xl md:text-2xl xl:text-3xl cursor-pointer ${
+                className={`text-lg ipad-pro:text-lg md:text-xl xl:text-2xl ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
-                }`}
+                } hidden sm:block`}
                 style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
-                onClick={() => scrollToSection("hero")}
               >
                 Chokling Art House
               </h1>

@@ -122,35 +122,42 @@ const HeroSection = () => {
             The Treasure of Himalayas
           </AnimatedText>
           
+          {/* Big Logo */}
+          <motion.div 
+            className="flex justify-center mb-8"
+            initial={{ opacity: 0, scale: 0.8, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          >
+            <img 
+              src="/logowhite.png" 
+              alt="Chokling Art House Logo" 
+              className="h-40 sm:h-44 md:h-48 lg:h-56 xl:h-64 w-auto drop-shadow-2xl"
+            />
+          </motion.div>
+          
           {/* Subtitle */}
           <AnimatedText
             variant="slide"
-            delay={0.3}
+            delay={0.4}
             className="text-xl md:text-2xl text-primary-foreground mb-8 "
           >
             Experience Himalayan luxury at Chokling Art House
           </AnimatedText>
           
-          {/* Description */}
-          <AnimatedText
-            variant="fade"
-            delay={0.6}
-            className="text-lg md:text-xl text-primary-foreground mb-12 max-w-2xl mx-auto leading-relaxed"
-          >
-            Immerse yourself in cultural heritage, breathtaking mountain views, and authentic experiences
-          </AnimatedText>
+          
           
           {/* CTA Buttons */}
           <motion.div 
             className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
+            transition={{ duration: 0.8, delay: 1.0 }}
           >
             <AnimatedButton
               variant="default"
               magnetic={!prefersReducedMotion}
-              className="text-lg px-8 py-6 bg-secondary text-secondary-foreground shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full font-medium"
+              className="text-base sm:text-lg px-6 py-4 sm:px-8 sm:py-6 bg-secondary text-secondary-foreground shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full font-medium"
               onClick={() => setIsContactPopupOpen(true)}
             >
               Book Now
@@ -158,7 +165,7 @@ const HeroSection = () => {
             
             <AnimatedButton
               variant="outline"
-              className="text-lg px-8 py-6 bg-primary-foreground/10 backdrop-blur-md border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20 transition-all duration-500 rounded-full font-medium"
+              className="text-base sm:text-lg px-6 py-4 sm:px-8 sm:py-6 bg-primary-foreground/10 backdrop-blur-md border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20 transition-all duration-500 rounded-full font-medium"
               onClick={() => scrollToSection("rooms")}
             >
               Explore Rooms
@@ -172,7 +179,7 @@ const HeroSection = () => {
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer z-20"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 1.2 }}
+        transition={{ duration: 1, delay: 1.3 }}
         whileHover={{ scale: 1.1 }}
         onClick={() => scrollToSection("about")}
       >

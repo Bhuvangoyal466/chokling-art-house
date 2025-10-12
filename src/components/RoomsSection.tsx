@@ -1,38 +1,172 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { MapPin, Users, Ruler, Bed, Bath, Wifi, Coffee, Car, Eye, Home, Crown, Utensils, Wind } from "lucide-react";
-import { AnimatedSection, AnimatedText, AnimatedCard, AnimatedButton } from "./ui/animated-components";
+import { 
+  Users, Ruler, Bed, Bath, Wifi, Coffee, Eye, Home, Crown, Utensils, Tv, Lock, Phone, Mail, 
+  Mountain, Building, Droplets, Shield, Sofa, Sparkles, WashingMachine, 
+  Car, Dumbbell, MapPin, Wind, Thermometer, LucideIcon 
+} from "lucide-react";
+import { AnimatedSection, AnimatedText, AnimatedCard } from "./ui/animated-components";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useScrollAnimation } from "@/hooks/useAnimations";
-import roomLuxury from "@/assets/room-luxury.jpg";
-import sixBedMixed from "@/assets/6bedmixed.png";
-import tripleSharedMixed from "@/assets/triplesharedmixed.png";
-import femaleTriple from "@/assets/femaletriple.png";
-import twinBedBalcony from "@/assets/twinbedbalcony.png";
-import deluxeking from "@/assets/deluxeking.png";
-import deluxemountain from "@/assets/deluxemountain.png";
-import deluxekitchen from "@/assets/deluxekitchen.png";
-import suitemountain from "@/assets/suitemountain.png";
-import luxurymountain from "@/assets/luxurymountain.png";
+import { DetailPopup, DetailPopupContent } from "./ui/detail-popup";
+import { AutoScrollCarousel } from "./ui/auto-scroll-carousel";
+import { ContactPopup } from "./ui/contact-popup";
 
-const rooms = [
+// Type definitions
+interface Amenity {
+  name: string;
+  icon: LucideIcon;
+}
+
+interface Room {
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  amenities: Amenity[];
+  image: string;
+  images: string[];
+  size: string;
+  occupancy: string;
+  gradient: string;
+  borderColor: string;
+  categoryColor: string;
+  featured: boolean;
+}
+
+const sixbed1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg';
+const sixbed2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg';
+const sixbed3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg';
+const sixbed4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg';
+const sixbed5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9256_hhwxmi.jpg';
+const sixbed6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9252_im9f7j.jpg';
+const sixbed7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9258_vazzye.jpg';
+const sixbed8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9245_wvorxj.jpg';
+const sixbed9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9249_crbzg4.jpg';
+const sixbed10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9246_lt7zi2.jpg';
+
+const tripleshared2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176400/_DSC9301_dbakgn.jpg';
+const tripleshared3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9297_cdvwt8.jpg';
+const tripleshared4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9296_hz1g93.jpg';
+const tripleshared5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9295_lhr1ze.jpg';
+const tripleshared6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9294_zcupyz.jpg';
+const tripleshared7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176407/_DSC9299_t3samd.jpg';
+const tripleshared8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176411/_DSC9302_tkgcrd.jpg';
+const tripleshared9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176412/_DSC9307_ee6qzl.jpg';
+const tripleshared10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176413/_DSC9303_x8t5db.jpg';
+
+const luxurySuite1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/04_tsslst.jpg';
+const luxurySuite2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/03_s2o0dj.jpg';
+const luxurySuite3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/06_liygka.jpg';
+const luxurySuite4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/01_loroko.jpg';
+const luxurySuite5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/05_mmtufn.jpg';
+const luxurySuite6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257078/08_svphjz.jpg';
+const luxurySuite7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/02_yfbppq.jpg';
+const luxurySuite8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/10_scvvgq.jpg';
+const luxurySuite9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/07_slyboo.jpg';
+const luxurySuite10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257088/13_h16sbn.jpg';
+const luxurySuite11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/12_sihwmt.jpg';
+const luxurySuite12 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/09_uxzq58.jpg';
+const luxurySuite13 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257082/11_vsjygf.jpg';
+const luxurySuite14 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257093/15_h1hemb.jpg';
+
+const twinroombalcony1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257207/_DSC9328_ugdfip.jpg';
+const twinroombalcony2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9330_gsuhcl.jpg';
+const twinroombalcony3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9332_grd2p5.jpg';
+const twinroombalcony4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9344_gaioox.jpg';
+const twinroombalcony5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9338_yv98nf.jpg';
+const twinroombalcony6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9350_cbodms.jpg';
+const twinroombalcony7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9346_pag5ow.jpg';
+const twinroombalcony8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9354_logi3p.jpg';
+const twinroombalcony9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9360_gkdtxt.jpg';
+const twinroombalcony10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9357_lziygw.jpg';
+const twinroombalcony11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257211/_DSC9362_c1tfip.jpg';
+
+
+
+const rooms: Room[] = [
   {
-    id: 1,
-    name: "Deluxe Room - Monastery & Mountain View",
-    category: "Private Room",
-    description: "Private room with breathtaking monastery and mountain views, king bed, and premium amenities for an unforgettable experience.",
+    id: 5,
+    name: "6 Bed Bunk Dorm - Monastery & Mountain View",
+    category: "Shared Dorm",
+    description: "A comfortable bed in a shared 6-bed dormitory, offering stunning monastery and mountain views. Ideal for solo travelers seeking community.",
+    amenities: [
+      { name: "Monastery View", icon: Building },
+      { name: "Mountain View", icon: Mountain },
+      { name: "Attached Washroom", icon: Bath },
+      { name: "Locker", icon: Lock },
+      { name: "Shared Living Area", icon: Sofa },
+      { name: "Toiletries", icon: Sparkles },
+      { name: "Drinking Water", icon: Droplets },
+      { name: "Wi-Fi", icon: Wifi }
+    ],
+    image: sixbed1,
+    images: [sixbed1, sixbed2, sixbed3, sixbed4, sixbed5, sixbed6, sixbed7, sixbed8, sixbed9, sixbed10],
+    size: "Shared Dorm",
+    occupancy: "1 Adult",
+  gradient: "from-slate-50 to-slate-100",
+  borderColor: "border-slate-200",
+  categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 6,
+    name: "Single Bed in a Triple Bed Dormitory",
+    category: "Shared Dorm",
+    description: "An affordable and cozy single bed in a 3-bed shared dormitory. Perfect for budget-conscious travelers looking for a comfortable stay.",
+    amenities: [
+      { name: "Attached Washroom", icon: Bath },
+      { name: "Locker", icon: Lock },
+      { name: "Shared Living Area", icon: Sofa },
+      { name: "Toiletries", icon: Sparkles },
+      { name: "Drinking Water", icon: Droplets },
+      { name: "Wi-Fi", icon: Wifi }
+    ],
+    image: tripleshared2,
+    images: [tripleshared2, tripleshared3, tripleshared4, tripleshared5, tripleshared6, tripleshared7, tripleshared8, tripleshared9, tripleshared10],
+    size: "Shared Dorm",
+    occupancy: "1 Adult",
+  gradient: "from-slate-50 to-slate-100",
+  borderColor: "border-slate-200",
+  categoryColor: "bg-slate-100 text-slate-800",
+    featured: false,
+  },
+  {
+    id: 9,
+    name: "Double Bed Luxury Suite with Balcony and Monastery View",
+    category: "Luxury Suite",
+    description: "Experience unparalleled luxury in our spacious suite, featuring a plush king-size bed and a separate living area.",
     amenities: [
       { name: "King Bed", icon: Bed },
-      { name: "Monastery View", icon: Eye },
-      { name: "Mountain View", icon: Eye },
+      { name: "Private Balcony", icon: Wind },
+      { name: "Monastery View", icon: Building },
+      { name: "Mountain View", icon: Mountain },
+      { name: "Separate Living Area", icon: Sofa },
       { name: "Private Bathroom", icon: Bath },
       { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Laundry Service", icon: Home }
+      { name: "Television", icon: Tv },
+      { name: "Daily Housekeeping", icon: WashingMachine },
+      { name: "Tea/Coffee Maker", icon: Coffee },
+      { name: "Room Service", icon: Utensils }
     ],
-  image: deluxemountain,
-    size: "Private Room",
+    image: luxurySuite1,
+    images: [
+      luxurySuite1,
+      luxurySuite2,
+      luxurySuite3,
+      luxurySuite4,
+      luxurySuite5,
+      luxurySuite6,
+      luxurySuite7,
+      luxurySuite8,
+      luxurySuite9,
+      luxurySuite10,
+      luxurySuite11,
+      luxurySuite12,
+      luxurySuite13,
+      luxurySuite14
+    ],
+    size: "Luxury Suite",
     occupancy: "2 Adults",
     gradient: "from-slate-50 to-slate-100",
     borderColor: "border-slate-200",
@@ -40,78 +174,28 @@ const rooms = [
     featured: true,
   },
   {
-    id: 2,
-    name: "Suite Room - Monastery & Mountain View",
-    category: "Luxury Suite",
-    description: "Spacious suite with separate living area, king bed, and panoramic monastery and mountain views for the ultimate luxury experience.",
-    amenities: [
-      { name: "King Bed", icon: Bed },
-      { name: "Living Area", icon: Home },
-      { name: "Monastery View", icon: Eye },
-      { name: "Mountain View", icon: Eye },
-      { name: "Private Bathroom", icon: Bath },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Iron/Ironing Board", icon: Home },
-      { name: "Laundry Service", icon: Home },
-      { name: "Heater Available", icon: Wind }
-    ],
-  image: suitemountain,
-    size: "Suite",
-    occupancy: "2 Adults",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 3,
-    name: "Luxury Studio - Monastery & Mountain View",
-    category: "Luxury Suite",
-    description: "Premium studio apartment with balcony/terrace, air conditioning, and luxury amenities offering the finest accommodation experience.",
-    amenities: [
-      { name: "Studio Layout", icon: Home },
-      { name: "Air Conditioning", icon: Wind },
-      { name: "Balcony/Terrace", icon: Eye },
-      { name: "Monastery View", icon: Eye },
-      { name: "Mountain View", icon: Eye },
-      { name: "Private Bathroom", icon: Bath },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "Mineral Water", icon: Coffee },
-      { name: "Iron/Ironing Board", icon: Home },
-      { name: "Laundry Service", icon: Home }
-    ],
-  image: luxurymountain,
-    size: "Luxury Studio",
-    occupancy: "2 Adults",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
-    featured: false,
-  },
-  {
-    id: 4,
-    name: "Deluxe Room with Kitchen - Monastery View",
+    id: 8,
+    name: "Twin Room with Balcony - Monastery & Mountain View",
     category: "Private Room",
-    description: "Self-catering room with kitchenette, stunning monastery and mountain views, perfect for extended stays and culinary enthusiasts.",
+    description: "A private twin room featuring two separate beds, a balcony with spectacular monastery and mountain views for a relaxing stay.",
     amenities: [
-      { name: "King Bed", icon: Bed },
-      { name: "Kitchenette", icon: Utensils },
-      { name: "Monastery View", icon: Eye },
-      { name: "Mountain View", icon: Eye },
-      { name: "Private Bathroom", icon: Bath },
-      { name: "Wi-Fi", icon: Wifi },
-      { name: "Daily Housekeeping", icon: Home },
-      { name: "In-room Dining", icon: Utensils },
-      { name: "Laundry Service", icon: Home }
+      { name: "Twin Beds", icon: Bed },
+      { name: "Balcony", icon: Wind },
+      { name: "Monastery View", icon: Building },
+      { name: "Mountain View", icon: Mountain },
+      { name: "Attached Washroom", icon: Bath },
+      { name: "Locker", icon: Lock },
+      { name: "Toiletries", icon: Sparkles },
+      { name: "Drinking Water", icon: Droplets },
+      { name: "Wi-Fi", icon: Wifi }
     ],
-  image: deluxekitchen,
-    size: "Private Room + Kitchen",
+    image: twinroombalcony1,
+    images: [twinroombalcony1, twinroombalcony2, twinroombalcony3, twinroombalcony4, twinroombalcony5, twinroombalcony6, twinroombalcony7, twinroombalcony8, twinroombalcony9, twinroombalcony10, twinroombalcony11],
+    size: "Private Room",
     occupancy: "2 Adults",
-    gradient: "from-slate-50 to-slate-100",
-    borderColor: "border-slate-200",
-    categoryColor: "bg-slate-100 text-slate-800",
+  gradient: "from-slate-50 to-slate-100",
+  borderColor: "border-slate-200",
+  categoryColor: "bg-slate-100 text-slate-800",
     featured: false,
   },
 ];
@@ -119,6 +203,9 @@ const rooms = [
 const RoomsSection = () => {
   const { ref, inView } = useScrollAnimation(0.1);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [isDetailPopupOpen, setIsDetailPopupOpen] = useState(false);
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 
   const filteredRooms = selectedCategory === "All" 
     ? rooms 
@@ -128,6 +215,46 @@ const RoomsSection = () => {
         }
         return room.category === selectedCategory;
       });
+
+  const handleRoomClick = (room: Room) => {
+    console.log('handleRoomClick called with:', room.name);
+    setSelectedRoom(room);
+    setIsDetailPopupOpen(true);
+    console.log('Popup should be open now');
+  };
+
+  const createRoomDetailContent = (room: Room): DetailPopupContent => {
+    return {
+      type: 'room',
+      title: room.name,
+      subtitle: room.description,
+      mainImage: room.image,
+      gallery: {
+        images: room.images || [room.image],
+        captions: room.images?.map((_, index) => `${room.name} - View ${index + 1}`)
+      },
+      content: {
+        features: room.amenities.map((amenity: Amenity) => amenity.name),
+        specifications: {
+          "Room Type": room.category,
+          "Occupancy": room.occupancy,
+          "View": room.amenities.filter((a: Amenity) => a.name.includes("View")).map((a: Amenity) => a.name).join(", ") || "Mountain views"
+        },
+        contact: {
+          phone: "+91 9888474447",
+          email: "thechoklingbir@gmail.com"
+        }
+      },
+      actions: {
+        primary: {
+          label: "Book Now",
+          action: () => {
+            // This will be handled by the new Book Now buttons in the popup
+          }
+        }
+      }
+    };
+  };
 
   return (
     <AnimatedSection 
@@ -264,65 +391,77 @@ const RoomsSection = () => {
                   </motion.div>
                 )}
 
-                {/* Image Section */}
-                <div className="relative overflow-hidden h-56">
+                {/* Image Section - Static Image */}
+                <div className="relative overflow-hidden h-40">
                   <motion.img
                     src={room.image}
                     alt={room.name}
                     className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.1 }}
+                    whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                   />
                   
                   {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
                 </div>
                 
                 {/* Content Section */}
-                <div className="p-6">
+                <div className="p-4">
                   {/* Room Title */}
-                  <div className="mb-4">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-600 transition-colors duration-300">
+                  <div className="mb-3">
+                    <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-amber-600 transition-colors duration-300 line-clamp-2">
                       {room.name}
                     </h3>
                     
                     {/* Room Details */}
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                    <div className="flex items-center gap-3 text-xs text-gray-600">
                       <div className="flex items-center gap-1">
-                        <Ruler size={14} className="text-gray-400" />
-                        <span>{room.size}</span>
+                        <Users size={12} className="text-gray-400" />
+                        <span>{room.occupancy}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <Users size={14} className="text-gray-400" />
-                        <span>{room.occupancy}</span>
+                        <Ruler size={12} className="text-gray-400" />
+                        <span>{room.category}</span>
                       </div>
                     </div>
                   </div>
                   
-                  <p className="text-gray-700 mb-6 leading-relaxed text-sm">
-                    {room.description}
-                  </p>
-                  
-                  {/* Amenities Grid */}
-                  <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-gray-900 mb-3">Amenities</h4>
-                    <div className="grid grid-cols-2 gap-2">
-                      {room.amenities.slice(0, 6).map((amenity, i) => {
+                  {/* Key Amenities - Show only 4 most important */}
+                  <div className="mb-4">
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {room.amenities.slice(0, 4).map((amenity: Amenity, i: number) => {
                         const IconComponent = amenity.icon;
                         return (
-                          <motion.div
+                          <div
                             key={i}
-                            className="flex items-center gap-2 text-xs text-gray-600 p-2 bg-white/50 rounded-lg hover:bg-white/80 transition-colors duration-200"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 300 }}
+                            className="flex items-center gap-1.5 text-xs text-gray-700 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg px-2 py-1.5 border border-amber-100/60 hover:border-amber-200 transition-colors"
                           >
-                            <IconComponent size={12} className="text-gray-500 flex-shrink-0" />
-                            <span className="truncate">{amenity.name}</span>
-                          </motion.div>
+                            <IconComponent size={11} className="text-amber-600 flex-shrink-0" />
+                            <span className="truncate font-medium">{amenity.name}</span>
+                          </div>
                         );
                       })}
                     </div>
+                    {room.amenities.length > 4 && (
+                      <div className="text-xs text-gray-500 text-center mt-2">
+                        +{room.amenities.length - 4} more amenities
+                      </div>
+                    )}
                   </div>
+
+                  {/* Know More Button */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      console.log('Know More clicked for:', room.name);
+                      handleRoomClick(room);
+                    }}
+                    className="relative z-10 w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-semibold py-2 px-3 rounded-md transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
+                  >
+                    Know More
+                  </button>
                 </div>
                 
                 {/* Card Border Effect */}
@@ -359,6 +498,23 @@ const RoomsSection = () => {
           </p>
         </motion.div>
       </div>
+
+      {/* Detail Popup */}
+      {selectedRoom && (
+        <DetailPopup
+          isOpen={isDetailPopupOpen}
+          onClose={() => setIsDetailPopupOpen(false)}
+          content={createRoomDetailContent(selectedRoom)}
+        />
+      )}
+
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+        title="Book Your Room"
+        description="Contact us to check availability and make your reservation"
+      />
     </AnimatedSection>
   );
 };
