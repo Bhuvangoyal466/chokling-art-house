@@ -224,18 +224,18 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
   const renderHeader = () => (
     <div className="relative flex-shrink-0">
-      {/* Auto-Scrolling Image Carousel - reduced height for better content fit */}
+      {/* Auto-Scrolling Image Carousel - increased height for small screens only */}
       {content.gallery && content.gallery.images.length > 0 ? (
-        <div className="w-full h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden rounded-t-lg">
+        <div className="w-full h-64 sm:h-72 md:h-56 lg:h-60 overflow-hidden rounded-t-lg">
           <AutoScrollCarousel
             images={content.gallery.images}
-            autoScrollInterval={2500}
+            autoScrollInterval={4500}
             alt={content.title}
             className="h-full w-full"
           />
         </div>
       ) : content.mainImage && (
-        <div className="w-full h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden rounded-t-lg">
+        <div className="w-full h-64 sm:h-72 md:h-56 lg:h-60 overflow-hidden rounded-t-lg">
           <img 
             src={content.mainImage} 
             alt={content.title}
@@ -342,12 +342,12 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Features - With Icons */}
       {content.content.features && content.content.features.length > 0 && (
         <div>
-          <h3 className="text-base sm:text-lg font-semibold mb-4">Amenities & Features</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <h3 className="text-base sm:text-lg font-semibold mb-2">Amenities & Features</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 sm:gap-3">
             {content.content.features.map((feature, index) => (
-              <div key={index} className="flex items-center gap-3">
+              <div key={index} className="flex items-center gap-2 sm:gap-3">
                 {getFeatureIcon(feature)}
-                <span className="text-sm sm:text-base text-foreground leading-relaxed">{feature}</span>
+                <span className="text-xs sm:text-sm md:text-base text-foreground leading-relaxed truncate">{feature}</span>
               </div>
             ))}
           </div>
@@ -421,7 +421,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center p-2"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8"
             variants={backdropVariants}
             initial="hidden"
             animate="visible"
@@ -435,7 +435,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
             {/* Modal */}
               <motion.div
-                className="relative bg-background rounded-lg shadow-2xl w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl h-[85vh] overflow-hidden flex flex-col"
+                className="relative bg-background rounded-lg shadow-2xl w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-3xl h-[75vh] sm:h-[80vh] md:h-[85vh] overflow-hidden flex flex-col"
               variants={modalVariants}
               initial="hidden"
               animate="visible"
