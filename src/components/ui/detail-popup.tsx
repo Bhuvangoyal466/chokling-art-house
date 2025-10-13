@@ -324,7 +324,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
 
 
-      {/* Highlights - Only visible on small screens */}
+      {/* Highlights - Only visible on small screens
       {content.content.highlights && content.content.highlights.length > 0 && (
         <div className="block sm:hidden">
           <h3 className="text-base font-semibold mb-3">Highlights</h3>
@@ -337,7 +337,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
             ))}
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Features - With Icons */}
       {content.content.features && content.content.features.length > 0 && (

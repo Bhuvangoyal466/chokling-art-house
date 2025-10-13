@@ -260,11 +260,16 @@ const rooms: Room[] = [
         { name: "Drinking Water", icon: Droplets },
         { name: "Wi-Fi", icon: Wifi }
       ],
-      image: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257130/apartmentmountainview1.jpg', { width: 800, quality: 'auto:good' }),
+      image: optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/04_hotm7b.jpg', { width: 800, quality: 'auto:good' }),
       images: [
-        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257130/apartmentmountainview1.jpg', { width: 800, quality: 'auto:good' }),
-        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257131/apartmentmountainview2.jpg', { width: 800, quality: 'auto:good' }),
-        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760257132/apartmentmountainview3.jpg', { width: 800, quality: 'auto:good' })
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/04_hotm7b.jpg', { width: 800, quality: 'auto:good' }),
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/07_cptrtp.jpg', { width: 800, quality: 'auto:good' }),
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369075/01_ag5o1f.jpg', { width: 800, quality: 'auto:good' }),
+        
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369077/08_eyis7f.jpg', { width: 800, quality: 'auto:good' }),
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/06_rzttgg.jpg', { width: 800, quality: 'auto:good' }),
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369078/09_hetdtx.jpg', { width: 800, quality: 'auto:good' }),
+        optimizeCloudinaryUrl('https://res.cloudinary.com/divjsroxw/image/upload/v1760369079/10_aqv4fi.jpg', { width: 800, quality: 'auto:good' }),
       ],
       size: "Apartment",
       occupancy: "4 Adults",
@@ -292,10 +297,10 @@ const RoomsSection = () => {
       });
 
   const handleRoomClick = (room: Room) => {
-    console.log('handleRoomClick called with:', room.name);
+    // console.log('handleRoomClick called with:', room.name);
     setSelectedRoom(room);
     setIsDetailPopupOpen(true);
-    console.log('Popup should be open now');
+    // console.log('Popup should be open now');
   };
 
   const createRoomDetailContent = (room: Room): DetailPopupContent => {
@@ -530,7 +535,7 @@ const RoomsSection = () => {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      console.log('Know More clicked for:', room.name);
+                      // console.log('Know More clicked for:', room.name);
                       handleRoomClick(room);
                     }}
                     className="relative z-10 w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-semibold py-2 px-3 rounded-md transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"

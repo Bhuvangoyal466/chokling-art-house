@@ -30,12 +30,7 @@ const Index = () => {
   // Initialize smooth scrolling
   useSmoothScroll();
 
-  // Initialize performance monitoring in development
-  if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
-    import('@/utils/performance').then(({ initPerformanceMonitoring }) => {
-      initPerformanceMonitoring();
-    });
-  }
+  
 
   return (
     <motion.div 
