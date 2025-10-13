@@ -2,7 +2,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { AnimatedButton, AnimatedText } from "./ui/animated-components";
 import { ContactPopup } from "./ui/contact-popup";
+import { BookingLoader } from "./ui/booking-loader";
 import { useParallax, useSmoothScroll, useReducedMotion } from "@/hooks/useAnimations";
+import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
 import { textReveal, floating, gradientShift } from "@/lib/animations";
 import heroImage from "@/assets/heroimg4.png";
 
@@ -12,6 +14,7 @@ const HeroSection = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
   
   // Parallax transforms
   const yBg = useTransform(scrollY, [0, 1000], [0, 300]);
@@ -168,7 +171,7 @@ const HeroSection = () => {
               variant="default"
               magnetic={!prefersReducedMotion}
               className="text-base sm:text-lg px-6 py-4 sm:px-8 sm:py-6 bg-secondary text-secondary-foreground shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full font-medium"
-              onClick={() => setIsContactPopupOpen(true)}
+              onClick={handleBooking}
             >
               Book Now
             </AnimatedButton>
@@ -226,6 +229,12 @@ const HeroSection = () => {
         onClose={() => setIsContactPopupOpen(false)}
         title="Book Your Stay"
         description="Choose how you'd like to contact us for booking"
+      />
+
+      {/* Booking Loader */}
+      <BookingLoader
+        isVisible={isLoading}
+        onComplete={onLoadingComplete}
       />
     </section>
   );

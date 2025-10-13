@@ -7,6 +7,8 @@ import { Separator } from "./separator";
 import { ScrollArea } from "./scroll-area";
 import { AutoScrollCarousel } from "./auto-scroll-carousel";
 import { ContactPopup } from "./contact-popup";
+import { BookingLoader } from "./booking-loader";
+import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
 
 export interface DetailPopupContent {
   type: 'blog' | 'event' | 'experience' | 'room' | 'dining' | 'gallery' | 'offer';
@@ -82,6 +84,7 @@ interface DetailPopupProps {
 export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
   // State for contact popup
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
 
   // Prevent background scrolling when popup is open
   useEffect(() => {
@@ -129,9 +132,10 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
     };
   }, [isOpen, onClose]);
 
-  // Handle opening contact popup
+  // Handle opening booking engine
   const handleBookNowClick = () => {
-    setIsContactPopupOpen(true);
+    onClose(); // Close popup first
+    handleBooking(); // Use the loader animation
   };
 
   // Handle closing contact popup
@@ -465,6 +469,12 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
         onClose={handleContactPopupClose}
         title="Book Your Stay"
         description="Contact us to book this room or get more information"
+      />
+
+      {/* Booking Loader */}
+      <BookingLoader
+        isVisible={isLoading}
+        onComplete={onLoadingComplete}
       />
     </>
   );

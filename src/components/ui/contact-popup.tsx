@@ -1,20 +1,26 @@
 import { useState } from "react";
 import { Button } from "./button";
-import { Phone, MessageCircle, X } from "lucide-react";
+import { Phone, MessageCircle, X, Calendar, ExternalLink } from "lucide-react";
+import { BookingLoader } from "./booking-loader";
+import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
 
 interface ContactPopupProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
   description?: string;
+  showBookingEngine?: boolean;
 }
 
 export const ContactPopup = ({ 
   isOpen, 
   onClose, 
   title = "Contact Us", 
-  description = "Choose how you'd like to get in touch with us" 
+  description = "Choose how you'd like to get in touch with us",
+  showBookingEngine = true
 }: ContactPopupProps) => {
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
+  
   if (!isOpen) return null;
 
   const handleCall = () => {
@@ -26,6 +32,11 @@ export const ContactPopup = ({
     // Open WhatsApp without any pre-filled message for business account
     window.open("https://wa.me/919888474447", "_blank");
     onClose();
+  };
+
+  const handleBookingEngine = () => {
+    onClose(); // Close popup first
+    handleBooking(); // Use the loader animation
   };
 
   return (
@@ -64,15 +75,26 @@ export const ContactPopup = ({
             </p>
           </div>
 
-          {/* Contact Options */}
+          {/* Booking & Contact Options */}
           <div className="flex flex-row gap-2 sm:gap-3">
+            {showBookingEngine && (
+              <Button
+                onClick={handleBookingEngine}
+                className="flex-1 flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-sm sm:text-base py-2.5 sm:py-3 rounded-lg"
+                size="default"
+              >
+                <Calendar size={16} className="sm:w-5 sm:h-5" />
+                <span>Book Now</span>
+              </Button>
+            )}
+
             <Button
               onClick={handleCall}
               className="flex-1 flex items-center justify-center gap-2 sm:gap-3 bg-primary hover:bg-primary/90 text-sm sm:text-base py-2.5 sm:py-3"
               size="default"
             >
               <Phone size={16} className="sm:w-5 sm:h-5" />
-              <span>Call Now</span>
+              <span>Call</span>
             </Button>
 
             <Button
@@ -87,6 +109,12 @@ export const ContactPopup = ({
           </div>
         </div>
       </div>
+      
+      {/* Booking Loader */}
+      <BookingLoader
+        isVisible={isLoading}
+        onComplete={onLoadingComplete}
+      />
     </div>
   );
 };

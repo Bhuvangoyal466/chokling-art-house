@@ -3,7 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { AnimatedButton } from "./ui/animated-components";
 import { ContactPopup } from "./ui/contact-popup";
+import { BookingLoader } from "./ui/booking-loader";
 import { useScrollProgress, useReducedMotion } from "@/hooks/useAnimations";
+import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
 
 import {
   Info,
@@ -25,6 +27,7 @@ const Navbar = () => {
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
   const scrollProgress = useScrollProgress();
   const prefersReducedMotion = useReducedMotion();
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
 
   const navItems = [
     { id: "about", label: "About", icon: Info },
@@ -78,9 +81,7 @@ const Navbar = () => {
     }
   };
 
-  const handleBooking = () => {
-    setIsContactPopupOpen(true);
-  };
+
 
   return (
     <>
@@ -194,7 +195,7 @@ const Navbar = () => {
                   variant="default"
                   magnetic
                   onClick={handleBooking}
-                  className="book-btn ml-2 ipad-pro:ml-2 xl:ml-4 bg-gradient-to-r from-gold to-primary text-primary-foreground px-3 ipad-pro:px-3 xl:px-6 py-2 rounded-full font-semibold text-xs ipad-pro:text-xs lg:text-sm shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="book-btn ml-2 ipad-pro:ml-2 xl:ml-4 bg-secondary text-secondary-foreground px-3 ipad-pro:px-3 xl:px-6 py-2 rounded-full font-semibold text-xs ipad-pro:text-xs lg:text-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <span className="hidden ipad-pro:inline">Book Now</span>
                   <span className="ipad-pro:hidden">Book</span>
@@ -325,17 +326,8 @@ const Navbar = () => {
                 >
                   <AnimatedButton
                     variant="default"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleBooking();
-                    }}
-                    onTouchEnd={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleBooking();
-                    }}
-                    className="w-full bg-gradient-to-r from-gold to-primary text-primary-foreground py-3 rounded-lg font-semibold touch-manipulation"
+                    onClick={handleBooking}
+                    className="w-full bg-secondary text-secondary-foreground py-3 rounded-lg font-semibold touch-manipulation"
                     style={{ 
                       WebkitTapHighlightColor: 'transparent',
                       WebkitTouchCallout: 'none'
@@ -356,6 +348,12 @@ const Navbar = () => {
         onClose={() => setIsContactPopupOpen(false)}
         title="Book Your Stay"
         description="Contact us to make a reservation or get more information about availability."
+      />
+
+      {/* Booking Loader */}
+      <BookingLoader
+        isVisible={isLoading}
+        onComplete={onLoadingComplete}
       />
     </>
   );
