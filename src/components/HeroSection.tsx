@@ -189,7 +189,7 @@ const HeroSection = () => {
 
       {/* Enhanced Scroll Indicator */}
       <motion.div 
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer z-20"
+        className="absolute bottom-2 sm:bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer z-20"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 1.3 }}
