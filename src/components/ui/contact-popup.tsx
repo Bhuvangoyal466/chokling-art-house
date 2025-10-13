@@ -56,10 +56,10 @@ export const ContactPopup = ({
                 className="h-16 sm:h-20 md:h-24 w-auto"
               />
             </div>
-            <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground mb-1 sm:mb-2 leading-tight">
+            <h3 className="text-base sm:text-lg font-baron font-semibold text-foreground mb-1 sm:mb-2 leading-tight">
               {title}
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-futura body-text">
               {description}
             </p>
           </div>

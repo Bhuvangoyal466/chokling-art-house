@@ -147,9 +147,7 @@ const rooms: Room[] = [
       { name: "Private Bathroom", icon: Bath },
       { name: "Wi-Fi", icon: Wifi },
       { name: "Television", icon: Tv },
-      { name: "Daily Housekeeping", icon: WashingMachine },
-      { name: "Tea/Coffee Maker", icon: Coffee },
-      { name: "Room Service", icon: Utensils }
+      
     ],
     image: luxurySuite1,
     images: [

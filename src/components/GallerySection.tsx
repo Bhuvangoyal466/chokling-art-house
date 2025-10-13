@@ -570,7 +570,7 @@ const GallerySection = () => {
         <div className="text-center mb-16">
           <AnimatedText
             variant="slide"
-            className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6"
+            className="text-4xl md:text-5xl font-baron font-bold text-primary mb-6"
           >
             Gallery
           </AnimatedText>

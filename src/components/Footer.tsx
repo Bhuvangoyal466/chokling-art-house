@@ -15,7 +15,7 @@ const Footer = () => {
                 alt="Chokling Art House Logo" 
                 className="h-12 w-auto"
               />
-              <h3 className="text-2xl font-heading font-bold">Chokling Art House</h3>
+              <h3 className="text-2xl font-primary text-baron font-bold">Chokling Art House</h3>
             </div>
             <p className="text-primary-foreground/80 mb-4 text-center">A space for art, culture, and community in Bir.</p>
             <div className="flex gap-2 mt-2 items-center justify-center">
@@ -56,7 +56,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="text-center md:text-left">
-            <h4 className="text-lg font-heading font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-lg font-primary text-baron font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 inline-block md:block">
               <li>
                 <a href="#about" className="text-primary-foreground/80 hover:text-gold transition-colors">
@@ -88,7 +88,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-heading font-semibold mb-4">Contact</h4>
+            <h4 className="text-lg font-primary text-baron font-semibold mb-4">Contact</h4>
             <div className="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-lg p-6 hover:bg-primary-foreground/15 transition-all duration-300">
               <address className="not-italic text-primary-foreground/90 leading-relaxed mb-4">
                 <ul className="space-y-1">

@@ -50,11 +50,11 @@ const TestimonialsSection = () => {
     <section id="testimonials" className="bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+          <h2 className="text-4xl md:text-5xl font-baron font-bold text-primary mb-6">
             Guest Experiences
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
             Hear from our guests about their unforgettable stays
           </p>
         </div>
@@ -75,13 +75,13 @@ const TestimonialsSection = () => {
 
             {/* Author Info */}
             <div className="text-center">
-              <p className="font-heading font-semibold text-primary text-lg">
+              <p className="font-baron font-semibold text-primary text-lg">
                 {currentTestimonial.name}
               </p>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground font-futura body-text">
                 {currentTestimonial.location}
               </p>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-muted-foreground mt-1 font-futura body-text">
                 {currentTestimonial.date}
               </p>
             </div>

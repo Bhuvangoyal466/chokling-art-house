@@ -67,7 +67,7 @@ const HighlightsSection = () => {
         <div className="text-center mb-16">
           <AnimatedText
             variant="slide"
-            className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6"
+            className="text-4xl md:text-5xl font-baron font-bold text-primary mb-6"
           >
             Why Choose Chokling Art House
           </AnimatedText>
@@ -131,7 +131,7 @@ const HighlightsSection = () => {
                   {/* Content */}
                   <div className="flex-1 flex flex-col relative z-10 text-center">
                     <h3 
-                      className="text-xl font-heading font-bold mb-4"
+                      className="text-xl font-baron font-bold mb-4"
                       style={{
                         color: "#fff",
                         textShadow: "0 2px 4px rgba(0,0,0,0.5)"

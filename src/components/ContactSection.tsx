@@ -28,12 +28,12 @@ const ContactSection = () => {
               alt="Chokling Art House Logo" 
               className="h-14 w-auto"
             />
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary">
+            <h2 className="text-4xl md:text-5xl font-baron font-bold text-primary">
               Contact Us
             </h2>
           </div>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
             Ready to experience Himalayan luxury? Get in touch with us
           </p>
         </div>
@@ -42,7 +42,7 @@ const ContactSection = () => {
           {/* Left Column: Contact Info & Map */}
           <div className="flex flex-col gap-8">
             <div>
-              <h3 className="text-2xl font-heading font-semibold text-primary mb-6">
+              <h3 className="text-2xl font-baron font-semibold text-primary mb-6">
                 Get In Touch
               </h3>
               <div className="space-y-4">
@@ -52,7 +52,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Location</h4>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground font-futura body-text">
                       Peme Awam Choegar Gyurme Ling Monastery<br />
                       Bir Colony, Bir, Himachal Pradesh<br />
                       (Opposite Chokling Monastery)
@@ -105,10 +105,10 @@ const ContactSection = () => {
           <div className="flex flex-col gap-8">
             <div className="space-y-4">
               <div className="bg-card p-6 rounded-lg shadow-card">
-                <h4 className="font-heading font-semibold text-primary mb-3">
+                <h4 className="font-baron font-semibold text-primary mb-3">
                   Book via WhatsApp
                 </h4>
-                <p className="text-muted-foreground mb-4 text-sm">
+                <p className="text-muted-foreground mb-4 text-sm font-futura body-text">
                   Get instant responses and book your stay directly through WhatsApp
                 </p>
                 <Button 
@@ -121,10 +121,10 @@ const ContactSection = () => {
               </div>
 
               <div className="bg-card p-6 rounded-lg shadow-card">
-                <h4 className="font-heading font-semibold text-primary mb-3">
+                <h4 className="font-baron font-semibold text-primary mb-3">
                   All Our Links
                 </h4>
-                <p className="text-muted-foreground mb-4 text-sm">
+                <p className="text-muted-foreground mb-4 text-sm font-futura body-text">
                   Access all our social media, booking platforms, and contact options in one place
                 </p>
                 <Button 

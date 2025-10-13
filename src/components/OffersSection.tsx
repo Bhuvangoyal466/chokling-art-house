@@ -90,11 +90,11 @@ const OffersSection = () => {
     <section id="offers" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+          <h2 className="text-4xl md:text-5xl font-baron font-bold text-primary mb-6">
             Special Offers & Packages
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
             Exclusive deals designed to make your Himalayan experience even more memorable
           </p>
         </div>
@@ -130,10 +130,10 @@ const OffersSection = () => {
                       <Icon className="text-gold" size={28} />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-2xl font-heading font-bold text-primary mb-2">
+                      <h3 className="text-2xl font-baron font-bold text-primary mb-2">
                         {offer.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground">{offer.period}</p>
+                      <p className="text-sm text-muted-foreground font-futura body-text">{offer.period}</p>
                     </div>
                   </div>
 
@@ -159,10 +159,10 @@ const OffersSection = () => {
 
         {/* Custom Package CTA */}
         <div className="mt-16 text-center bg-muted/50 p-8 rounded-lg">
-          <h3 className="text-2xl font-heading font-semibold text-primary mb-4">
+          <h3 className="text-2xl font-baron font-semibold text-primary mb-4">
             🎁 Need a Custom Package?
           </h3>
-          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto font-futura body-text">
             Let us create a personalized package tailored to your preferences, dates, and budget. 
             Contact our team for bespoke experiences.
           </p>

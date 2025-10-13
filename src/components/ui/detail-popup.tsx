@@ -224,9 +224,9 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
   const renderHeader = () => (
     <div className="relative flex-shrink-0">
-      {/* Auto-Scrolling Image Carousel - increased height */}
+      {/* Auto-Scrolling Image Carousel - reduced height for better content fit */}
       {content.gallery && content.gallery.images.length > 0 ? (
-        <div className="w-full h-56 sm:h-64 md:h-72 lg:h-80 overflow-hidden rounded-t-lg">
+        <div className="w-full h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden rounded-t-lg">
           <AutoScrollCarousel
             images={content.gallery.images}
             autoScrollInterval={2500}
@@ -235,7 +235,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
           />
         </div>
       ) : content.mainImage && (
-        <div className="w-full h-56 sm:h-64 md:h-72 lg:h-80 overflow-hidden rounded-t-lg">
+        <div className="w-full h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden rounded-t-lg">
           <img 
             src={content.mainImage} 
             alt={content.title}
@@ -255,13 +255,13 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       </Button>
       
       {/* Title and content below the carousel - no overlay */}
-      <div className="pl-2 pr-2">
+      <div className="pl-2 pr-2 mt-8">
         <div className="space-y-1 sm:space-y-2">
-          <h2 className="text-sm sm:text-base md:text-lg font-heading font-bold leading-tight pr-10 text-foreground">
+          <h2 className="text-sm sm:text-base md:text-lg font-baron font-bold leading-tight pr-10 text-foreground">
             {content.title}
           </h2>
           {content.subtitle && (
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2 font-futura body-text">
               {content.subtitle}
             </p>
           )}
@@ -312,11 +312,11 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
   );
 
   const renderContent = () => (
-    <div className="space-y-2.5">
+    <div className="space-y-4">
       {/* Description */}
       {content.content.description && (
         <div>
-          <p className="text-muted-foreground leading-relaxed text-xs sm:text-sm line-clamp-2">
+          <p className="text-muted-foreground leading-relaxed text-sm sm:text-base font-futura body-text">
             {content.content.description}
           </p>
         </div>
@@ -324,15 +324,15 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
 
 
-      {/* Highlights */}
+      {/* Highlights - Only visible on small screens */}
       {content.content.highlights && content.content.highlights.length > 0 && (
-        <div>
-          <h3 className="text-sm sm:text-base font-semibold mb-2">Highlights</h3>
-          <div className="grid grid-cols-1 gap-1.5">
-            {content.content.highlights.slice(0, 4).map((highlight, index) => (
+        <div className="block sm:hidden">
+          <h3 className="text-base font-semibold mb-3">Highlights</h3>
+          <div className="grid grid-cols-1 gap-2.5">
+            {content.content.highlights.map((highlight, index) => (
               <div key={index} className="flex items-center gap-3">
                 {getFeatureIcon(highlight)}
-                <span className="text-xs sm:text-sm leading-tight">{highlight}</span>
+                <span className="text-sm leading-relaxed">{highlight}</span>
               </div>
             ))}
           </div>
@@ -342,12 +342,12 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       {/* Features - With Icons */}
       {content.content.features && content.content.features.length > 0 && (
         <div>
-          <h3 className="text-sm sm:text-base font-semibold mb-3">Amenities & Features</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <h3 className="text-base sm:text-lg font-semibold mb-4">Amenities & Features</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {content.content.features.map((feature, index) => (
               <div key={index} className="flex items-center gap-3">
                 {getFeatureIcon(feature)}
-                <span className="text-xs sm:text-sm text-foreground">{feature}</span>
+                <span className="text-sm sm:text-base text-foreground leading-relaxed">{feature}</span>
               </div>
             ))}
           </div>
@@ -421,7 +421,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2"
             variants={backdropVariants}
             initial="hidden"
             animate="visible"
@@ -434,8 +434,8 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
             />
 
             {/* Modal */}
-            <motion.div
-              className="relative bg-background rounded-lg shadow-2xl w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl max-h-[95vh] overflow-hidden flex flex-col"
+              <motion.div
+                className="relative bg-background rounded-lg shadow-2xl w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl h-[85vh] overflow-hidden flex flex-col"
               variants={modalVariants}
               initial="hidden"
               animate="visible"
@@ -444,11 +444,11 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
             >
               {renderHeader()}
               
-              <div className="flex-1 p-2 sm:p-3 md:p-4">
-                <div className="space-y-3">
+              <ScrollArea className="flex-1 p-2 sm:p-3 md:p-4">
+                <div className="space-y-4">
                   {renderContent()}
                 </div>
-              </div>
+              </ScrollArea>
 
               {/* Actions at bottom for better mobile UX */}
               <div className="p-2 sm:p-3 md:p-4 pt-0 border-t">

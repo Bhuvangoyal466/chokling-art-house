@@ -27,6 +27,7 @@ export interface ExperienceDetails {
   price: string;
   image: string;
   content: string;
+  highlights?: string[];
 }
 
 export const experiencesData: ExperienceDetails[] = [
@@ -39,7 +40,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "1 person per flight",
     price: "₹3,500/person",
     image: paraglidingImage,
-    content: `Experience the ultimate thrill of flying over the stunning Kangra Valley with a certified pilot. The journey begins with a scenic drive to the Billing take-off site (2400m) for a safety briefing before you soar through the sky for 15-25 minutes. You'll enjoy unparalleled views of the Dhauladhar range before a smooth landing in Bir. No prior experience is needed, and the price includes your flight and transport.`
+    content: `Experience the ultimate thrill of flying over the stunning Kangra Valley with a certified pilot. The journey begins with a scenic drive to the Billing take-off site (2400m) for a safety briefing before you soar through the sky for 15-25 minutes. You'll enjoy unparalleled views of the Dhauladhar range before a smooth landing in Bir. No prior experience is needed, and the price includes your flight and transport.`,
+    highlights: [
+      "Professional certified pilots",
+      "Safety briefing included",
+      "Stunning Kangra Valley views",
+      "All equipment provided"
+    ]
   },
   {
     id: "nature-walks-short-treks",
@@ -50,7 +57,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-8 people",
     price: "₹1,200/person",
     image: natureWalksImage,
-    content: `Discover the hidden natural beauty surrounding Bir on a guided walk to gems like the Gunehar River Pool. Our local guides lead you through winding forest trails, sharing insights about the Himalayan ecosystem and local culture. This refreshing trek is a perfect blend of gentle exercise and natural tranquility, ideal for acclimatizing and connecting with the peaceful side of the mountains.`
+    content: `Discover the hidden natural beauty surrounding Bir on a guided walk to gems like the Gunehar River Pool. Our local guides lead you through winding forest trails, sharing insights about the Himalayan ecosystem and local culture. This refreshing trek is a perfect blend of gentle exercise and natural tranquility, ideal for acclimatizing and connecting with the peaceful side of the mountains.`,
+    highlights: [
+      "Easy to moderate difficulty",
+      "Wildlife spotting opportunities",
+      "Local flora identification",
+      "Photography guidance"
+    ]
   },
   {
     id: "mountain-biking-cycling",
@@ -61,7 +74,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-6 people",
     price: "₹2,000/person",
     image: bikingImage,
-    content: `Get your adrenaline pumping with a guided mountain biking tour through Bir's diverse terrain. Our package includes a well-maintained bike, helmet, and a professional guide who will lead you on curated routes, from gentle slopes through tea gardens to more challenging forest trails. It's a fantastic way to cover more ground and experience the landscape's spectacular vantage points.`
+    content: `Get your adrenaline pumping with a guided mountain biking tour through Bir's diverse terrain. Our package includes a well-maintained bike, helmet, and a professional guide who will lead you on curated routes, from gentle slopes through tea gardens to more challenging forest trails. It's a fantastic way to cover more ground and experience the landscape's spectacular vantage points.`,
+    highlights: [
+      "Mountain bikes provided",
+      "Helmet & safety gear included",
+      "Multiple trail options",
+      "Refreshments during breaks"
+    ]
   },
   {
     id: "camping-glamping",
@@ -72,7 +91,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-10 people",
     price: "₹1,800/person (Camping) | ₹4,000/person (Glamping)",
     image: campingImage,
-    content: `Spend a night immersed in nature at one of our serene campsites, enjoying a classic experience with comfortable tents, a crackling bonfire, and delicious local meals. For more luxury, our glamping options provide spacious tents with cozy beds and amenities. All packages typically include dinner and breakfast, offering a perfect chance to disconnect and wake up to the fresh mountain air.`
+    content: `Spend a night immersed in nature at one of our serene campsites, enjoying a classic experience with comfortable tents, a crackling bonfire, and delicious local meals. For more luxury, our glamping options provide spacious tents with cozy beds and amenities. All packages typically include dinner and breakfast, offering a perfect chance to disconnect and wake up to the fresh mountain air.`,
+    highlights: [
+      "Comfortable tents/glamping pods",
+      "Bonfire & BBQ arrangements",
+      "Stargazing sessions",
+      "Morning tea in nature"
+    ]
   },
   {
     id: "chokling-monastery-visit",
@@ -83,7 +108,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "Any",
     price: "Free Entry (Donations welcome)",
     image: choklingMonasteryImage,
-    content: `Visit the magnificent Chokling Monastery, a cornerstone of spiritual life in the Bir Tibetan Colony. The complex features a grand stupa, an impressive statue of Padmasambhava, and intricate, colourful murals. Take a peaceful walk around the grounds, spin the prayer wheels, and soak in the serene and meditative atmosphere. It's a perfect place for quiet contemplation and cultural appreciation.`
+    content: `Visit the magnificent Chokling Monastery, a cornerstone of spiritual life in the Bir Tibetan Colony. The complex features a grand stupa, an impressive statue of Padmasambhava, and intricate, colourful murals. Take a peaceful walk around the grounds, spin the prayer wheels, and soak in the serene and meditative atmosphere. It's a perfect place for quiet contemplation and cultural appreciation.`,
+    highlights: [
+      "Guided monastery tour",
+      "Prayer wheel demonstrations",
+      "Monk interaction sessions",
+      "Buddhist art & architecture"
+    ]
   },
   {
     id: "nearby-monasteries-spiritual-sites",
@@ -94,7 +125,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-4 people",
     price: "₹2,500/cab",
     image: nearbyMonasteriesTourImage,
-    content: `Embark on a spiritual circuit to explore the most significant Buddhist sites around Bir. This half-day taxi tour covers the architecturally stunning Palpung Sherabling Monastery nestled in the forest, the Dzongsar Khyentse Chökyi Lödrö Institute for higher learning, and the serene Deer Park Institute. It's an immersive way to experience the profound peace and spiritual energy of these sacred places.`
+    content: `Embark on a spiritual circuit to explore the most significant Buddhist sites around Bir. This half-day taxi tour covers the architecturally stunning Palpung Sherabling Monastery nestled in the forest, the Dzongsar Khyentse Chökyi Lödrö Institute for higher learning, and the serene Deer Park Institute. It's an immersive way to experience the profound peace and spiritual energy of these sacred places.`,
+    highlights: [
+      "Multiple monastery visits",
+      "Cultural insights & history",
+      "Traditional ceremonies viewing",
+      "Sacred artifact exhibitions"
+    ]
   },
   {
     id: "local-market-village-walks",
@@ -105,7 +142,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-6 people",
     price: "₹800/person",
     image: localMarketImage,
-    content: `Experience the authentic local life of Bir with a guided walk through the Tibetan Colony, the bustling local market, and into the quieter lanes of a traditional Himachali village. This immersive tour allows you to observe the unique blend of coexisting cultures while your guide shares stories about local customs, architecture, and daily life, offering a deeper understanding of the community.`
+    content: `Experience the authentic local life of Bir with a guided walk through the Tibetan Colony, the bustling local market, and into the quieter lanes of a traditional Himachali village. This immersive tour allows you to observe the unique blend of coexisting cultures while your guide shares stories about local customs, architecture, and daily life, offering a deeper understanding of the community.`,
+    highlights: [
+      "Traditional handicraft shops",
+      "Local artisan interactions",
+      "Cultural exchange opportunities",
+      "Authentic Tibetan products"
+    ]
   },
   {
     id: "tea-garden-factory-visit",
@@ -116,7 +159,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-10 people",
     price: "₹400/person",
     image: teaGardenImage,
-    content: `Discover the art of tea making with a visit to the Bir Tea Gardens and its cooperative factory. A local guide will walk you through the verdant plantations and explain the process of withering, rolling, and drying the leaves. The tour often concludes with a tasting session of fresh, aromatic organic Kangra tea, making for a delightful and educational experience.`
+    content: `Discover the art of tea making with a visit to the Bir Tea Gardens and its cooperative factory. A local guide will walk you through the verdant plantations and explain the process of withering, rolling, and drying the leaves. The tour often concludes with a tasting session of fresh, aromatic organic Kangra tea, making for a delightful and educational experience.`,
+    highlights: [
+      "Tea plantation walkthrough",
+      "Processing methods explained",
+      "Tea tasting sessions",
+      "Fresh tea purchase options"
+    ]
   },
   {
     id: "rooftop-cafe-scenic-dining",
@@ -127,7 +176,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "1-6 people",
     price: "₹1,000 for two (approx.)",
     image: roofTopImage,
-    content: `Bir is famous for its vibrant cafe culture, offering delicious food with spectacular views. Find a spot at a rooftop or garden cafe near the landing site to watch colourful paragliders descend against the Dhauladhar mountains. Serving a mix of local and international cuisines, these cafes provide the perfect setting to relax and soak in the energetic, yet laid-back vibe of the town.`
+    content: `Bir is famous for its vibrant cafe culture, offering delicious food with spectacular views. Find a spot at a rooftop or garden cafe near the landing site to watch colourful paragliders descend against the Dhauladhar mountains. Serving a mix of local and international cuisines, these cafes provide the perfect setting to relax and soak in the energetic, yet laid-back vibe of the town.`,
+    highlights: [
+      "Panoramic mountain views",
+      "Fresh local cuisine",
+      "Monastery vista seating",
+      "Sunrise & sunset dining"
+    ]
   },
   {
     id: "peaceful-quiet-environment",
@@ -138,7 +193,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "Any",
     price: "Free",
     image: peacefulImage,
-    content: `Beyond the adventure, Bir's greatest offering is its profound sense of peace. The atmosphere invites you to slow down, whether by finding a quiet spot in a monastery courtyard, by a stream, or at the edge of the landing site at sunset. It’s the perfect place for a digital detox, to read a book, or to simply sit and connect with nature, offering a natural therapy for the mind and soul.`
+    content: `Beyond the adventure, Bir's greatest offering is its profound sense of peace. The atmosphere invites you to slow down, whether by finding a quiet spot in a monastery courtyard, by a stream, or at the edge of the landing site at sunset. It's the perfect place for a digital detox, to read a book, or to simply sit and connect with nature, offering a natural therapy for the mind and soul.`,
+    highlights: [
+      "No urban noise pollution",
+      "Natural bird sounds",
+      "Fresh mountain breeze",
+      "Stress-free atmosphere"
+    ]
   },
   {
     id: "stargazing-evening-atmosphere",
@@ -149,7 +210,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "2-8 people",
     price: "₹1,000/person",
     image: stargazingImage,
-    content: `As dusk settles, Bir's magic continues with a spectacular celestial show. The clear, pollution-free mountain skies offer an incredible canvas for stargazing, with the Milky Way often visible to the naked eye. You can join a guided session with a telescope to identify constellations or simply lay back at a quiet viewpoint and get lost in the cosmos for an unforgettable evening.`
+    content: `As dusk settles, Bir's magic continues with a spectacular celestial show. The clear, pollution-free mountain skies offer an incredible canvas for stargazing, with the Milky Way often visible to the naked eye. You can join a guided session with a telescope to identify constellations or simply lay back at a quiet viewpoint and get lost in the cosmos for an unforgettable evening.`,
+    highlights: [
+      "Telescope available",
+      "Constellation guidance",
+      "Minimal light pollution",
+      "Comfortable seating areas"
+    ]
   },
   {
     id: "yoga-meditation-workshops",
@@ -160,7 +227,13 @@ export const experiencesData: ExperienceDetails[] = [
     groupSize: "Varies (often 5-15 people)",
     price: "₹500/session (drop-in)",
     image: yogaImage,
-    content: `Align your mind, body, and spirit in Bir, a growing hub for yoga and meditation. Renowned centers like the Deer Park Institute and others offer everything from daily drop-in classes to intensive retreats suitable for all levels. Practicing with experienced instructors against the Himalayan backdrop is a deeply rejuvenating experience that enhances the town's natural sense of peace.`
+    content: `Align your mind, body, and spirit in Bir, a growing hub for yoga and meditation. Renowned centers like the Deer Park Institute and others offer everything from daily drop-in classes to intensive retreats suitable for all levels. Practicing with experienced instructors against the Himalayan backdrop is a deeply rejuvenating experience that enhances the town's natural sense of peace.`,
+    highlights: [
+      "Certified yoga instructors",
+      "Meditation guidance",
+      "Peaceful monastery setting",
+      "Group & private sessions"
+    ]
   }
 ]
 
@@ -255,6 +328,7 @@ export const getExperienceDetailContent = (experienceId: string): DetailPopupCon
     mainImage: experience.image,
     content: {
       description: experience.content,
+      highlights: experience.highlights,
       pricing: {
         price: experience.price,
         period: "per person"

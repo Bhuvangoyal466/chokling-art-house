@@ -47,6 +47,12 @@ const experienceCategories = [
       {
         title: "Paragliding Adventure",
         description: "Tandem paragliding flights from Bir-Billing with short walks to take-off points",
+        bulletPoints: [
+          "Professional certified pilots",
+          "Safety briefing included", 
+          "Stunning Kangra Valley views",
+          "All equipment provided"
+        ] as string[],
         duration: "Half day",
         image: paraglidingImage,
         icon: Compass,
@@ -54,6 +60,12 @@ const experienceCategories = [
       {
         title: "Nature Walks & Short Treks",
         description: "Gentle forest or village walks with beautiful ridgelines, ideal for sunrise/sunset",
+        bulletPoints: [
+          "Easy to moderate difficulty",
+          "Wildlife spotting opportunities", 
+          "Local flora identification",
+          "Photography guidance"
+        ],
         duration: "1-2 hours",
         image: natureWalksImage,
         icon: TreePine,
@@ -61,6 +73,12 @@ const experienceCategories = [
       {
         title: "Mountain Biking & Cycling",
         description: "Ride through local trails and village roads toward Billing with scenic offroad routes",
+        bulletPoints: [
+          "Mountain bikes provided",
+          "Helmet & safety gear included",
+          "Multiple trail options",
+          "Refreshments during breaks"
+        ],
         duration: "2-4 hours",
         image: bikingImage,
         icon: Bike,
@@ -68,6 +86,12 @@ const experienceCategories = [
       {
         title: "Camping & Glamping",
         description: "Overnight nature stays with bonfire, stargazing and rural immersion experiences",
+        bulletPoints: [
+          "Comfortable tents/glamping pods",
+          "Bonfire & BBQ arrangements",
+          "Stargazing sessions",
+          "Morning tea in nature"
+        ],
         duration: "Overnight",
         image: campingImage,
         icon: Tent,
@@ -82,6 +106,12 @@ const experienceCategories = [
       {
         title: "Chokling Monastery Visit",
         description: "Located directly opposite the property - observe monastery life, rituals, and chants",
+        bulletPoints: [
+          "Guided monastery tour",
+          "Prayer wheel demonstrations",
+          "Monk interaction sessions",
+          "Buddhist art & architecture"
+        ],
         duration: "1-2 hours",
         image: choklingMonasteryImage,
         icon: Church,
@@ -89,6 +119,12 @@ const experienceCategories = [
       {
         title: "Nearby Monasteries & Spiritual Sites",
         description: "Explore Paplung Sherabling and other monasteries to understand Buddhist culture",
+        bulletPoints: [
+          "Multiple monastery visits",
+          "Cultural insights & history",
+          "Traditional ceremonies viewing",
+          "Sacred artifact exhibitions"
+        ],
         duration: "Half day",
         image: nearbyMonasteriesTourImage,
         icon: Flower,
@@ -96,6 +132,12 @@ const experienceCategories = [
       {
         title: "Local Market & Village Walks",
         description: "Walk through Tibetan Colony, Bir Chowgan, interact with artisans and local life",
+        bulletPoints: [
+          "Traditional handicraft shops",
+          "Local artisan interactions",
+          "Cultural exchange opportunities",
+          "Authentic Tibetan products"
+        ],
         duration: "2-3 hours",
         image: localMarketImage,
         icon: Users,
@@ -103,6 +145,12 @@ const experienceCategories = [
       {
         title: "Tea Garden & Factory Visit",
         description: "Explore local tea gardens and Bir Tea Factory, observe processing among plantations",
+        bulletPoints: [
+          "Tea plantation walkthrough",
+          "Processing methods explained",
+          "Tea tasting sessions",
+          "Fresh tea purchase options"
+        ],
         duration: "Half day",
         image: teaGardenImage,
         icon: Leaf,
@@ -117,6 +165,12 @@ const experienceCategories = [
       {
         title: "Rooftop Café Scenic Dining",
         description: "Eat and drink while enjoying mountain views and Chokling Monastery vistas",
+        bulletPoints: [
+          "Panoramic mountain views",
+          "Fresh local cuisine",
+          "Monastery vista seating",
+          "Sunrise & sunset dining"
+        ],
         duration: "All day",
         image: roofTopImage,
         icon: Coffee,
@@ -124,6 +178,12 @@ const experienceCategories = [
       {
         title: "Peaceful Quiet Environment",
         description: "Tranquil surroundings with less traffic, natural sounds, and clean mountain air",
+        bulletPoints: [
+          "No urban noise pollution",
+          "Natural bird sounds",
+          "Fresh mountain breeze",
+          "Stress-free atmosphere"
+        ],
         duration: "Always",
         image: peacefulImage,
         icon: Sunrise,
@@ -131,6 +191,12 @@ const experienceCategories = [
       {
         title: "Stargazing & Evening Atmosphere",
         description: "Clear mountain skies with low light pollution for relaxing evenings",
+        bulletPoints: [
+          "Telescope available",
+          "Constellation guidance",
+          "Minimal light pollution",
+          "Comfortable seating areas"
+        ],
         duration: "Evening",
         image: stargazingImage,
         icon: Star,
@@ -138,6 +204,12 @@ const experienceCategories = [
       {
         title: "Yoga & Meditation Workshops",
         description: "Spiritual retreat opportunities, meditation, and quiet time in monastery spaces",
+        bulletPoints: [
+          "Certified yoga instructors",
+          "Meditation guidance",
+          "Peaceful monastery setting",
+          "Group & private sessions"
+        ],
         duration: "1-3 hours",
         image: yogaImage,
         icon: Heart,
@@ -182,14 +254,14 @@ const EnhancedExperiencesSection = () => {
         {/* Enhanced Hero Section */}
         <div className="text-center mb-20">
           <div className="relative inline-block mb-8">
-            <h2 className="text-4xl md:text-6xl font-heading font-bold text-primary relative z-10">
+            <h2 className="text-4xl md:text-6xl font-baron font-bold text-primary relative z-10">
               Authentic Experiences
             </h2>
             <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-gold via-primary to-gold rounded-full"></div>
           </div>
           
           <div className="max-w-4xl mx-auto space-y-6">
-            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
+            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed font-futura body-text">
               Immerse yourself in carefully curated experiences that connect you with the soul of the Himalayas
             </p>
             <div className="flex justify-center">
@@ -209,7 +281,7 @@ const EnhancedExperiencesSection = () => {
                     <div className={`w-14 h-14 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center shadow-lg`}>
                       <CategoryIcon className="text-white" size={28} />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-primary">
+                    <h3 className="text-2xl md:text-3xl font-baron font-bold text-primary">
                       {category.category}
                     </h3>
                   </div>
@@ -225,7 +297,7 @@ const EnhancedExperiencesSection = () => {
                         className="bg-card rounded-xl overflow-hidden shadow-card hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-border/50"
                       >
                         {/* Image Section with Overlay */}
-                        <div className="relative overflow-hidden h-44">
+                        <div className="relative overflow-hidden h-32">
                           <img
                             src={exp.image}
                             alt={exp.title}
@@ -253,10 +325,10 @@ const EnhancedExperiencesSection = () => {
                         
                         {/* Content Section */}
                         <div className="p-5">
-                          <h4 className="text-lg font-heading font-semibold text-primary mb-2 line-clamp-2">
+                          <h4 className="text-lg font-baron font-semibold text-primary mb-2 line-clamp-2">
                             {exp.title}
                           </h4>
-                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 font-futura body-text">
                             {exp.description}
                           </p>
                           <div className="mt-4">

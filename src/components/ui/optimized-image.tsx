@@ -75,7 +75,7 @@ export const OptimizedImage = ({
       {/* Error fallback */}
       {hasError && (
         <div className="absolute inset-0 bg-muted flex items-center justify-center">
-          <p className="text-muted-foreground text-sm">Failed to load image</p>
+          <p className="text-muted-foreground text-sm font-futura body-text">Failed to load image</p>
         </div>
       )}
 

@@ -41,11 +41,11 @@ const DiningSection = () => {
     <section id="dining" className="py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+          <h2 className="text-4xl md:text-5xl font-baron font-bold text-primary mb-6">
             Dining & Cuisine
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
             Experience home-style Himachali cuisine at Chokling Art Café with stunning views of Chokling Monastery and the Himalayan mountains
           </p>
         </div>
@@ -53,15 +53,15 @@ const DiningSection = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Dining Story */}
           <div className="space-y-6">
-            <h3 className="text-3xl font-heading font-semibold text-primary">
+            <h3 className="text-3xl font-baron font-semibold text-primary">
                Chokling Art Café
             </h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed font-futura body-text">
               Our rooftop restaurant serves home-style Himachali food alongside popular Indian and 
               continental dishes. Guests frequently praise the authentic, home-cooked taste and the 
               café's scenic ambiance with breathtaking views of Chokling Monastery and the Himalayan foothills.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed font-futura body-text">
               Enjoy breakfast, tea & light bites on the terrace while soaking in the mountain views. 
               Our kitchen focuses on authentic Himalayan flavors prepared with care, offering excellent 
               value for money that guests consistently appreciate.
@@ -78,7 +78,7 @@ const DiningSection = () => {
             </div>
             
             <div className="bg-muted/50 p-6 rounded-lg">
-              <h4 className="font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+              <h4 className="font-baron font-semibold text-primary mb-4 flex items-center gap-2">
                 <MapPin size={20} className="text-gold" />
                 Dining Services
               </h4>
@@ -125,7 +125,7 @@ const DiningSection = () => {
                       <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
                         <Icon className="text-white" size={24} />
                       </div>
-                      <h4 className="text-xl font-heading font-semibold text-white">
+                      <h4 className="text-xl font-baron font-semibold text-white">
                         {menu.category}
                       </h4>
                     </div>
@@ -154,10 +154,10 @@ const DiningSection = () => {
             <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
               <Coffee className="text-gold" size={32} />
             </div>
-            <h4 className="font-heading font-semibold text-primary mb-2">
+            <h4 className="font-baron font-semibold text-primary mb-2">
               Himalayan Tea Service
             </h4>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-sm font-futura body-text">
               Local Himalayan tea and complimentary evening tea service for guests
             </p>
           </div>
@@ -166,10 +166,10 @@ const DiningSection = () => {
             <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
               <Clock className="text-gold" size={32} />
             </div>
-            <h4 className="font-heading font-semibold text-primary mb-2">
+            <h4 className="font-baron font-semibold text-primary mb-2">
               Flexible Dining
             </h4>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-sm font-futura body-text">
               Room service, packed lunches on request, and various breakfast options
             </p>
           </div>
@@ -178,10 +178,10 @@ const DiningSection = () => {
             <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
               <Phone className="text-gold" size={32} />
             </div>
-            <h4 className="font-heading font-semibold text-primary mb-2">
+            <h4 className="font-baron font-semibold text-primary mb-2">
               Local Connections
             </h4>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-sm font-futura body-text">
               Staff assistance with activity arrangements and local dining recommendations
             </p>
           </div>
@@ -192,7 +192,7 @@ const DiningSection = () => {
           <blockquote className="text-lg italic text-muted-foreground mb-4">
             "Guests frequently praise the authentic, home-cooked taste and the café's scenic ambiance"
           </blockquote>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground font-futura body-text">
             — Based on guest reviews across multiple platforms
           </p>
         </div>
