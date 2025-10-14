@@ -45,7 +45,7 @@ const DiningSection = () => {
             Dining & Cuisine
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-content">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
             Experience home-style Himachali cuisine at Chokling Art Café with stunning views of Chokling Monastery and the Himalayan mountains
           </p>
         </div>
@@ -56,12 +56,12 @@ const DiningSection = () => {
             <h3 className="text-3xl font-baron font-semibold text-primary">
                Chokling Art Café
             </h3>
-            <p className="text-muted-foreground leading-relaxed font-content">
+            <p className="text-muted-foreground leading-relaxed font-futura body-text">
               Our rooftop restaurant serves home-style Himachali food alongside popular Indian and 
               continental dishes. Guests frequently praise the authentic, home-cooked taste and the 
               café's scenic ambiance with breathtaking views of Chokling Monastery and the Himalayan foothills.
             </p>
-            <p className="text-muted-foreground leading-relaxed font-content">
+            <p className="text-muted-foreground leading-relaxed font-futura body-text">
               Enjoy breakfast, tea & light bites on the terrace while soaking in the mountain views. 
               Our kitchen focuses on authentic Himalayan flavors prepared with care, offering excellent 
               value for money that guests consistently appreciate.
@@ -151,6 +151,7 @@ const DiningSection = () => {
         {/* Special Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
+            <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
             <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
               <Coffee className="text-gold" size={32} />
             </div>

@@ -111,6 +111,7 @@ const rooms: Room[] = [
     categoryColor: "bg-slate-100 text-slate-800",
     featured: false
   },
+
   {
     id: 6,
     name: "Single Bed in a Triple Bed Dormitory",
@@ -317,6 +318,8 @@ const RoomsSection = () => {
         features: room.amenities.map((amenity: Amenity) => amenity.name),
         specifications: {
           "Room Type": room.category,
+
+
           "Occupancy": room.occupancy,
           "View": room.amenities.filter((a: Amenity) => a.name.includes("View")).map((a: Amenity) => a.name).join(", ") || "Mountain views"
         },
@@ -388,13 +391,13 @@ const RoomsSection = () => {
         <div className="text-center mb-16">
           <AnimatedText
             variant="slide"
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold bg-gradient-to-r from-primary via-amber-600 to-orange-600 bg-clip-text text-transparent mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold bg-gradient-to-r from-primary  bg-clip-text text-primary mb-6"
           >
             Rooms & Suites
           </AnimatedText>
           
           <motion.div 
-            className="w-24 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mb-6 rounded-full"
+            className="w-24 h-1 bg-gold mx-auto mb-6 rounded-full"
             initial={{ width: 0 }}
             animate={inView ? { width: 96 } : { width: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
@@ -417,15 +420,15 @@ const RoomsSection = () => {
             transition={{ duration: 0.6, delay: 0.8 }}
           >
             <div className="flex items-center gap-2">
-              <Bed size={16} className="text-amber-500" />
+              <Bed size={16} className="text-primary" />
               <span>7+ Room Types</span>
             </div>
             <div className="flex items-center gap-2">
-              <Eye size={16} className="text-amber-500" />
+              <Eye size={16} className="text-primary" />
               <span>Mountain & Monastery Views</span>
             </div>
             <div className="flex items-center gap-2">
-              <Crown size={16} className="text-amber-500" />
+              <Crown size={16} className="text-primary" />
               <span>Budget to Luxury Options</span>
             </div>
           </motion.div>
@@ -445,6 +448,7 @@ const RoomsSection = () => {
               variants={staggerItem}
               className={`group ${room.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}
             >
+              
               <AnimatedCard
                 hoverEffect="lift"
                 className={`bg-gradient-to-br ${room.gradient} backdrop-blur-sm border ${room.borderColor} rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full relative ${room.featured ? 'ring-2 ring-amber-300/50 transform scale-[1.02]' : ''}`}
@@ -462,7 +466,7 @@ const RoomsSection = () => {
                 {/* Featured Badge */}
                 {room.featured && (
                   <motion.div
-                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-bold rounded-full shadow-lg"
+                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full shadow-lg"
                     initial={{ scale: 0, rotate: -10 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
@@ -514,7 +518,7 @@ const RoomsSection = () => {
                         return (
                           <div
                             key={i}
-                            className="flex items-center gap-1.5 text-xs text-gray-700 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg px-2 py-1.5 border border-amber-100/60 hover:border-amber-200 transition-colors"
+                            className="flex items-center gap-1.5 text-xs text-black bg-white rounded-lg px-2 py-1.5 "
                           >
                             <IconComponent size={11} className="text-amber-600 flex-shrink-0" />
                             <span className="truncate font-medium">{amenity.name}</span>
@@ -538,7 +542,7 @@ const RoomsSection = () => {
                       // console.log('Know More clicked for:', room.name);
                       handleRoomClick(room);
                     }}
-                    className="relative z-10 w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-semibold py-2 px-3 rounded-md transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
+                    className="relative z-10 w-full bg-secondary  text-white text-xs font-semibold py-2 px-3 rounded-md transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
                   >
                     Know More
                   </button>

@@ -37,38 +37,41 @@ const AboutSection = () => {
 
           {/* Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2">
-              <div className="mb-4 text-primary flex items-center justify-center">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+              <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+              <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Mountain size={48} />
               </div>
-              <h3 className="text-xl font-heading font-semibold text-primary mb-3">
+              <h3 className="text-xl font-heading font-semibold text-black mb-3 relative z-10">
                 Mountain Views
               </h3>
-              <p className="text-muted-foreground font-content">
+              <p className="text-black font-content relative z-10">
                 Breathtaking monastery and mountain views from every room
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2">
-              <div className="mb-4 text-primary flex items-center justify-center">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+              <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+              <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Palette size={48} />
               </div>
-              <h3 className="text-xl font-heading font-semibold text-primary mb-3">
+              <h3 className="text-xl font-heading font-semibold text-black mb-3 relative z-10">
                 Cultural Heritage
               </h3>
-              <p className="text-muted-foreground font-content">
+              <p className="text-black font-content relative z-10">
                 Located opposite the historic Chokling Monastery for cultural immersion
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2">
-              <div className="mb-4 text-primary flex items-center justify-center">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+              <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+              <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Heart size={48} />
               </div>
-              <h3 className="text-xl font-heading font-semibold text-primary mb-3">
+              <h3 className="text-xl font-heading font-semibold text-black mb-3 relative z-10">
                 Peaceful Retreat
               </h3>
-              <p className="text-muted-foreground font-content">
+              <p className="text-black font-content relative z-10">
                 Perfect location for paragliding adventures and peaceful mountain retreats
               </p>
             </div>
