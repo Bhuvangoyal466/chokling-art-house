@@ -48,7 +48,7 @@ const EventsSection = () => {
             Events & Retreats
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-content">
             Join our curated programs designed for transformation, learning, and deep connection with Himalayan culture
           </p>
         </div>
@@ -80,7 +80,7 @@ const EventsSection = () => {
                       {event.participants}
                     </div>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed font-futura body-text">
+                  <p className="text-muted-foreground leading-relaxed font-content">
                     {event.description}
                   </p>
                   <div className="flex items-center gap-4 text-sm">

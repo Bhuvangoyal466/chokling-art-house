@@ -45,7 +45,7 @@ const DiningSection = () => {
             Dining & Cuisine
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-futura body-text">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-content">
             Experience home-style Himachali cuisine at Chokling Art Café with stunning views of Chokling Monastery and the Himalayan mountains
           </p>
         </div>
@@ -56,12 +56,12 @@ const DiningSection = () => {
             <h3 className="text-3xl font-baron font-semibold text-primary">
                Chokling Art Café
             </h3>
-            <p className="text-muted-foreground leading-relaxed font-futura body-text">
+            <p className="text-muted-foreground leading-relaxed font-content">
               Our rooftop restaurant serves home-style Himachali food alongside popular Indian and 
               continental dishes. Guests frequently praise the authentic, home-cooked taste and the 
               café's scenic ambiance with breathtaking views of Chokling Monastery and the Himalayan foothills.
             </p>
-            <p className="text-muted-foreground leading-relaxed font-futura body-text">
+            <p className="text-muted-foreground leading-relaxed font-content">
               Enjoy breakfast, tea & light bites on the terrace while soaking in the mountain views. 
               Our kitchen focuses on authentic Himalayan flavors prepared with care, offering excellent 
               value for money that guests consistently appreciate.

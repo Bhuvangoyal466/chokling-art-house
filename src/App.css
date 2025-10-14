@@ -1,7 +1,26 @@
-/* Lobster font for navbar logo */
+/* Baron Neue font for navbar logo */
 .lobster-regular {
-    font-family: "Lobster", sans-serif;
+    font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Additional Baron Neue classes */
+.baron-regular {
+    font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
     font-weight: 400;
+    font-style: normal;
+}
+
+.baron-bold {
+    font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.baron-black {
+    font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 900;
     font-style: normal;
 }
 #root {

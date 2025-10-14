@@ -572,7 +572,7 @@ const RoomsSection = () => {
             </div>
             <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-amber-400"></div>
           </div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto font-content">
             Explore our full collection of accommodation options including budget dormitories, 
             family rooms, meditation retreats, and exclusive heritage suites tailored to every traveler's needs.
           </p>

@@ -3,6 +3,64 @@ This file uses Tailwind CSS directives which are processed by PostCSS.
 The @tailwind and @apply directives are valid Tailwind CSS syntax.
 */
 
+/* Baron Neue Font Family */
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeue.woff2") format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeue.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeueItalic.woff2") format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeueItalic.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeueBold.woff2") format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeueBold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeueBoldItalic.woff2")
+            format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeueBoldItalic.woff") format("woff");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeueBlack.woff2") format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeueBlack.woff") format("woff");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baron Neue";
+    src: url("./assets/fonts/baron-neue/BaronNeueBlackItalic.woff2")
+            format("woff2"),
+        url("./assets/fonts/baron-neue/BaronNeueBlackItalic.woff")
+            format("woff");
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -125,21 +183,156 @@ All colors MUST be HSL.
         scroll-behavior: smooth;
     }
 
-    body {
-        @apply bg-background text-foreground font-body antialiased;
+    * {
+        font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+            "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+            "Segoe UI Symbol", "Noto Color Emoji";
     }
 
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Brand identity elements use Baron Neue */
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-        @apply font-heading;
+        font-family: "Baron Neue", ui-serif, Georgia, serif;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
+
+    /* Paragraph content uses Montserrat */
+    p {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.65;
+    }
+
+    /* Navigation and buttons use Baron Neue for brand consistency */
+    nav,
+    button,
+    .btn {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
     }
 }
 
 @layer utilities {
+    /* Baron Neue specific classes */
+    .font-baron {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .font-baron-light {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 300;
+    }
+
+    .font-baron-regular {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 400;
+    }
+
+    .font-baron-bold {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+    }
+
+    .font-baron-black {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 900;
+    }
+
+    /* Content font classes */
+    .font-content {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.65;
+    }
+
+    .font-montserrat {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .font-montserrat-medium {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+    }
+
+    .font-montserrat-semibold {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+    }
+
+    /* Legacy font class updates */
+    .font-futura {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+    }
+
+    .body-text {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.65;
+    }
+
+    /* Brand identity utilities (Baron Neue) */
+    .font-display {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+    }
+
+    .font-title {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    .font-brand {
+        font-family: "Baron Neue", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .font-caption {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+    }
+
+    /* Content-specific utilities (Montserrat) */
+    .font-paragraph {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.65;
+    }
+
+    .font-description {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .font-quote {
+        font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.6;
+        font-style: italic;
+    }
+
     .animate-fade-in {
         animation: fadeIn 0.6s ease-out forwards;
     }

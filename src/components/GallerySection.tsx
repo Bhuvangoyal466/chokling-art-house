@@ -586,7 +586,7 @@ const GallerySection = () => {
           <AnimatedText
             variant="fade"
             delay={0.3}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-lg text-muted-foreground max-w-2xl mx-auto font-content"
           >
             A glimpse into the beauty and serenity of Chokling Art House
           </AnimatedText>

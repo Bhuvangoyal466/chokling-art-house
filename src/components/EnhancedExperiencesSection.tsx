@@ -261,7 +261,7 @@ const EnhancedExperiencesSection = () => {
           </div>
           
           <div className="max-w-4xl mx-auto space-y-6">
-            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed font-futura body-text">
+            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed font-content">
               Immerse yourself in carefully curated experiences that connect you with the soul of the Himalayas
             </p>
             <div className="flex justify-center">
@@ -328,7 +328,7 @@ const EnhancedExperiencesSection = () => {
                           <h4 className="text-lg font-baron font-semibold text-primary mb-2 line-clamp-2">
                             {exp.title}
                           </h4>
-                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 font-futura body-text">
+                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 font-content">
                             {exp.description}
                           </p>
                           <div className="mt-4">

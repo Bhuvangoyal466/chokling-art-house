@@ -153,7 +153,7 @@ const HeroSection = () => {
           <AnimatedText
             variant="slide"
             delay={0.4}
-            className="text-xl md:text-2xl text-primary-foreground mb-8 "
+            className="text-xl md:text-2xl text-primary-foreground mb-8 font-content"
           >
             Experience Himalayan luxury at Chokling Art House
           </AnimatedText>

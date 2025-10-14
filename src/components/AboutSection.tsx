@@ -25,13 +25,13 @@ const AboutSection = () => {
           <p className="text-lg text-muted-foreground mb-12 leading-relaxed animate-slide-up">
             We offer a range of accommodation options from shared dormitories to luxury studios, all featuring stunning monastery and mountain views. Our location provides easy walking access to local markets, cafés, and the famous Bir landing site, making it ideal for solo travelers, couples, families, and groups seeking both adventure and tranquility in the Himalayas.
           </p> */}
-          <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up">
+          <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up font-content">
   Directly opposite the beautiful Chokling Monastery in Bir, our property is the perfect base for both adventure and peace. Experience Himalayan culture just a 3-minute walk from the world-famous Bir Billing paragliding site.
 </p>
-<p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up">
+<p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up font-content">
   Recognized as a nominee for "Hostel of the Year, 2024," we hold an excellent 4.4 rating from over 280 reviews. Guests consistently praise our spectacular monastery views, peaceful atmosphere, and warm, memorable hospitality.
 </p>
-<p className="text-lg text-muted-foreground mb-12 leading-relaxed animate-slide-up">
+<p className="text-lg text-muted-foreground mb-12 leading-relaxed animate-slide-up font-content">
   We offer a range of accommodations from shared dorms to luxury studios, all with stunning mountain views. Our prime location is within easy walking distance of local markets and cafés, making us ideal for all travelers.
 </p>
 
@@ -44,7 +44,7 @@ const AboutSection = () => {
               <h3 className="text-xl font-heading font-semibold text-primary mb-3">
                 Mountain Views
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground font-content">
                 Breathtaking monastery and mountain views from every room
               </p>
             </div>
@@ -56,7 +56,7 @@ const AboutSection = () => {
               <h3 className="text-xl font-heading font-semibold text-primary mb-3">
                 Cultural Heritage
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground font-content">
                 Located opposite the historic Chokling Monastery for cultural immersion
               </p>
             </div>
@@ -68,7 +68,7 @@ const AboutSection = () => {
               <h3 className="text-xl font-heading font-semibold text-primary mb-3">
                 Peaceful Retreat
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground font-content">
                 Perfect location for paragliding adventures and peaceful mountain retreats
               </p>
             </div>

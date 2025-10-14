@@ -107,8 +107,7 @@ const Navbar = () => {
               <h1 
                 className={`text-base sm:text-lg ipad-pro:text-lg md:text-xl xl:text-2xl ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
-                } hidden sm:block font-heading`}
-                style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
+                } hidden sm:block font-baron font-bold`}
               >
                 Chokling Art House
               </h1>
@@ -119,8 +118,7 @@ const Navbar = () => {
               <h1 
                 className={`text-xl ${
                   isScrolled ? "text-primary" : "text-primary-foreground"
-                } font-heading text-center whitespace-nowrap`}
-                style={{ fontFamily: '"Lobster", cursive', fontWeight: 400 }}
+                } font-baron font-bold text-center whitespace-nowrap`}
               >
                 Chokling Art House
               </h1>
