@@ -150,6 +150,14 @@ const OffersSection = () => {
                     </ul>
                   </div>
 
+                  {/* Book Now Button */}
+                  <Button 
+                    variant="default"
+                    className="w-full bg-secondary hover:bg-secondary/90 text-white"
+                    onClick={() => handleBookPackage(offer.title)}
+                  >
+                    Book Now
+                  </Button>
                   
                 </div>
               </div>

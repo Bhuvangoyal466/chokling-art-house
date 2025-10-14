@@ -84,7 +84,7 @@ interface DetailPopupProps {
 export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
   // State for contact popup
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
-  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader(onClose);
 
   // Prevent background scrolling when popup is open
   useEffect(() => {
@@ -134,8 +134,8 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
   // Handle opening booking engine
   const handleBookNowClick = () => {
-    onClose(); // Close popup first
-    handleBooking(); // Use the loader animation
+    console.log('Book Now clicked in DetailPopup'); // Debug log
+    handleBooking(); // Use the loader animation - popup will be closed after animation
   };
 
   // Handle closing contact popup

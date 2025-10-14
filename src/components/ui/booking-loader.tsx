@@ -11,7 +11,9 @@ export const BookingLoader = ({ isVisible, onComplete }: BookingLoaderProps) => 
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    console.log('BookingLoader useEffect triggered, isVisible:', isVisible);
     if (isVisible) {
+      console.log('BookingLoader is visible, starting progress');
       setProgress(0);
       
       // Simulate loading progress

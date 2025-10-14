@@ -451,8 +451,9 @@ const RoomsSection = () => {
               
               <AnimatedCard
                 hoverEffect="lift"
-                className={`bg-gradient-to-br ${room.gradient} backdrop-blur-sm border ${room.borderColor} rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full relative ${room.featured ? 'ring-2 ring-amber-300/50 transform scale-[1.02]' : ''}`}
+                className={`bg-gradient-to-br ${room.gradient} backdrop-blur-sm border ${room.borderColor} rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full relative ${room.featured ? 'ring-2 ring-secondary/50 transform scale-[1.02]' : ''}`}
               >
+                
                 {/* Category Badge */}
                 <motion.div
                   className={`absolute top-4 left-4 z-20 px-3 py-1 ${room.categoryColor} text-xs font-semibold rounded-full shadow-sm`}
@@ -466,7 +467,7 @@ const RoomsSection = () => {
                 {/* Featured Badge */}
                 {room.featured && (
                   <motion.div
-                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full shadow-lg"
+                    className="absolute top-4 right-4 z-20 px-3 py-1 bg-secondary text-white text-xs font-bold rounded-full shadow-lg"
                     initial={{ scale: 0, rotate: -10 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
@@ -493,7 +494,7 @@ const RoomsSection = () => {
                 <div className="p-4">
                   {/* Room Title */}
                   <div className="mb-3">
-                    <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-amber-600 transition-colors duration-300 line-clamp-2">
+                    <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-secondary transition-colors duration-300 line-clamp-2">
                       {room.name}
                     </h3>
                     
@@ -520,7 +521,7 @@ const RoomsSection = () => {
                             key={i}
                             className="flex items-center gap-1.5 text-xs text-black bg-white rounded-lg px-2 py-1.5 "
                           >
-                            <IconComponent size={11} className="text-amber-600 flex-shrink-0" />
+                            <IconComponent size={11} className="text-secondary flex-shrink-0" />
                             <span className="truncate font-medium">{amenity.name}</span>
                           </div>
                         );
@@ -552,7 +553,7 @@ const RoomsSection = () => {
                 <motion.div
                   className={`absolute inset-0 rounded-2xl border-2 ${
                     room.featured 
-                      ? 'border-amber-300/30 group-hover:border-amber-400/60' 
+                      ? 'border-secondary/30 group-hover:border-secondary/60' 
                       : 'border-transparent group-hover:border-gray-200'
                   } transition-all duration-500`}
                   initial={false}
@@ -570,11 +571,11 @@ const RoomsSection = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-amber-400"></div>
+            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-secondary"></div>
             <div className="text-3xl md:text-4xl font-heading font-bold text-primary bg-clip-text ">
               + Many More
             </div>
-            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-amber-400"></div>
+            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-secondary"></div>
           </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto font-content">
             Explore our full collection of accommodation options including budget dormitories, 

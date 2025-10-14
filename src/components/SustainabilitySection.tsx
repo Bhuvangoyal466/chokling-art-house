@@ -43,16 +43,17 @@ const SustainabilitySection = () => {
             return (
               <div
                 key={index}
-                className="bg-card p-8 rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 flex gap-6"
+                className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg flex gap-6 border border-black/30"
               >
-                <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Icon className="text-secondary" size={32} />
+                <div className="absolute inset-0 rounded-lg pointer-events-none opacity-15" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+                <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Icon className="text-black" size={48} />
                 </div>
-                <div>
-                  <h3 className="text-xl font-baron font-semibold text-primary mb-3">
+                <div className="flex flex-col justify-center relative z-10">
+                  <h3 className="text-xl font-heading font-semibold text-black mb-3">
                     {initiative.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed font-futura body-text">
+                  <p className="text-black font-content">
                     {initiative.description}
                   </p>
                 </div>

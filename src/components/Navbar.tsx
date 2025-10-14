@@ -34,7 +34,6 @@ const Navbar = () => {
     { id: "rooms", label: "Rooms", icon: BedDouble },
     { id: "dining", label: "Dining", icon: Utensils },
     { id: "experiences", label: "Experiences", icon: Sparkles },
-    { id: "events", label: "Events", icon: CalendarDays },
     { id: "gallery", label: "Gallery", icon: Images },
   ];
 

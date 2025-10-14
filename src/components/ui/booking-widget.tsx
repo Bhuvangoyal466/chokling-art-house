@@ -18,13 +18,13 @@ export const BookingWidget = ({
   title = "Book Your Stay", 
   description = "Complete your reservation using our secure booking system" 
 }: BookingWidgetProps) => {
-  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader(onClose);
   
   if (!isOpen) return null;
 
   const handleOpenFullBooking = () => {
-    onClose(); // Close widget first
-    handleBooking(); // Use the loader animation
+    console.log('Book Now clicked in BookingWidget'); // Debug log
+    handleBooking(); // Use the loader animation - widget will be closed after animation
   };
 
   return (

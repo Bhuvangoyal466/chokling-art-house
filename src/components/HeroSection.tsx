@@ -1,17 +1,15 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatedButton, AnimatedText } from "./ui/animated-components";
 import { ContactPopup } from "./ui/contact-popup";
 import { BookingLoader } from "./ui/booking-loader";
-import { useParallax, useSmoothScroll, useReducedMotion } from "@/hooks/useAnimations";
+import { useSmoothScroll, useReducedMotion } from "@/hooks/useAnimations";
 import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
-import { textReveal, floating, gradientShift } from "@/lib/animations";
 import heroImage from "@/assets/heroimg4.png";
 
 const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
@@ -23,21 +21,6 @@ const HeroSection = () => {
 
   // Initialize smooth scrolling
   useSmoothScroll();
-
-  // Mouse move effect for subtle parallax
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 20;
-      const y = (clientY / window.innerHeight - 0.5) * 20;
-      setMousePosition({ x, y });
-    };
-
-    if (!prefersReducedMotion) {
-      window.addEventListener("mousemove", handleMouseMove);
-      return () => window.removeEventListener("mousemove", handleMouseMove);
-    }
-  }, [prefersReducedMotion]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -57,12 +40,10 @@ const HeroSection = () => {
         className="absolute inset-0 will-change-transform"
         style={{ y: prefersReducedMotion ? 0 : yBg }}
       >
-        <motion.div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `url(${heroImage})`,
-            x: prefersReducedMotion ? 0 : mousePosition.x * 0.5,
-            y: prefersReducedMotion ? 0 : mousePosition.y * 0.5,
             filter: 'brightness(0.5)', // Adjust this value (0.0 to 1.0)
           }}
         />
@@ -70,28 +51,6 @@ const HeroSection = () => {
         
         {/* Light Dark Overlay for Text Readability */}
         <div className="absolute inset-0 bg-black/15" />
-        
-        {/* Simplified Decorative Elements - Reduced for performance */}
-        {!prefersReducedMotion && (
-          <>
-            <motion.div 
-              className="absolute top-20 left-10 w-4 h-4 bg-secondary/20 rounded-full blur-sm will-change-transform"
-              animate={{ y: [-10, 10, -10] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.div 
-              className="absolute top-40 right-20 w-6 h-6 bg-accent/15 rounded-full blur-sm will-change-transform"
-              animate={{ y: [10, -10, 10] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            />
-            <motion.div 
-              className="absolute bottom-40 left-20 w-3 h-3 bg-primary-foreground/20 rounded-full blur-sm"
-              variants={floating}
-              animate="animate"
-              transition={{ delay: 2 }}
-            />
-          </>
-        )}
       </motion.div>
 
       {/* Main Content */}

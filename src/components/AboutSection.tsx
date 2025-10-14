@@ -37,7 +37,7 @@ const AboutSection = () => {
 
           {/* Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
               <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
               <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Mountain size={48} />
@@ -50,7 +50,7 @@ const AboutSection = () => {
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
               <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
               <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Palette size={48} />
@@ -63,7 +63,7 @@ const AboutSection = () => {
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg">
+            <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
               <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
               <div className="mb-4 text-black flex items-center justify-center relative z-10">
                 <Heart size={48} />

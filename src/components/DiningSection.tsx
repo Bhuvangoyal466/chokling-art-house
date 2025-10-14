@@ -150,39 +150,41 @@ const DiningSection = () => {
 
         {/* Special Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
+          <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
             <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
-            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
-              <Coffee className="text-gold" size={32} />
+            <div className="mb-4 text-black flex items-center justify-center relative z-10">
+              <Coffee size={48} />
             </div>
-            <h4 className="font-baron font-semibold text-primary mb-2">
+            <h3 className="text-xl text-center font-heading font-semibold text-black mb-3 relative z-10">
               Himalayan Tea Service
-            </h4>
-            <p className="text-muted-foreground text-sm font-futura body-text">
+            </h3>
+            <p className="text-black text-center font-content relative z-10">
               Local Himalayan tea and complimentary evening tea service for guests
             </p>
           </div>
 
-          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
-            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
-              <Clock className="text-gold" size={32} />
+          <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
+            <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+            <div className="mb-4 text-black flex items-center justify-center relative z-10">
+              <Clock size={48} />
             </div>
-            <h4 className="font-baron font-semibold text-primary mb-2">
+            <h3 className="text-xl text-center font-heading font-semibold text-black mb-3 relative z-10">
               Flexible Dining
-            </h4>
-            <p className="text-muted-foreground text-sm font-futura body-text">
+            </h3>
+            <p className="text-black text-center font-content relative z-10">
               Room service, packed lunches on request, and various breakfast options
             </p>
           </div>
 
-          <div className="bg-card p-6 rounded-lg shadow-card text-center group hover:shadow-elegant transition-all duration-300">
-            <div className="mb-4 mx-auto w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
-              <Phone className="text-gold" size={32} />
+          <div className="p-6 bg-card rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 relative card-bg border border-black/30">
+            <div className="absolute inset-0 rounded-lg pointer-events-none opacity-20" style={{backgroundImage: 'url(/green.png)', backgroundSize: 'cover', backgroundPosition: 'center'}} />
+            <div className="mb-4 text-black flex items-center justify-center relative z-10">
+              <Phone size={48} />
             </div>
-            <h4 className="font-baron font-semibold text-primary mb-2">
+            <h3 className="text-xl text-center font-heading font-semibold text-black mb-3 relative z-10">
               Local Connections
-            </h4>
-            <p className="text-muted-foreground text-sm font-futura body-text">
+            </h3>
+            <p className="text-black text-center font-content relative z-10">
               Staff assistance with activity arrangements and local dining recommendations
             </p>
           </div>

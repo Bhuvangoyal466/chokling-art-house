@@ -19,7 +19,7 @@ export const ContactPopup = ({
   description = "Choose how you'd like to get in touch with us",
   showBookingEngine = true
 }: ContactPopupProps) => {
-  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader();
+  const { isLoading, handleBooking, onLoadingComplete } = useBookingWithLoader(onClose);
   
   if (!isOpen) return null;
 
@@ -35,8 +35,8 @@ export const ContactPopup = ({
   };
 
   const handleBookingEngine = () => {
-    onClose(); // Close popup first
-    handleBooking(); // Use the loader animation
+    console.log('Book Now clicked in ContactPopup'); // Debug log
+    handleBooking(); // Use the loader animation - popup will be closed after animation
   };
 
   return (
@@ -80,7 +80,7 @@ export const ContactPopup = ({
             {showBookingEngine && (
               <Button
                 onClick={handleBookingEngine}
-                className="flex-1 flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-sm sm:text-base py-2.5 sm:py-3 rounded-lg"
+                className="flex-1 flex items-center justify-center gap-2 sm:gap-3 bg-secondary hover:bg-secondary/90 text-white text-sm sm:text-base py-2.5 sm:py-3 rounded-lg"
                 size="default"
               >
                 <Calendar size={16} className="sm:w-5 sm:h-5" />
