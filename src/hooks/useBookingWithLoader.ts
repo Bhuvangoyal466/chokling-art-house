@@ -4,12 +4,12 @@ export const useBookingWithLoader = (closeCallback?: () => void) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleBooking = useCallback(() => {
-    console.log('handleBooking called, setting isLoading to true');
+    // console.log('handleBooking called, setting isLoading to true');
     setIsLoading(true);
   }, []);
 
   const onLoadingComplete = useCallback(() => {
-    console.log('onLoadingComplete called, opening booking engine');
+    // console.log('onLoadingComplete called, opening booking engine');
     setIsLoading(false);
     // Close any popup if callback provided
     if (closeCallback) {

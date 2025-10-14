@@ -35,7 +35,7 @@ export const ContactPopup = ({
   };
 
   const handleBookingEngine = () => {
-    console.log('Book Now clicked in ContactPopup'); // Debug log
+    // console.log('Book Now clicked in ContactPopup'); // Debug log
     handleBooking(); // Use the loader animation - popup will be closed after animation
   };
 

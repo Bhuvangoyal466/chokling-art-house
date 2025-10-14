@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { OptimizedImage } from "./optimized-image";
 
 interface AutoScrollCarouselProps {
   images: string[];
@@ -57,13 +56,12 @@ export const AutoScrollCarousel = ({
             ease: [0.25, 0.1, 0.25, 1]
           }}
         >
-          <OptimizedImage
+          <img
             src={images[currentIndex]}
             alt={`${alt} ${currentIndex + 1}`}
             className="w-full h-full object-cover"
-            width={800}
-            height={600}
-            quality="auto:good"
+            loading="eager"
+            decoding="sync"
             onLoad={() => setImageLoaded(true)}
           />
         </motion.div>

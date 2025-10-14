@@ -23,7 +23,7 @@ export const BookingWidget = ({
   if (!isOpen) return null;
 
   const handleOpenFullBooking = () => {
-    console.log('Book Now clicked in BookingWidget'); // Debug log
+    // console.log('Book Now clicked in BookingWidget'); // Debug log
     handleBooking(); // Use the loader animation - widget will be closed after animation
   };
 

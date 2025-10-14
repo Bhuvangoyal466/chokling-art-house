@@ -1,6 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { useInView } from "react-intersection-observer";
-import { optimizeCloudinaryUrl, createLazyImage } from "@/utils/imageOptimization";
 import { cn } from "@/lib/utils";
 
 interface OptimizedImageProps {
@@ -9,8 +7,6 @@ interface OptimizedImageProps {
   className?: string;
   width?: number;
   height?: number;
-  quality?: 'auto' | 'auto:good' | 'auto:best' | 'auto:low';
-  format?: 'auto' | 'webp' | 'avif';
   priority?: boolean;
   onLoad?: () => void;
   onError?: () => void;
@@ -22,32 +18,27 @@ export const OptimizedImage = ({
   className,
   width,
   height,
-  quality = 'auto:good',
-  format = 'auto',
   priority = false,
   onLoad,
   onError,
 }: OptimizedImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const [imageSrc, setImageSrc] = useState<string>("");
-  
-  const { ref, inView } = useInView({
-    threshold: 0.1,
-    triggerOnce: true,
-    skip: priority, // Skip intersection observer for priority images
-  });
-
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    if (priority || inView) {
-      const optimizedUrl = src.includes('cloudinary.com') 
-        ? optimizeCloudinaryUrl(src, { width, height, quality, format })
-        : src;
-      setImageSrc(optimizedUrl);
-    }
-  }, [inView, priority, src, width, height, quality, format]);
+    // Preload the image for faster loading
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      setIsLoaded(true);
+      onLoad?.();
+    };
+    img.onerror = () => {
+      setHasError(true);
+      onError?.();
+    };
+  }, [src, onLoad, onError]);
 
   const handleLoad = () => {
     setIsLoaded(true);
@@ -59,19 +50,8 @@ export const OptimizedImage = ({
     onError?.();
   };
 
-  const imageProps = src.includes('cloudinary.com') 
-    ? createLazyImage(src, alt, className, { width, height, quality, format })
-    : { src, alt, className, loading: 'lazy' as const, decoding: 'async' as const };
-
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)}>
-      {/* Loading placeholder */}
-      {!isLoaded && !hasError && (
-        <div className="absolute inset-0 bg-muted animate-pulse flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        </div>
-      )}
-      
+    <div className={cn("relative overflow-hidden", className)}>      
       {/* Error fallback */}
       {hasError && (
         <div className="absolute inset-0 bg-muted flex items-center justify-center">
@@ -79,24 +59,26 @@ export const OptimizedImage = ({
         </div>
       )}
 
-      {/* Actual image */}
-      {imageSrc && (
-        <img
-          ref={imgRef}
-          {...imageProps}
-          src={imageSrc}
-          onLoad={handleLoad}
-          onError={handleError}
-          className={cn(
-            "transition-opacity duration-300",
-            isLoaded ? "opacity-100" : "opacity-0",
-            className
-          )}
-          style={{
-            willChange: isLoaded ? 'auto' : 'opacity',
-          }}
-        />
-      )}
+      {/* Actual image - always render immediately */}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        onLoad={handleLoad}
+        onError={handleError}
+        className={cn(
+          "transition-opacity duration-200",
+          isLoaded ? "opacity-100" : "opacity-75",
+          className
+        )}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        style={{
+          willChange: 'auto',
+        }}
+      />
     </div>
   );
 };
@@ -121,7 +103,6 @@ export const GalleryImage = ({
       className={cn(
         "relative overflow-hidden cursor-pointer group rounded-lg",
         "hover:shadow-xl transition-all duration-300",
-        "will-change-transform", // GPU acceleration
         className
       )}
       onClick={onClick}
@@ -138,7 +119,7 @@ export const GalleryImage = ({
         alt={alt}
         width={600}
         height={400}
-        quality="auto:good"
+        priority={true}
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
       />
       

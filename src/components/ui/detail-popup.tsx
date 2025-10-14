@@ -134,7 +134,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
 
   // Handle opening booking engine
   const handleBookNowClick = () => {
-    console.log('Book Now clicked in DetailPopup'); // Debug log
+    // console.log('Book Now clicked in DetailPopup'); // Debug log
     handleBooking(); // Use the loader animation - popup will be closed after animation
   };
 

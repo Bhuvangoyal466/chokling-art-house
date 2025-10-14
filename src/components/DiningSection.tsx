@@ -1,6 +1,6 @@
 import { Coffee, UtensilsCrossed, Leaf, Wine, Cake, Sprout, MapPin, Clock, Phone } from "lucide-react";
 import { AutoScrollCarousel } from "./ui/auto-scroll-carousel";
-import { optimizeCloudinaryUrl } from "@/utils/imageOptimization";
+
 
 const menuHighlights = [
   {
@@ -8,12 +8,12 @@ const menuHighlights = [
     icon: Coffee,
     dishes: ["Himalayan Tea & High Tea Service", "Home-style Himachali Dishes", "Indian & Continental Breakfast", "Authentic Himalayan Flavors"],
     images: [
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9624_to8ylg.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262917/_DSC9598_osonsl.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9601_igrp1l.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262914/_DSC9568_bbtxeh.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262913/_DSC9562_gcjjcl.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760262895/_DSC9558_xscdeq.jpg", { width: 800, quality: 'auto:good' }),
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9624_to8ylg.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262917/_DSC9598_osonsl.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9601_igrp1l.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262914/_DSC9568_bbtxeh.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262913/_DSC9562_gcjjcl.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760262895/_DSC9558_xscdeq.jpg"
     ]
   },
   {
@@ -21,11 +21,11 @@ const menuHighlights = [
     icon: UtensilsCrossed,
     dishes: ["Views of Chokling Monastery", "Mountain Views Dining", "Open-air Terrace Experience", "Room Service Available"],
     images: [
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8428_j5s4ns.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8430_ydekrb.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760263544/_DSC8432_ld6cb4.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760263545/_DSC8427_oybdbl.jpg", { width: 800, quality: 'auto:good' }),
-      optimizeCloudinaryUrl("https://res.cloudinary.com/divjsroxw/image/upload/v1760263546/_DSC8433_m9dqnp.jpg", { width: 800, quality: 'auto:good' }),
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8428_j5s4ns.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8430_ydekrb.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263544/_DSC8432_ld6cb4.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263545/_DSC8427_oybdbl.jpg",
+      "https://res.cloudinary.com/divjsroxw/image/upload/v1760263546/_DSC8433_m9dqnp.jpg"
     ] // Multiple images for carousel
   },
   {
