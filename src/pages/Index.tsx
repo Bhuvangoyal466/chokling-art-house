@@ -12,10 +12,10 @@ import AboutSection from "@/components/AboutSection";
 const HighlightsSection = lazy(() => import("@/components/HighlightsSection"));
 const RoomsSection = lazy(() => import("@/components/RoomsSection"));
 const DiningSection = lazy(() => import("@/components/DiningSection"));
-const EnhancedExperiencesSection = lazy(() => import("@/components/EnhancedExperiencesSection"));
 const SustainabilitySection = lazy(() => import("@/components/SustainabilitySection"));
 const GallerySection = lazy(() => import("@/components/GallerySection"));
 const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
+const BlogsSection = lazy(() => import("@/components/BlogsSection"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -58,10 +58,6 @@ const Index = () => {
       </Suspense>
       
       <Suspense fallback={<LoadingSpinner />}>
-        <EnhancedExperiencesSection />
-      </Suspense>
-      
-      <Suspense fallback={<LoadingSpinner />}>
         <SustainabilitySection />
       </Suspense>
       
@@ -71,6 +67,10 @@ const Index = () => {
       
       <Suspense fallback={<LoadingSpinner />}>
         <TestimonialsSection />
+      </Suspense>
+      
+      <Suspense fallback={<LoadingSpinner />}>
+        <BlogsSection />
       </Suspense>
       
       <Suspense fallback={<LoadingSpinner />}>

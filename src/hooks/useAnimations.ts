@@ -146,3 +146,10 @@ export const useReducedMotion = () => {
 
   return prefersReducedMotion;
 };
+
+// Hook for scroll to top functionality
+export const useScrollToTop = (dependency?: string | number | boolean) => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [dependency]);
+};
