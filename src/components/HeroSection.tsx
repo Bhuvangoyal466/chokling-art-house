@@ -63,25 +63,10 @@ const HeroSection = () => {
             backgroundImage: `url(${heroImage})`,
             x: prefersReducedMotion ? 0 : mousePosition.x * 0.5,
             y: prefersReducedMotion ? 0 : mousePosition.y * 0.5,
-            filter: 'brightness(1.0)', // Adjust this value (0.0 to 1.0)
+            filter: 'brightness(0.5)', // Adjust this value (0.0 to 1.0)
           }}
         />
         
-        {/* Dynamic Gradient Overlay */}
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-br from-black/30 via-primary/60 to-secondary/40"
-          animate={prefersReducedMotion ? {} : {
-            backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-          }}
-          transition={prefersReducedMotion ? {} : {
-            duration: 8,
-            ease: "linear",
-            repeat: Infinity,
-          }}
-          style={{ 
-            backgroundSize: "200% 200%"
-          }}
-        />
         
         {/* Light Dark Overlay for Text Readability */}
         <div className="absolute inset-0 bg-black/15" />
@@ -120,11 +105,12 @@ const HeroSection = () => {
             <AnimatedText
               variant="reveal"
               split={!prefersReducedMotion}
-              className="hero-title font-heading font-bold text-primary-foreground mb-6 leading-tight text-center"
+              className="hero-title  text-primary-foreground mb-6 leading-tight text-center font-baron font-bold"
               style={{ 
-                fontSize: 'clamp(1.5rem, 8vw, 4.5rem)',
+                fontSize: 'clamp(1.5rem, 8vw, 3.5rem)',
                 whiteSpace: 'nowrap',
                 wordBreak: 'keep-all',
+                
                 overflowWrap: 'normal',
                 hyphens: 'none',
                 display: 'inline-block',
