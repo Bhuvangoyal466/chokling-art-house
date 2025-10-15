@@ -9,6 +9,7 @@ import { initializeImagePreloading } from "@/utils/imagePreloader";
 import Index from "./pages/Index";
 import Blogs from "./pages/Blogs";
 import NotFound from "./pages/NotFound";
+import ScrollRestoration from "./components/ScrollRestoration";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ScrollRestoration />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/blogs" element={<Blogs />} />

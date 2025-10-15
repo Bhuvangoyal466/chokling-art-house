@@ -150,6 +150,17 @@ export const useReducedMotion = () => {
 // Hook for scroll to top functionality
 export const useScrollToTop = (dependency?: string | number | boolean) => {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // First, immediately scroll to top without smooth behavior
+    window.scrollTo(0, 0);
+    
+    // Then use a small delay for smooth scroll as enhancement
+    const smoothScrollToTop = () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    
+    // Use setTimeout to ensure smooth scroll happens after content is rendered
+    const timeoutId = setTimeout(smoothScrollToTop, 150);
+    
+    return () => clearTimeout(timeoutId);
   }, [dependency]);
 };

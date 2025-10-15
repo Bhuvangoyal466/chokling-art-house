@@ -181,6 +181,8 @@ All colors MUST be HSL.
 
     html {
         scroll-behavior: smooth;
+        /* Prevent scroll restoration by browser */
+        overscroll-behavior: none;
     }
 
     * {

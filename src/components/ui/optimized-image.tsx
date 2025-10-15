@@ -70,7 +70,7 @@ export const OptimizedImage = ({
         onError={handleError}
         className={cn(
           "transition-opacity duration-200",
-          isLoaded ? "opacity-100" : "opacity-75",
+          hasError ? "opacity-0" : "opacity-100",
           className
         )}
         loading={priority ? "eager" : "lazy"}

@@ -10,7 +10,7 @@ import { SEOHead } from "@/components/SEOHead";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useAnimations";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useLayoutEffect } from "react";
 
 const Blogs = () => {
   const { id } = useParams();
@@ -19,6 +19,21 @@ const Blogs = () => {
 
   // Scroll to top when component mounts or id changes
   useScrollToTop(id);
+
+  // Additional scroll to top effect with immediate execution
+  useLayoutEffect(() => {
+    // Use layoutEffect for synchronous scroll before paint
+    window.scrollTo(0, 0);
+  }, [id]);
+
+  useEffect(() => {
+    // Additional async scroll for safety
+    const timeoutId = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 50);
+
+    return () => clearTimeout(timeoutId);
+  }, [id]);
 
   // Get unique categories for filtering
   const categories = ["All", ...Array.from(new Set(blogPostsData.map(blog => blog.category)))].sort();
@@ -78,16 +93,16 @@ const Blogs = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
             <div className="absolute bottom-8 left-0 right-0 container mx-auto px-4">
-              <Link to="/blogs" className="inline-flex items-center text-white/80 hover:text-white mb-4 transition-colors">
+              <Link to="/blogs" className="inline-flex items-center text-white/80 hover:text-white mb-8 transition-colors">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Stories
               </Link>
-              <Badge variant="secondary" className="mb-4 bg-white/90 text-gray-800">
-                {blog.category}
-              </Badge>
-              <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
                 {blog.title}
               </h1>
+              <Badge variant="secondary" className="bg-white/90 text-gray-800">
+                {blog.category}
+              </Badge>
             </div>
           </div>
 
