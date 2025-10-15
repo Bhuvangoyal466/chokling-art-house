@@ -11,8 +11,8 @@ export const preloadCriticalImages = (urls: string[]) => {
 
 // Critical images that should be preloaded
 export const CRITICAL_IMAGES = [
-  '/logowhite.png',
-  '/heroimg4.png',
+  '/assets/logowhite.png',
+  '/assets/heroimg4.png',
   // Add more critical images here as needed
 ];
 
