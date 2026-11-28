@@ -1,3 +1,9 @@
+import sixBedDorm from "@/assets/6bedmixed.png";
+import tripleDorm from "@/assets/triplesharedmixed.png";
+import luxurySuite from "@/assets/suitemountain.png";
+import twinBalcony from "@/assets/twinbedbalcony.png";
+import doubleRoom from "@/assets/deluxeking.png";
+import apartment from "@/assets/deluxekitchen.png";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { 
@@ -35,57 +41,6 @@ interface Room {
   featured: boolean;
 }
 
-// Direct Cloudinary URLs for faster loading
-const sixbed1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg';
-const sixbed2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg';
-const sixbed3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg';
-const sixbed4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg';
-const sixbed5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9256_hhwxmi.jpg';
-const sixbed6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9252_im9f7j.jpg';
-const sixbed7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9258_vazzye.jpg';
-const sixbed8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9245_wvorxj.jpg';
-const sixbed9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9249_crbzg4.jpg';
-const sixbed10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9246_lt7zi2.jpg';
-
-const tripleshared2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176400/_DSC9301_dbakgn.jpg';
-const tripleshared3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9297_cdvwt8.jpg';
-const tripleshared4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9296_hz1g93.jpg';
-const tripleshared5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9295_lhr1ze.jpg';
-const tripleshared6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9294_zcupyz.jpg';
-const tripleshared7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176407/_DSC9299_t3samd.jpg';
-const tripleshared8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176411/_DSC9302_tkgcrd.jpg';
-const tripleshared9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176412/_DSC9307_ee6qzl.jpg';
-const tripleshared10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176413/_DSC9303_x8t5db.jpg';
-
-const luxurySuite1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/04_tsslst.jpg';
-const luxurySuite2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/03_s2o0dj.jpg';
-const luxurySuite3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/06_liygka.jpg';
-const luxurySuite4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/01_loroko.jpg';
-const luxurySuite5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/05_mmtufn.jpg';
-const luxurySuite6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257078/08_svphjz.jpg';
-const luxurySuite7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/02_yfbppq.jpg';
-const luxurySuite8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/10_scvvgq.jpg';
-const luxurySuite9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/07_slyboo.jpg';
-const luxurySuite10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257088/13_h16sbn.jpg';
-const luxurySuite11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/12_sihwmt.jpg';
-const luxurySuite12 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/09_uxzq58.jpg';
-const luxurySuite13 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257082/11_vsjygf.jpg';
-const luxurySuite14 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257093/15_h1hemb.jpg';
-
-const twinroombalcony1 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257207/_DSC9328_ugdfip.jpg';
-const twinroombalcony2 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9330_gsuhcl.jpg';
-const twinroombalcony3 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9332_grd2p5.jpg';
-const twinroombalcony4 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9344_gaioox.jpg';
-const twinroombalcony5 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9338_yv98nf.jpg';
-const twinroombalcony6 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9350_cbodms.jpg';
-const twinroombalcony7 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9346_pag5ow.jpg';
-const twinroombalcony8 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9354_logi3p.jpg';
-const twinroombalcony9 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9360_gkdtxt.jpg';
-const twinroombalcony10 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9357_lziygw.jpg';
-const twinroombalcony11 = 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257211/_DSC9362_c1tfip.jpg';
-
-
-
 const rooms: Room[] = [
   {
     id: 5,
@@ -102,8 +57,8 @@ const rooms: Room[] = [
       { name: "Drinking Water", icon: Droplets },
       { name: "Wi-Fi", icon: Wifi }
     ],
-    image: '/6bedmixed.png',
-    images: [sixbed1, sixbed2, sixbed3, sixbed4, sixbed5, sixbed6, sixbed7, sixbed8, sixbed9, sixbed10],
+    image: sixBedDorm,
+    images: [sixBedDorm],
     size: "Shared Dorm",
     occupancy: "1 Adult",
     gradient: "from-slate-50 to-slate-100",
@@ -125,8 +80,8 @@ const rooms: Room[] = [
       { name: "Drinking Water", icon: Droplets },
       { name: "Wi-Fi", icon: Wifi }
     ],
-    image: tripleshared2,
-    images: [tripleshared2, tripleshared3, tripleshared4, tripleshared5, tripleshared6, tripleshared7, tripleshared8, tripleshared9, tripleshared10],
+    image: tripleDorm,
+    images: [tripleDorm],
     size: "Shared Dorm",
     occupancy: "1 Adult",
     gradient: "from-slate-50 to-slate-100",
@@ -149,23 +104,8 @@ const rooms: Room[] = [
         { name: "Wi-Fi", icon: Wifi },
         { name: "Television", icon: Tv }
       ],
-      image: luxurySuite1,
-      images: [
-        luxurySuite1,
-        luxurySuite2,
-        luxurySuite3,
-        luxurySuite4,
-        luxurySuite5,
-        luxurySuite6,
-        luxurySuite7,
-        luxurySuite8,
-        luxurySuite9,
-        luxurySuite10,
-        luxurySuite11,
-        luxurySuite12,
-        luxurySuite13,
-        luxurySuite14
-      ],
+      image: luxurySuite,
+      images: [luxurySuite],
       size: "Luxury Suite",
       occupancy: "2 Adults",
       gradient: "from-slate-50 to-slate-100",
@@ -189,20 +129,8 @@ const rooms: Room[] = [
         { name: "Drinking Water", icon: Droplets },
         { name: "Wi-Fi", icon: Wifi }
       ],
-      image: '/twinbedbalcony.png',
-      images: [
-        twinroombalcony1,
-        twinroombalcony2,
-        twinroombalcony3,
-        twinroombalcony4,
-        twinroombalcony5,
-        twinroombalcony6,
-        twinroombalcony7,
-        twinroombalcony8,
-        twinroombalcony9,
-        twinroombalcony10,
-        twinroombalcony11
-      ],
+      image: twinBalcony,
+      images: [twinBalcony],
       size: "Private Room",
       occupancy: "2 Adults",
       gradient: "from-slate-50 to-slate-100",
@@ -224,16 +152,8 @@ const rooms: Room[] = [
         { name: "Drinking Water", icon: Droplets },
         { name: "Wi-Fi", icon: Wifi }
       ],
-      image: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760362107/_DSC8693_mfasbz.jpg',
-      images: [
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362107/_DSC8693_mfasbz.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362107/_DSC8683_pyosrb.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362107/_DSC8682_sblox5.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362107/_DSC8684_o5iwkw.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362110/_DSC8703_audlqn.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362108/_DSC8689_zc7ltj.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760362109/_DSC8700_m6xcng.jpg'
-      ],
+      image: doubleRoom,
+      images: [doubleRoom],
       size: "Private Room",
       occupancy: "2 Adults",
       gradient: "from-slate-50 to-slate-100",
@@ -257,16 +177,8 @@ const rooms: Room[] = [
         { name: "Drinking Water", icon: Droplets },
         { name: "Wi-Fi", icon: Wifi }
       ],
-      image: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/04_hotm7b.jpg',
-      images: [
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/04_hotm7b.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/07_cptrtp.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369075/01_ag5o1f.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369077/08_eyis7f.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369076/06_rzttgg.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369078/09_hetdtx.jpg',
-        'https://res.cloudinary.com/divjsroxw/image/upload/v1760369079/10_aqv4fi.jpg'
-      ],
+      image: apartment,
+      images: [apartment],
       size: "Apartment",
       occupancy: "4 Adults",
       gradient: "from-slate-50 to-slate-100",

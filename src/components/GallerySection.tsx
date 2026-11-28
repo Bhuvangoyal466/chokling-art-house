@@ -1,3 +1,9 @@
+import sixBedDorm from "@/assets/6bedmixed.png";
+import tripleDorm from "@/assets/triplesharedmixed.png";
+import luxurySuite from "@/assets/suitemountain.png";
+import twinBalcony from "@/assets/twinbedbalcony.png";
+import doubleRoom from "@/assets/deluxeking.png";
+import apartment from "@/assets/deluxekitchen.png";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Play } from "lucide-react";
@@ -75,278 +81,13 @@ const galleryImages = [
     isVideo: false
   },
 
-  // Six-Bed Dormitory - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg',
-    alt: "Six-Bed Dormitory Room View 1",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg',
-    alt: "Six-Bed Dormitory Room View 2",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg',
-    alt: "Six-Bed Dormitory Room View 3",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9241_tbbc6e.jpg',
-    alt: "Six-Bed Dormitory Room View 4",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9256_hhwxmi.jpg',
-    alt: "Six-Bed Dormitory Room View 5",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9252_im9f7j.jpg',
-    alt: "Six-Bed Dormitory Room View 6",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9258_vazzye.jpg',
-    alt: "Six-Bed Dormitory Room View 7",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9245_wvorxj.jpg',
-    alt: "Six-Bed Dormitory Room View 8",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256995/_DSC9249_crbzg4.jpg',
-    alt: "Six-Bed Dormitory Room View 9",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760256996/_DSC9246_lt7zi2.jpg',
-    alt: "Six-Bed Dormitory Room View 10",
-    category: "Rooms",
-    isVideo: false
-  },
+  { src: sixBedDorm, alt: "Six-bed shared dormitory", category: "Rooms", isVideo: false },
+  { src: tripleDorm, alt: "Triple shared dormitory", category: "Rooms", isVideo: false },
+  { src: luxurySuite, alt: "Luxury suite", category: "Rooms", isVideo: false },
+  { src: twinBalcony, alt: "Twin room with balcony", category: "Rooms", isVideo: false },
+  { src: doubleRoom, alt: "Double room", category: "Rooms", isVideo: false },
+  { src: apartment, alt: "Apartment with kitchenette", category: "Rooms", isVideo: false },
 
-  // Triple Shared Rooms - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176400/_DSC9301_dbakgn.jpg',
-    alt: "Triple Shared Room Interior 1",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9297_cdvwt8.jpg',
-    alt: "Triple Shared Room Interior 2",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176402/_DSC9296_hz1g93.jpg',
-    alt: "Triple Shared Room Interior 3",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9295_lhr1ze.jpg',
-    alt: "Triple Shared Room Interior 4",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176403/_DSC9294_zcupyz.jpg',
-    alt: "Triple Shared Room Interior 5",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176407/_DSC9299_t3samd.jpg',
-    alt: "Triple Shared Room Interior 6",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176411/_DSC9302_tkgcrd.jpg',
-    alt: "Triple Shared Room Interior 7",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176412/_DSC9307_ee6qzl.jpg',
-    alt: "Triple Shared Room Interior 8",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760176413/_DSC9303_x8t5db.jpg',
-    alt: "Triple Shared Room Interior 9",
-    category: "Rooms",
-    isVideo: false
-  },
-
-  // Luxury Suite Rooms - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/04_tsslst.jpg',
-    alt: "Luxury Suite Premium Room 1",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/03_s2o0dj.jpg',
-    alt: "Luxury Suite Premium Room 2",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/06_liygka.jpg',
-    alt: "Luxury Suite Premium Room 3",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/01_loroko.jpg',
-    alt: "Luxury Suite Premium Room 4",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257070/05_mmtufn.jpg',
-    alt: "Luxury Suite Premium Room 5",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257078/08_svphjz.jpg',
-    alt: "Luxury Suite Premium Room 6",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257071/02_yfbppq.jpg',
-    alt: "Luxury Suite Premium Room 7",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/10_scvvgq.jpg',
-    alt: "Luxury Suite Premium Room 8",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/07_slyboo.jpg',
-    alt: "Luxury Suite Premium Room 9",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257088/13_h16sbn.jpg',
-    alt: "Luxury Suite Premium Room 10",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257084/12_sihwmt.jpg',
-    alt: "Luxury Suite Premium Room 11",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257083/09_uxzq58.jpg',
-    alt: "Luxury Suite Premium Room 12",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257082/11_vsjygf.jpg',
-    alt: "Luxury Suite Premium Room 13",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257093/15_h1hemb.jpg',
-    alt: "Luxury Suite Premium Room 14",
-    category: "Rooms",
-    isVideo: false
-  },
-
-  // Twin Room with Balcony - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257207/_DSC9328_ugdfip.jpg',
-    alt: "Twin Room with Balcony - Monastery View 1",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9330_gsuhcl.jpg',
-    alt: "Twin Room with Balcony - Monastery View 2",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9332_grd2p5.jpg',
-    alt: "Twin Room with Balcony - Monastery View 3",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257208/_DSC9344_gaioox.jpg',
-    alt: "Twin Room with Balcony - Monastery View 4",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9338_yv98nf.jpg',
-    alt: "Twin Room with Balcony - Monastery View 5",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9350_cbodms.jpg',
-    alt: "Twin Room with Balcony - Monastery View 6",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9346_pag5ow.jpg',
-    alt: "Twin Room with Balcony - Monastery View 7",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257209/_DSC9354_logi3p.jpg',
-    alt: "Twin Room with Balcony - Monastery View 8",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9360_gkdtxt.jpg',
-    alt: "Twin Room with Balcony - Monastery View 9",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257210/_DSC9357_lziygw.jpg',
-    alt: "Twin Room with Balcony - Monastery View 10",
-    category: "Rooms",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760257211/_DSC9362_c1tfip.jpg',
-    alt: "Twin Room with Balcony - Monastery View 11",
-    category: "Rooms",
-    isVideo: false
-  },
-  
   // Restaurant & Dining - Local Asset Images
   { 
     src: restaurantImg, 
@@ -361,44 +102,6 @@ const galleryImages = [
     isVideo: false
   },
 
-  // Chokling Art Cafe - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9624_to8ylg.jpg',
-    alt: "Chokling Art Café - Himalayan Tea Service",
-    category: "Dining",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262917/_DSC9598_osonsl.jpg',
-    alt: "Chokling Art Café - Home-style Dining",
-    category: "Dining",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262915/_DSC9601_igrp1l.jpg',
-    alt: "Chokling Art Café - Breakfast Setup",
-    category: "Dining",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262914/_DSC9568_bbtxeh.jpg',
-    alt: "Chokling Art Café - Authentic Flavors",
-    category: "Dining",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262913/_DSC9562_gcjjcl.jpg',
-    alt: "Chokling Art Café - Continental Menu",
-    category: "Dining",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760262895/_DSC9558_xscdeq.jpg',
-    alt: "Chokling Art Café - Cozy Atmosphere",
-    category: "Dining",
-    isVideo: false
-  },
-  
   // Rooftop & Outdoor Areas - Local Asset Images
   { 
     src: rooftopImg, 
@@ -413,38 +116,6 @@ const galleryImages = [
     isVideo: false
   },
 
-  // Rooftop Restaurant - Cloudinary Images
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8428_j5s4ns.jpg',
-    alt: "Rooftop Restaurant - Monastery Views",
-    category: "Rooftop",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760263543/_DSC8430_ydekrb.jpg',
-    alt: "Rooftop Restaurant - Mountain Vista Dining",
-    category: "Rooftop",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760263544/_DSC8432_ld6cb4.jpg',
-    alt: "Rooftop Restaurant - Open-air Terrace",
-    category: "Rooftop",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760263545/_DSC8427_oybdbl.jpg',
-    alt: "Rooftop Restaurant - Scenic Dining",
-    category: "Rooftop",
-    isVideo: false
-  },
-  {
-    src: 'https://res.cloudinary.com/divjsroxw/image/upload/v1760263546/_DSC8433_m9dqnp.jpg',
-    alt: "Rooftop Restaurant - Panoramic Views",
-    category: "Rooftop",
-    isVideo: false
-  },
-  
   // Monastery & Spiritual
   { 
     src: monasteryImg, 

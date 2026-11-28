@@ -1,3 +1,6 @@
+import panorama from "@/assets/gallery/hero-himalaya.jpg";
+import mountainView from "@/assets/gallery/heroimg.png";
+import heritageRoom from "@/assets/gallery/room.jpg";
 import { brandLogo } from "@/config/brand";
 import heroImage from "@/assets/heroimg4.png";
 
@@ -25,11 +28,7 @@ export const initializeImagePreloading = () => {
   preloadCriticalImages(CRITICAL_IMAGES);
   
   // Preload a few gallery images
-  const galleryImages = [
-    'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9237_rvz55a.jpg',
-    'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9239_pmxzwx.jpg',
-    'https://res.cloudinary.com/divjsroxw/image/upload/v1760256994/_DSC9240_gons8e.jpg',
-  ];
+  const galleryImages = [panorama, mountainView, heritageRoom];
   
   // Small delay to let the page render first
   setTimeout(() => {
