@@ -6,12 +6,12 @@ import rooftop from "@/assets/gallery/rooftop.jpg";
 
 const profile = "https://www.instagram.com/choklingarthouse/";
 const reels = [
-  { id: "DdgEJMutohg", title: "Bir takes flight", cover: paragliding },
-  { id: "DcdNV-2BZrO", title: "A walk through Bir", cover: bir },
-  { id: "DcJKz4sAvaE", title: "At Bukhari Café", cover: rooftop },
+  { id: "DdgEJMutohg", title: "Bir takes flight", file: "reel1.mp4", cover: paragliding },
+  { id: "DcdNV-2BZrO", title: "A walk through Bir", file: "reel2.mp4", cover: bir },
+  { id: "DcJKz4sAvaE", title: "At Bukhari Café", file: "reel3.mp4", cover: rooftop },
 ];
 
-// An original MP4 named after its reel ID enables inline muted playback.
+// Each local filename is paired with its original Instagram reel.
 const videos = import.meta.glob<string>("/src/assets/reels/*.mp4", {
   eager: true, query: "?url", import: "default",
 });
@@ -26,7 +26,7 @@ export default function InstagramSection() {
   const [failedVideos, setFailedVideos] = useState<string[]>([]);
   const reel = reels[index];
   const link = `https://www.instagram.com/reel/${reel.id}/`;
-  const video = !failedVideos.includes(reel.id) && videos[`/src/assets/reels/${reel.id}.mp4`];
+  const video = !failedVideos.includes(reel.id) && videos[`/src/assets/reels/${reel.file}`];
   const active = inView && visibleTab;
   const rotating = active && !paused;
 
