@@ -67,6 +67,13 @@ const DiningSection = () => {
               value for money that guests consistently appreciate.
             </p>
             
+            <div className="rounded-lg border border-gold/40 bg-card p-6">
+              <h3 className="font-baron text-2xl text-primary">Bukhari Café</h3>
+              <p className="mt-2 font-futura text-muted-foreground">
+                Bukhari Café joins Chokling Art Café as a second café at the Art House.
+              </p>
+            </div>
+
             {/* Featured Image */}
             <div className="relative rounded-lg overflow-hidden shadow-lg">
               <img 

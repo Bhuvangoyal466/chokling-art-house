@@ -14,6 +14,7 @@ const RoomsSection = lazy(() => import("@/components/RoomsSection"));
 const DiningSection = lazy(() => import("@/components/DiningSection"));
 const SustainabilitySection = lazy(() => import("@/components/SustainabilitySection"));
 const GallerySection = lazy(() => import("@/components/GallerySection"));
+const InstagramSection = lazy(() => import("@/components/InstagramSection"));
 const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
 const BlogsSection = lazy(() => import("@/components/BlogsSection"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
@@ -65,6 +66,10 @@ const Index = () => {
         <GallerySection />
       </Suspense>
       
+      <Suspense fallback={null}>
+        <InstagramSection />
+      </Suspense>
+
       <Suspense fallback={<LoadingSpinner />}>
         <TestimonialsSection />
       </Suspense>

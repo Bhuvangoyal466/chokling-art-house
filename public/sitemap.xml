@@ -11,12 +11,6 @@
     
     <!-- Hero Images -->
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/hero-himalaya.jpg</image:loc>
-      <image:caption>Chokling Art House - Stunning Himalayan mountain views from boutique heritage hotel in Bir</image:caption>
-      <image:title>Chokling Art House Hero View</image:title>
-    </image:image>
-    
-    <image:image>
       <image:loc>https://choklingarthouse.com/heroimg2.png</image:loc>
       <image:caption>Chokling Art House - Beautiful hotel exterior with mountain backdrop</image:caption>
       <image:title>Hotel Exterior View</image:title>
@@ -49,60 +43,17 @@
     
     <!-- Dining & Restaurant -->
     <image:image>
-      <image:loc>https://choklingarthouse.com/public/silkroutecafe.jpg</image:loc>
+      <image:loc>https://choklingarthouse.com/silkroutecafe.jpg</image:loc>
       <image:caption>Silk Route Cafe - In-house restaurant serving authentic Himalayan and continental cuisine</image:caption>
       <image:title>Silk Route Cafe Restaurant</image:title>
     </image:image>
     
     <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/rooftop.png</image:loc>
+      <image:loc>https://choklingarthouse.com/rooftop.jpg</image:loc>
       <image:caption>Rooftop terrace dining area with panoramic mountain and monastery views</image:caption>
       <image:title>Rooftop Terrace Dining</image:title>
     </image:image>
     
-    <!-- Gallery & Experiences -->
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/monastery.jpg</image:loc>
-      <image:caption>Chokling Monastery - Located directly opposite the hotel for spiritual experiences</image:caption>
-      <image:title>Chokling Monastery</image:title>
-    </image:image>
-    
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/paragliding.png</image:loc>
-      <image:caption>Paragliding adventures at Bir Billing - World's second-best paragliding site</image:caption>
-      <image:title>Paragliding at Bir Billing</image:title>
-    </image:image>
-    
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/meditation.jpg</image:loc>
-      <image:caption>Meditation and wellness retreats in peaceful Himalayan setting</image:caption>
-      <image:title>Meditation & Wellness</image:title>
-    </image:image>
-    
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/trekking.jpg</image:loc>
-      <image:caption>Trekking and nature walks in the beautiful Himalayan landscape around Bir</image:caption>
-      <image:title>Himalayan Trekking</image:title>
-    </image:image>
-    
-    <!-- Hotel Facilities -->
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/gallery/lobby.jpg</image:loc>
-      <image:caption>Hotel reception and lobby area with traditional Himalayan decor</image:caption>
-      <image:title>Hotel Lobby</image:title>
-    </image:image>
-    
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/gallery/restaurant.jpg</image:loc>
-      <image:caption>Indoor restaurant dining area with comfortable seating and mountain views</image:caption>
-      <image:title>Restaurant Interior</image:title>
-    </image:image>
-    
-    <image:image>
-      <image:loc>https://choklingarthouse.com/src/assets/gallery/rooftop.jpg</image:loc>
-      <image:caption>Rooftop seating area perfect for stargazing and enjoying mountain views</image:caption>
-      <image:title>Rooftop Seating</image:title>
-    </image:image>
   </url>
   
   <!-- About Section (virtual page) -->

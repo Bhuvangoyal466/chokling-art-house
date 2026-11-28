@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface OptimizedImageProps {
@@ -22,31 +22,15 @@ export const OptimizedImage = ({
   onLoad,
   onError,
 }: OptimizedImageProps) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    // Preload the image for faster loading
-    const img = new Image();
-    img.src = src;
-    img.onload = () => {
-      setIsLoaded(true);
-      onLoad?.();
-    };
-    img.onerror = () => {
-      setHasError(true);
-      onError?.();
-    };
-  }, [src, onLoad, onError]);
-
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasError = failedSrc === src;
   const handleLoad = () => {
-    setIsLoaded(true);
+    setFailedSrc(null);
     onLoad?.();
   };
 
   const handleError = () => {
-    setHasError(true);
+    setFailedSrc(src);
     onError?.();
   };
 
@@ -61,7 +45,7 @@ export const OptimizedImage = ({
 
       {/* Actual image - always render immediately */}
       <img
-        ref={imgRef}
+        key={src}
         src={src}
         alt={alt}
         width={width}

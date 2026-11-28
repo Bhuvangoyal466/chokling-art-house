@@ -1,3 +1,5 @@
+import heroImage from "@/assets/heroimg4.png";
+
 /**
  * Simple image preloader for critical images
  */
@@ -11,8 +13,8 @@ export const preloadCriticalImages = (urls: string[]) => {
 
 // Critical images that should be preloaded
 export const CRITICAL_IMAGES = [
-  '/assets/logowhite.png',
-  '/assets/heroimg4.png',
+  '/logowhite.png',
+  heroImage,
   // Add more critical images here as needed
 ];
 
