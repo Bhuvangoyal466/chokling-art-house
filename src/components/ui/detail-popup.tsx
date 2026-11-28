@@ -233,6 +233,7 @@ export const DetailPopup = ({ isOpen, onClose, content }: DetailPopupProps) => {
         <div className="w-full h-64 sm:h-72 md:h-56 lg:h-60 overflow-hidden rounded-t-lg">
           <AutoScrollCarousel
             images={content.gallery.images}
+            fallbackImage={content.type === "room" ? content.mainImage : undefined}
             autoScrollInterval={4500}
             alt={content.title}
             className="h-full w-full"

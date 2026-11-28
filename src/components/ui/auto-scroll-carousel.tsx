@@ -3,13 +3,15 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface AutoScrollCarouselProps {
   images: string[];
+  fallbackImage?: string;
   autoScrollInterval?: number;
   className?: string;
   alt?: string;
 }
 
 export const AutoScrollCarousel = ({ 
-  images, 
+  images,
+  fallbackImage,
   autoScrollInterval = 4000, 
   className = "",
   alt = "Room image"
@@ -62,6 +64,11 @@ export const AutoScrollCarousel = ({
             className="w-full h-full object-cover"
             loading="eager"
             decoding="sync"
+            onError={({ currentTarget }) => {
+              if (fallbackImage && currentTarget.getAttribute("src") !== fallbackImage) {
+                currentTarget.src = fallbackImage;
+              }
+            }}
             onLoad={() => setImageLoaded(true)}
           />
         </motion.div>

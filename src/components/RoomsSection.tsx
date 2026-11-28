@@ -1,3 +1,5 @@
+import tripleDormPhoto from "@/assets/triplesharedmixed.png";
+import luxurySuitePhoto from "@/assets/suitemountain.png";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { 
@@ -125,8 +127,8 @@ const rooms: Room[] = [
       { name: "Drinking Water", icon: Droplets },
       { name: "Wi-Fi", icon: Wifi }
     ],
-    image: tripleshared2,
-    images: [tripleshared2, tripleshared3, tripleshared4, tripleshared5, tripleshared6, tripleshared7, tripleshared8, tripleshared9, tripleshared10],
+    image: tripleDormPhoto,
+    images: [tripleDormPhoto, tripleshared2, tripleshared3, tripleshared4, tripleshared5, tripleshared6, tripleshared7, tripleshared8, tripleshared9, tripleshared10],
     size: "Shared Dorm",
     occupancy: "1 Adult",
     gradient: "from-slate-50 to-slate-100",
@@ -149,8 +151,9 @@ const rooms: Room[] = [
         { name: "Wi-Fi", icon: Wifi },
         { name: "Television", icon: Tv }
       ],
-      image: luxurySuite1,
+      image: luxurySuitePhoto,
       images: [
+        luxurySuitePhoto,
         luxurySuite1,
         luxurySuite2,
         luxurySuite3,
