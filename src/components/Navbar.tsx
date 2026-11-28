@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -146,9 +147,9 @@ const Navbar = () => {
               }
             }}>
               <img 
-                src={(isScrolled || location.pathname !== "/") ? "/logo.png" : "/logowhite.png"} 
+                src={brandLogo ?? ((isScrolled || location.pathname !== "/") ? "/logo.png" : "/logowhite.png")} 
                 alt="Chokling Art House Logo" 
-                className="h-10 sm:h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
+                className="rounded-full aspect-square object-cover h-10 sm:h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
               />
               <h1 
                 className={`text-base sm:text-lg ipad-pro:text-lg md:text-xl xl:text-2xl ${

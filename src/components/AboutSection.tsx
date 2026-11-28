@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { Mountain, Palette, Heart } from "lucide-react";
 
 const AboutSection = () => {
@@ -7,9 +8,9 @@ const AboutSection = () => {
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-4 mb-6 animate-fade-in">
             <img 
-              src="/logo.png" 
+              src={brandLogo ?? "/logo.png"} 
               alt="Chokling Art House Logo" 
-              className="h-16 w-auto"
+              className="rounded-full aspect-square object-cover h-16 w-auto"
             />
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary">
               A Heritage Heaven

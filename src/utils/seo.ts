@@ -45,7 +45,7 @@ export const SEO_CONFIG = {
   ],
   
   // Open Graph images
-  ogImage: "/hero-himalaya.jpg",
+  ogImage: "/heroimg2.png",
   ogImageAlt: "Chokling Art House - Boutique hotel with stunning Himalayan mountain views in Bir",
 };
 

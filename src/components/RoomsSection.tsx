@@ -102,7 +102,7 @@ const rooms: Room[] = [
       { name: "Drinking Water", icon: Droplets },
       { name: "Wi-Fi", icon: Wifi }
     ],
-    image: sixbed1,
+    image: '/6bedmixed.png',
     images: [sixbed1, sixbed2, sixbed3, sixbed4, sixbed5, sixbed6, sixbed7, sixbed8, sixbed9, sixbed10],
     size: "Shared Dorm",
     occupancy: "1 Adult",
@@ -189,7 +189,7 @@ const rooms: Room[] = [
         { name: "Drinking Water", icon: Droplets },
         { name: "Wi-Fi", icon: Wifi }
       ],
-      image: twinroombalcony1,
+      image: '/twinbedbalcony.png',
       images: [
         twinroombalcony1,
         twinroombalcony2,
