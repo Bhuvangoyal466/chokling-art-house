@@ -50,6 +50,10 @@ const Index = () => {
         <HighlightsSection />
       </Suspense>
       
+      <Suspense fallback={null}>
+        <InstagramSection />
+      </Suspense>
+
       <Suspense fallback={<LoadingSpinner />}>
         <RoomsSection />
       </Suspense>
@@ -66,10 +70,6 @@ const Index = () => {
         <GallerySection />
       </Suspense>
       
-      <Suspense fallback={null}>
-        <InstagramSection />
-      </Suspense>
-
       <Suspense fallback={<LoadingSpinner />}>
         <TestimonialsSection />
       </Suspense>
