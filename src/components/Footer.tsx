@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { MessageCircle, Instagram, Mail, ExternalLink } from "lucide-react";
 
 const Footer = () => {
@@ -11,9 +12,9 @@ const Footer = () => {
           <div>
             <div className="flex items-center justify-center gap-3 mb-4">
               <img 
-                src="/logowhite.png" 
+                src={brandLogo ?? "/logowhite.png"} 
                 alt="Chokling Art House Logo" 
-                className="h-12 w-auto"
+                className="rounded-full aspect-square object-cover h-12 w-auto"
               />
               <h3 className="text-2xl font-primary text-baron font-bold">Chokling Art House</h3>
             </div>

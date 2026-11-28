@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import heroImage from "@/assets/heroimg4.png";
 
 /**
@@ -13,7 +14,7 @@ export const preloadCriticalImages = (urls: string[]) => {
 
 // Critical images that should be preloaded
 export const CRITICAL_IMAGES = [
-  '/logowhite.png',
+  brandLogo ?? "/logowhite.png",
   heroImage,
   // Add more critical images here as needed
 ];

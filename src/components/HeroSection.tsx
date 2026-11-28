@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { AnimatedButton, AnimatedText } from "./ui/animated-components";
@@ -88,9 +89,9 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
             <img 
-              src="/logowhite.png" 
+              src={brandLogo ?? "/logowhite.png"} 
               alt="Chokling Art House Logo" 
-              className="h-40 sm:h-44 md:h-48 lg:h-56 xl:h-64 w-auto drop-shadow-2xl"
+              className="rounded-full aspect-square object-cover h-40 sm:h-44 md:h-48 lg:h-56 xl:h-64 w-auto drop-shadow-2xl"
             />
           </motion.div>
           

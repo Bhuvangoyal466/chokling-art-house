@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { useState } from "react";
 import { Button } from "./button";
 import { Phone, MessageCircle, X, Calendar, ExternalLink } from "lucide-react";
@@ -62,9 +63,9 @@ export const ContactPopup = ({
           <div className="text-center">
             <div className="flex items-center justify-center gap-2 mb-2">
               <img 
-                src="/logo.png" 
+                src={brandLogo ?? "/logo.png"} 
                 alt="Chokling Art House Logo" 
-                className="h-16 sm:h-20 md:h-24 w-auto"
+                className="rounded-full aspect-square object-cover h-16 sm:h-20 md:h-24 w-auto"
               />
             </div>
             <h3 className="text-base sm:text-lg font-baron font-semibold text-foreground mb-1 sm:mb-2 leading-tight">

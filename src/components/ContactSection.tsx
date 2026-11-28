@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -24,9 +25,9 @@ const ContactSection = () => {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-4 mb-6">
             <img 
-              src="/logo.png" 
+              src={brandLogo ?? "/logo.png"} 
               alt="Chokling Art House Logo" 
-              className="h-14 w-auto"
+              className="rounded-full aspect-square object-cover h-14 w-auto"
             />
             <h2 className="text-4xl md:text-5xl font-baron font-bold text-primary">
               Contact Us

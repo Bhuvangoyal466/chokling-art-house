@@ -1,3 +1,4 @@
+import { brandLogo } from "@/config/brand";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar } from "lucide-react";
@@ -94,9 +95,9 @@ export const BookingLoader = ({ isVisible, onComplete }: BookingLoaderProps) => 
                 }}
               >
                 <img 
-                  src="/logowhite.png" 
+                  src={brandLogo ?? "/logowhite.png"} 
                   alt="Chokling Art House" 
-                  className="h-24 w-24 sm:h-32 sm:w-32 md:h-40 md:w-40 drop-shadow-2xl"
+                  className="rounded-full aspect-square object-cover h-24 w-24 sm:h-32 sm:w-32 md:h-40 md:w-40 drop-shadow-2xl"
                 />
               </motion.div>
 
