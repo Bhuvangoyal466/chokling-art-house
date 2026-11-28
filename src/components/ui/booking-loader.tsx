@@ -95,7 +95,7 @@ export const BookingLoader = ({ isVisible, onComplete }: BookingLoaderProps) => 
                 }}
               >
                 <img 
-                  src={brandLogo ?? "/logowhite.png"} 
+                  src={brandLogo ?? "/logonew.jpg"} 
                   alt="Chokling Art House" 
                   className="rounded-full aspect-square object-cover h-24 w-24 sm:h-32 sm:w-32 md:h-40 md:w-40 drop-shadow-2xl"
                 />

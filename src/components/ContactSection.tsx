@@ -25,7 +25,7 @@ const ContactSection = () => {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-4 mb-6">
             <img 
-              src={brandLogo ?? "/logo.png"} 
+              src={brandLogo ?? "/logonew.jpg"} 
               alt="Chokling Art House Logo" 
               className="rounded-full aspect-square object-cover h-14 w-auto"
             />

@@ -147,7 +147,7 @@ const Navbar = () => {
               }
             }}>
               <img 
-                src={brandLogo ?? ((isScrolled || location.pathname !== "/") ? "/logo.png" : "/logowhite.png")} 
+                src={brandLogo ?? ((isScrolled || location.pathname !== "/") ? "/logonew.jpg" : "/logonew.jpg")} 
                 alt="Chokling Art House Logo" 
                 className="rounded-full aspect-square object-cover h-10 sm:h-12 ipad-pro:h-12 md:h-14 xl:h-16 w-auto transition-all duration-500"
               />

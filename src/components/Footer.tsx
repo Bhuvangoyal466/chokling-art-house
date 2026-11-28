@@ -12,7 +12,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center justify-center gap-3 mb-4">
               <img 
-                src={brandLogo ?? "/logowhite.png"} 
+                src={brandLogo ?? "/logonew.jpg"} 
                 alt="Chokling Art House Logo" 
                 className="rounded-full aspect-square object-cover h-12 w-auto"
               />

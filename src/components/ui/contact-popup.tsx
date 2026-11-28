@@ -63,7 +63,7 @@ export const ContactPopup = ({
           <div className="text-center">
             <div className="flex items-center justify-center gap-2 mb-2">
               <img 
-                src={brandLogo ?? "/logo.png"} 
+                src={brandLogo ?? "/logonew.jpg"} 
                 alt="Chokling Art House Logo" 
                 className="rounded-full aspect-square object-cover h-16 sm:h-20 md:h-24 w-auto"
               />

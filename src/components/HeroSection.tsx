@@ -89,9 +89,9 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
             <img 
-              src={brandLogo ?? "/logowhite.png"} 
+              src={brandLogo ?? "/logonew.jpg"} 
               alt="Chokling Art House Logo" 
-              className="rounded-full aspect-square object-cover h-40 sm:h-44 md:h-48 lg:h-56 xl:h-64 w-auto drop-shadow-2xl"
+              className="rounded-full aspect-square object-cover h-48 sm:h-48 md:h-48 lg:h-48 xl:h-48 w-auto drop-shadow-2xl"
             />
           </motion.div>
           
