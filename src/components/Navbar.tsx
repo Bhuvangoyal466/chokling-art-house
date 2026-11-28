@@ -11,6 +11,7 @@ import { useBookingWithLoader } from "@/hooks/useBookingWithLoader";
 
 import {
   Info,
+  Users,
   BedDouble,
   Utensils,
   Sparkles,
@@ -44,6 +45,7 @@ const Navbar = () => {
 
   const navItems: NavItem[] = [
     { id: "about", label: "About", icon: Info, type: "scroll" },
+    { id: "instagram", label: "Community", icon: Users, type: "scroll" },
     { id: "rooms", label: "Rooms", icon: BedDouble, type: "scroll" },
     { id: "dining", label: "Dining", icon: Utensils, type: "scroll" },
     { id: "gallery", label: "Gallery", icon: Images, type: "scroll" },
@@ -60,7 +62,7 @@ const Navbar = () => {
       }
       
       // Update active section based on scroll position
-      const sections = ["about", "rooms", "dining", "experiences", "events", "gallery"];
+      const sections = ["about", "instagram", "rooms", "dining", "experiences", "events", "gallery"];
       const currentSection = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
