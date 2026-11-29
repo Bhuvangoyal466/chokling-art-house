@@ -1,177 +1,32 @@
-// SEO utility functions and constants for Chokling Art House
+import type { BlogPost } from "@/data/blogData";
 
-export const SEO_CONFIG = {
-  // Basic site information
-  siteName: "Chokling Art House",
-  siteTagline: "The Treasure of Himalayas",
-  siteUrl: "https://choklingarthouse.com",
-  
-  // Business information
-  businessName: "Chokling Art House - The Treasure of Himalayas",
-  businessType: "Boutique Heritage Hotel",
-  location: "Bir, Himachal Pradesh, India",
-  phone: "+91-9888474447",
-  email: "thechoklingbir@gmail.com",
-  
-  // Coordinates
-  latitude: "32.0499",
-  longitude: "76.7239",
-  
-  // Social media
-  instagram: "@choklingarthouse",
-  linktree: "https://linktr.ee/choklingarthouse",
-  
-  // SEO defaults
-  defaultTitle: "Chokling Art House - The Treasure of Himalayas | Boutique Hotel in Bir, Himachal Pradesh",
-  defaultDescription: "Experience authentic Himalayan hospitality at Chokling Art House, a boutique heritage hotel in Bir, HP. Near Chokling Monastery, paragliding sites, with mountain views, cultural experiences & wellness retreats. Book directly: +91 9888474447",
-  defaultKeywords: [
-    "Chokling Art House",
-    "Bir hotel",
-    "Himachal Pradesh accommodation", 
-    "boutique hotel Bir",
-    "paragliding Bir Billing",
-    "monastery hotel",
-    "Himalayan retreat",
-    "cultural stay",
-    "mountain views",
-    "heritage hotel",
-    "wellness retreat",
-    "Tibetan Colony Bir",
-    "adventure tourism",
-    "spiritual retreat",
-    "Chokling Art Café",
-    "eco-friendly hotel",
-    "sustainable tourism"
-  ],
-  
-  // Open Graph images
-  ogImage: "/heroimg2.png",
-  ogImageAlt: "Chokling Art House - Boutique hotel with stunning Himalayan mountain views in Bir",
-};
+export const origin = "https://www.choklingarthouse.com";
+export const hotelName = "Chokling Art House";
+export const stayDescription = "Stay opposite Chokling Monastery in Bir, Himachal Pradesh. Explore private rooms, shared dorms and the rooftop café at Chokling Art House.";
+export const storiesDescription = "Plan your stay in Bir Billing with stories about local cafés, Tibetan monasteries, mountain walks and paragliding from Chokling Art House.";
 
-// Generate page-specific SEO data
-export const generatePageSEO = (pageData: {
-  title?: string;
-  description?: string;
-  keywords?: string[];
-  path?: string;
-  image?: string;
-  imageAlt?: string;
-}) => {
-  const fullTitle = pageData.title 
-    ? `${pageData.title} | ${SEO_CONFIG.siteName}` 
-    : SEO_CONFIG.defaultTitle;
-    
-  const description = pageData.description || SEO_CONFIG.defaultDescription;
-  
-  const keywords = [
-    ...SEO_CONFIG.defaultKeywords,
-    ...(pageData.keywords || [])
-  ].join(", ");
-  
-  const url = pageData.path 
-    ? `${SEO_CONFIG.siteUrl}${pageData.path}`
-    : SEO_CONFIG.siteUrl;
-    
-  const image = pageData.image 
-    ? `${SEO_CONFIG.siteUrl}${pageData.image}`
-    : `${SEO_CONFIG.siteUrl}${SEO_CONFIG.ogImage}`;
-    
-  const imageAlt = pageData.imageAlt || SEO_CONFIG.ogImageAlt;
-
-  return {
-    title: fullTitle,
-    description,
-    keywords,
-    url,
-    image,
-    imageAlt,
-  };
-};
-
-// Image alt text generator for consistent SEO-friendly descriptions
-export const generateImageAlt = (context: string, description?: string) => {
-  const baseContext = "Chokling Art House";
-  
-  if (description) {
-    return `${baseContext} - ${description}`;
-  }
-  
-  // Context-based alt text generation
-  const contextMap: Record<string, string> = {
-    'hero': 'Stunning Himalayan mountain views from boutique heritage hotel in Bir',
-    'room': 'Comfortable and elegant hotel room with mountain views',
-    'dining': 'Chokling Art Café restaurant serving authentic Himalayan cuisine',
-    'gallery': 'Beautiful interior and exterior spaces at boutique hotel',
-    'monastery': 'Chokling Monastery located directly opposite the hotel',
-    'paragliding': 'Paragliding adventure activities near Bir Billing',
-    'nature': 'Peaceful natural surroundings and mountain landscapes',
-    'experience': 'Cultural and wellness experiences in Himalayan setting',
-    'rooftop': 'Rooftop terrace with panoramic mountain and monastery views',
-    'lobby': 'Welcoming hotel lobby with traditional Himalayan decor',
-    'restaurant': 'Restaurant and dining area serving local and continental cuisine'
-  };
-  
-  return `${baseContext} - ${contextMap[context] || 'Beautiful hotel experience in Bir, Himachal Pradesh'}`;
-};
-
-// Structured data generators
-export const generateHotelStructuredData = () => ({
-  "@context": "https://schema.org",
-  "@type": "Hotel",
-  "name": SEO_CONFIG.businessName,
-  "description": SEO_CONFIG.defaultDescription,
-  "url": SEO_CONFIG.siteUrl,
-  "telephone": SEO_CONFIG.phone,
-  "email": SEO_CONFIG.email,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Peme Awam Choegar Gyurme Ling Monastery, Bir Colony",
-    "addressLocality": "Bir",
-    "addressRegion": "Himachal Pradesh", 
-    "postalCode": "176077",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": SEO_CONFIG.latitude,
-    "longitude": SEO_CONFIG.longitude
-  },
-  "priceRange": "$$",
-  "starRating": {
-    "@type": "Rating",
-    "ratingValue": "4"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "8.7",
-    "reviewCount": "390",
-    "bestRating": "10",
-    "worstRating": "1"
-  },
-  "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Free Parking", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Restaurant", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "24-hour Front Desk", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Mountain Views", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Terrace", "value": true }
-  ],
-  "checkinTime": "13:00",
-  "checkoutTime": "11:00",
-  "sameAs": [
-    `https://www.instagram.com/${SEO_CONFIG.instagram.replace('@', '')}`,
-    SEO_CONFIG.linktree
-  ]
-});
-
-export const generateBreadcrumbStructuredData = (items: Array<{name: string, url?: string}>) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": items.map((item, index) => ({
-    "@type": "ListItem",
-    "position": index + 1,
-    "name": item.name,
-    "item": item.url ? `${SEO_CONFIG.siteUrl}${item.url}` : undefined
-  }))
-});
+export function pageDetails(path: string, post?: BlogPost) {
+  const home = path === "/";
+  const listing = path === "/blogs";
+  const missing = !home && !listing && !post;
+  const url = new URL(post ? "/blogs/" + post.id : listing ? "/blogs" : "/", origin).href;
+  const title = post ? post.title + " | " + hotelName : home ? "Chokling Art House | Rooms & Dorms near Chokling Monastery, Bir"
+    : listing ? "Bir Billing Travel Stories & Local Guides | Chokling Art House" : "Page not found | Chokling Art House";
+  const description = post?.excerpt ?? (home ? stayDescription : listing ? storiesDescription : "Find rooms, local guides and stories from Bir.");
+  const image = new URL(post?.image || "/heroimg2.png", origin).href;
+  const hotel = { "@type": "Hotel", "@id": origin + "/#hotel", name: hotelName, alternateName: "Chokling ArtHouse - The Treasure of Himalayas",
+    url: origin + "/", image, description, telephone: "+91 9888474447", email: "thechoklingbir@gmail.com",
+    address: { "@type": "PostalAddress", streetAddress: "Peme Awam Choegar Gyurme Ling Monastery, Bir Colony", addressLocality: "Bir",
+      addressRegion: "Himachal Pradesh", postalCode: "176077", addressCountry: "IN" }, sameAs: ["https://www.instagram.com/choklingarthouse/"] };
+  const routeSchema = post ? {
+    "@type": "BlogPosting", headline: post.title, description, image, mainEntityOfPage: url,
+    author: { "@type": post.author === hotelName ? "Organization" : "Person", name: post.author },
+    publisher: { "@type": "Organization", name: hotelName, url: origin + "/" },
+    datePublished: Number.isFinite(Date.parse(post.date)) ? new Date(post.date).toISOString().slice(0, 10) : undefined,
+  } : { "@type": "CollectionPage", name: title, url, description };
+  const trail = [{ name: hotelName, item: origin + "/" }, { name: "Stories", item: origin + "/blogs" }];
+  if (post) trail.push({ name: post.title, item: url });
+  const breadcrumbs = { "@type": "BreadcrumbList", itemListElement: trail.map((entry, i) => ({ "@type": "ListItem", position: i + 1, ...entry })) };
+  const schema = { "@context": "https://schema.org", "@graph": home ? [hotel] : [routeSchema, breadcrumbs] };
+  return { missing, url, title, description, image, schema, article: Boolean(post) };
+}

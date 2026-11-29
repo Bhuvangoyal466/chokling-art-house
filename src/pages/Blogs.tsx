@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { blogPostsData } from "@/data/blogData";
 import { Calendar, Clock, ArrowLeft, User, Tag } from "lucide-react";
 import { OptimizedImage } from "@/components/ui/optimized-image";
-import { SEOHead } from "@/components/SEOHead";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useAnimations";
@@ -77,10 +76,6 @@ const Blogs = () => {
 
     return (
       <>
-        <SEOHead 
-          title={`${blog.title} | Chokling Art House`}
-          description={blog.excerpt}
-        />
         <Navbar />
         <article className="min-h-screen bg-white pt-20">
           {/* Hero Section */}
@@ -131,6 +126,11 @@ const Blogs = () => {
                   {blog.content.fullContent}
                 </div>
               </div>
+
+              <aside className="mt-10 border-l-2 border-primary pl-5">
+                <h2 className="text-xl font-semibold text-primary">Planning a stay in Bir?</h2>
+                <p className="mt-2">Explore <Link to="/" className="text-primary underline">Chokling Art House near Chokling Monastery</Link> or <a className="text-primary underline" href="https://bookingengine.stayflexi.com/?hotel_id=23963">check room availability</a>.</p>
+              </aside>
 
               {/* Tags */}
               {blog.content.tags && blog.content.tags.length > 0 && (
@@ -216,10 +216,6 @@ const Blogs = () => {
 
   return (
     <>
-      <SEOHead 
-        title="Stories from Bir Billing | Chokling Art House"
-        description="Discover the rich culture, breathtaking landscapes, and spiritual heritage of Bir Billing through our curated stories and experiences."
-      />
       <Navbar />
       <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white pt-20">
         {/* Header */}
