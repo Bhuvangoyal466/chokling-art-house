@@ -7,6 +7,7 @@ import { pageTransition } from "@/lib/animations";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import PeopleSection from "@/components/PeopleSection";
 
 // Non-critical components loaded lazily
 const HighlightsSection = lazy(() => import("@/components/HighlightsSection"));
@@ -44,6 +45,7 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <AboutSection />
+      <PeopleSection />
       
       {/* Lazy loaded sections with loading fallback */}
       <Suspense fallback={<LoadingSpinner />}>
