@@ -1,3 +1,4 @@
+import publishedStories from "./publishedStories.json";
 import heroImage from "@/assets/heroimg2.png";
 import meditationImage from "@/assets/meditation.jpg";
 import trekkingImage from "@/assets/trekking.jpg";
@@ -40,7 +41,7 @@ export interface BlogPost {
   };
 }
 
-export const blogPostsData: BlogPost[] = [
+const originalPosts: BlogPost[] = [
   {
     id: "paragliding-paradise",
     title: "Bir Billing: The Paragliding Capital of India",
@@ -1002,6 +1003,26 @@ These workshops offer more than physical practice - they provide tools for inner
       relatedPosts: ["chokling-monastery-visit", "peaceful-environment"]
     }
   }
+];
+
+// The publishing service can replace a story by writing the same slug again.
+type PublishedStory = Omit<BlogPost, "id" | "image"> & { image?: string };
+const weeklyFiles = import.meta.glob<PublishedStory>("./weekly/*.json", { eager: true, import: "default" });
+const weeklyEntries = Object.entries(weeklyFiles).sort(([a], [b]) => b.localeCompare(a));
+const publishedBySlug: Record<string, PublishedStory> = {
+  ...Object.fromEntries(weeklyEntries.map(([path, story]) => [
+    "bir-journal-" + path.slice("./weekly/".length, -".json".length), story,
+  ])),
+  ...publishedStories,
+};
+
+export const blogPostsData: BlogPost[] = [
+  ...Object.entries(publishedBySlug).map(([id, story]) => ({
+    ...story,
+    id,
+    image: story.image || himalayaImage,
+  })),
+  ...originalPosts.filter(post => !Object.prototype.hasOwnProperty.call(publishedBySlug, post.id)),
 ];
 
 export const getBlogDetailContent = (postId: string): DetailPopupContent | null => {

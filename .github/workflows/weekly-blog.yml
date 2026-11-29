@@ -1,0 +1,89 @@
+name: Weekly blog draft
+on:
+  schedule:
+    - cron: '47 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-blog-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: blog/weekly-updates
+      BASE: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare shared blog branch
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          today=$(TZ=Asia/Kolkata date +%F)
+          weekday=$(date -u -d "$today" +%u)
+          week=$(date -u -d "$today -$((weekday - 1)) days" +%F)
+          file="src/data/weekly/$week.json"
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          if [[ -f "$file" ]]; then exit 0; fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp scripts/draft-weekly-blog.mjs "$RUNNER_TEMP/draft-weekly-blog.mjs"
+          base_sha=$(git rev-parse HEAD)
+          remote=$(git ls-remote --heads origin "refs/heads/$BRANCH")
+          if [[ -n "$remote" ]]; then
+            git fetch origin "refs/heads/$BRANCH"
+            tip=$(git rev-parse FETCH_HEAD)
+            open=$(gh pr list --base "$BASE" --head "$BRANCH" --state open --json number --jq length)
+            closed_tip=$(gh pr list --base "$BASE" --head "$BRANCH" --state closed --limit 1 --json headRefOid --jq '.[0].headRefOid // empty')
+            if [[ "$open" == 0 && "$closed_tip" == "$tip" ]]; then
+              # Start with main's tree after a merge (including squash) or rejection.
+              if git cat-file -e "$tip:$file" 2>/dev/null; then exit 0; fi
+              git switch -c "$BRANCH" "$base_sha"
+              git merge --no-ff -s ours --no-edit "$tip"
+            else
+              # Preserve pending drafts, reviewer edits and a push awaiting PR creation.
+              git switch -c "$BRANCH" "$tip"
+              git merge --no-edit "$base_sha"
+            fi
+          else
+            git switch -c "$BRANCH" "$base_sha"
+          fi
+          if [[ ! -f "$file" ]]; then echo "generate=true" >> "$GITHUB_OUTPUT"; fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Generate one article
+        if: steps.plan.outputs.generate == 'true'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          node "$RUNNER_TEMP/draft-weekly-blog.mjs" "$WEEK"
+          git add -- "src/data/weekly/$WEEK.json"
+          git commit -m "Draft Bir journal for $WEEK"
+
+      - name: Push drafts and open a PR when needed
+        if: steps.plan.outputs.publish == 'true'
+        run: |
+          set -eu
+          git push origin "HEAD:refs/heads/$BRANCH"
+          open=$(gh pr list --base "$BASE" --head "$BRANCH" --state open --json number --jq length)
+          if [ "$open" = 0 ]; then
+            gh pr create --base "$BASE" --head "$BRANCH" --title "Weekly Bir journal drafts" \
+              --body "Review the pending articles for local accuracy and tone. Merge to publish them on the Stories page."
+          fi
