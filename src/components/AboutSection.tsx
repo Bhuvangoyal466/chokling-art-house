@@ -13,28 +13,16 @@ const AboutSection = () => {
               className="rounded-full aspect-square object-cover h-16 w-auto"
             />
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary">
-              A Heritage Heaven
+              Stay near Chokling Monastery in Bir
             </h2>
           </div>
           <div className="w-24 h-1 bg-gold mx-auto mb-8" />
-          {/* <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up">
-            Situated directly opposite the beautiful Chokling Monastery in Bir, Himachal Pradesh, our property offers guests a unique opportunity to experience Himalayan spirituality and culture. Located just 3 minutes walk to Bir Billing Paragliding and 650m from the famous paragliding landing area, we provide the perfect base for adventure enthusiasts and peace seekers alike.
+          <p className="text-lg text-muted-foreground mb-6 leading-relaxed font-content">
+            Stay opposite Chokling Monastery in Bir Colony, Himachal Pradesh. Choose a private room or a shared dorm, then head to the rooftop café after a day exploring Bir Billing.
           </p>
-          <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up">
-            Hosted by Mandeep since 2022, our property has earned recognition as a nominee for "Hostel of the Year, 2024" with an excellent rating of 4.4 from 283 guest reviews. Guests consistently praise our spectacular monastery views, peaceful atmosphere, clean accommodations, and the warm hospitality that makes every stay memorable.
+          <p className="mb-12 font-content">
+            <a className="text-primary underline" href="#rooms">Explore rooms and dorms</a> or browse our <a className="text-primary underline" href="/blogs">Bir Billing travel guides</a>.
           </p>
-          <p className="text-lg text-muted-foreground mb-12 leading-relaxed animate-slide-up">
-            We offer a range of accommodation options from shared dormitories to luxury studios, all featuring stunning monastery and mountain views. Our location provides easy walking access to local markets, cafés, and the famous Bir landing site, making it ideal for solo travelers, couples, families, and groups seeking both adventure and tranquility in the Himalayas.
-          </p> */}
-          <p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up font-content">
-  Directly opposite the beautiful Chokling Monastery in Bir, our property is the perfect base for both adventure and peace. Experience Himalayan culture just a 3-minute walk from the world-famous Bir Billing paragliding site.
-</p>
-<p className="text-lg text-muted-foreground mb-6 leading-relaxed animate-slide-up font-content">
-  Recognized as a nominee for "Hostel of the Year, 2024," we hold an excellent 4.4 rating from over 280 reviews. Guests consistently praise our spectacular monastery views, peaceful atmosphere, and warm, memorable hospitality.
-</p>
-<p className="text-lg text-muted-foreground mb-12 leading-relaxed animate-slide-up font-content">
-  We offer a range of accommodations from shared dorms to luxury studios, all with stunning mountain views. Our prime location is within easy walking distance of local markets and cafés, making us ideal for all travelers.
-</p>
 
           {/* Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">

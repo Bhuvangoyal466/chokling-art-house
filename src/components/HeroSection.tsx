@@ -96,13 +96,13 @@ const HeroSection = () => {
           </motion.div>
           
           {/* Subtitle */}
-          <AnimatedText
-            variant="slide"
-            delay={0.4}
+          <motion.h1
+            initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+            animate={{ opacity: 1 }}
             className="text-xl md:text-2xl text-primary-foreground mb-8 font-content"
           >
-            Experience Himalayan luxury at Chokling Art House
-          </AnimatedText>
+            Chokling Art House · Rooms &amp; dorms in Bir, Himachal Pradesh
+          </motion.h1>
           
           
           
