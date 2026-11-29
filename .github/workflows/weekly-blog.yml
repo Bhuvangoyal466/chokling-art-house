@@ -1,0 +1,65 @@
+name: Weekly blog draft
+on:
+  schedule:
+    - cron: '47 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-blog-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Find this week's branch and PR
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          today=$(TZ=Asia/Kolkata date +%F)
+          weekday=$(date -u -d "$today" +%u)
+          week=$(date -u -d "$today -$((weekday - 1)) days" +%F)
+          branch="blog/weekly-$week"
+          count=$(gh pr list --base "$BASE" --head "$branch" --state all --json number --jq length)
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "remote=$remote" >> "$GITHUB_OUTPUT"
+      - name: Generate and commit one article
+        if: steps.plan.outputs.count == '0' && steps.plan.outputs.remote == ''
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          set -eu
+          node scripts/draft-weekly-blog.mjs "$WEEK"
+          git switch -c "$BRANCH"
+          git add -- "src/data/weekly/$WEEK.json"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Draft Bir journal for $WEEK"
+          git push origin "HEAD:refs/heads/$BRANCH"
+      - name: Open the weekly pull request
+        if: steps.plan.outputs.count == '0'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+        run: |
+          gh pr create --base "$BASE" --head "$BRANCH" --title "Weekly blog draft · $WEEK" \
+            --body "Review the Gemini-generated article for local accuracy and tone. Merge to publish at /blogs/bir-journal-$WEEK."

@@ -1007,7 +1007,14 @@ These workshops offer more than physical practice - they provide tools for inner
 
 // The publishing service can replace a story by writing the same slug again.
 type PublishedStory = Omit<BlogPost, "id" | "image"> & { image?: string };
-const publishedBySlug: Record<string, PublishedStory> = publishedStories;
+const weeklyFiles = import.meta.glob<PublishedStory>("./weekly/*.json", { eager: true, import: "default" });
+const weeklyEntries = Object.entries(weeklyFiles).sort(([a], [b]) => b.localeCompare(a));
+const publishedBySlug: Record<string, PublishedStory> = {
+  ...Object.fromEntries(weeklyEntries.map(([path, story]) => [
+    "bir-journal-" + path.slice("./weekly/".length, -".json".length), story,
+  ])),
+  ...publishedStories,
+};
 
 export const blogPostsData: BlogPost[] = [
   ...Object.entries(publishedBySlug).map(([id, story]) => ({

@@ -25,9 +25,9 @@ npm run preview
 - Community videos live in `src/assets/reels/`. To add a reel, add its MP4 and pair the filename with the original Instagram reel ID in `src/components/InstagramSection.tsx`.
 - Vite generates the production site in `dist/`. The GitHub Actions workflow deploys to Vercel on pushes to `main`.
 
-## Future AI blog publishing
+## Blog publishing
 
-The homepage and blog pages share one catalogue. A future server-side job can use the OpenAI API to draft an article, validate the result, and write the finished story to `src/data/publishedStories.json`. The file starts empty. API credentials belong in the publishing job's secrets.
+The homepage and blog pages share one catalogue. Hand-edited stories can be added to `src/data/publishedStories.json`. The file starts empty. API credentials belong in the publishing job's secrets.
 
 Use a stable lowercase, hyphenated slug as the JSON key. The example below illustrates the format:
 
@@ -49,4 +49,12 @@ Use a stable lowercase, hyphenated slug as the JSON key. The example below illus
 }
 ```
 
-The optional `image` field accepts a public image path or an HTTPS URL. Stories without an image use the existing Himalayan landscape photo. Put new entries first to feature them on the homepage. Reusing a slug updates the existing article at the same URL, including articles from the original collection. Changes appear after a build and deployment. The publishing schedule, choice of model and review process can be added when the editorial workflow is decided.
+The optional `image` field accepts a public image path or an HTTPS URL. Stories without an image use the existing Himalayan landscape photo. Put new entries first to feature them on the homepage. Reusing a slug updates the existing article at the same URL, including articles from the original collection. Changes appear after a build and deployment.
+
+### Weekly Gemini drafts
+
+In repository settings, add a free-tier Gemini key as the Actions secret `GEMINI_API_KEY`. Under Actions → General → Workflow permissions, enable “Allow GitHub Actions to create and approve pull requests”. The workflow requests its own contents and pull request write permissions. An optional Actions variable, `GEMINI_MODEL`, overrides the default `gemini-3.1-flash-lite`.
+
+After the workflow is merged into the default branch, GitHub schedules it for Mondays at 09:17 IST. Use Actions → Weekly blog draft → Run workflow for an immediate run. Each week gets one branch and one review PR. A rerun skips a week with an existing PR, including a closed one. If pushing succeeded but opening the PR failed, a rerun reuses the branch. A failed API call leaves the site untouched.
+
+Review the article in `src/data/weekly/YYYY-MM-DD.json`, edit any details, then merge to publish through the normal deployment. Each week has its own file so overlapping review periods do not conflict.
